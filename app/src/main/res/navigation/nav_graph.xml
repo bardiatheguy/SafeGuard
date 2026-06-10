@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/nav_websites">
+
+    <fragment
+        android:id="@+id/nav_websites"
+        android:name="com.example.personalsiteblocker.WebsitesFragment"
+        android:label="Websites" />
+
+    <fragment
+        android:id="@+id/nav_apps"
+        android:name="com.example.personalsiteblocker.AppsFragment"
+        android:label="Apps" />
+
+    <fragment
+        android:id="@+id/nav_locks"
+        android:name="com.example.personalsiteblocker.LocksFragment"
+        android:label="Locks" />
+
+    <fragment
+        android:id="@+id/nav_history"
+        android:name="com.example.personalsiteblocker.HistoryFragment"
+        android:label="History" />
+
+    <fragment
+        android:id="@+id/nav_settings"
+        android:name="com.example.personalsiteblocker.SettingsFragment"
+        android:label="Settings" />
+</navigation>

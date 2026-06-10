@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="true_black">#000000</color>
+    <color name="surface_dark">#121212</color>
+    <color name="surface_light">#1E1E1E</color>
+    <color name="royal_purple">#6366F1</color>
+    <color name="purple_bg">#1A1636</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#888888</color>
+    <color name="ic_launcher_background">#1D1919</color>
+
+
+    <color name="error_red">#EF4444</color>
+    <color name="error_bg">#2A0808</color>
+    <color name="success_green">#10B981</color>
+</resources>

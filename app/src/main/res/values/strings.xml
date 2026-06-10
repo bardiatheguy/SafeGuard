@@ -1,0 +1,196 @@
+<resources>
+
+    <!-- APP BASICS & GLOBALS -->
+    <string name="app_name" translatable="false">SafeGuard</string>
+    <string name="status_on">ON</string>
+    <string name="status_off">OFF</string>
+    <string name="enable">Enable</string>
+    <string name="disable">Disable</string>
+    <string name="cancel">Cancel</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="close">Close</string>
+    <string name="btn_got_it">Got it</string>
+
+    <!-- BOTTOM NAVIGATION -->
+    <string name="nav_websites">Websites</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_locks">Locks</string>
+    <string name="nav_history">History</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- TAB 1: WEBSITES -->
+    <string name="system_active">SYSTEM ACTIVE</string>
+    <string name="system_inactive">INACTIVE</string>
+    <string name="accessibility_warning_title">Accessibility Service is Disabled</string>
+    <string name="accessibility_warning_desc">Tap to enable the service to monitor URLs &amp; enforce blocks.</string>
+    <string name="battery_warning_title">Battery Optimization is Active</string>
+    <string name="battery_warning_desc">Tap to ignore battery optimizations so the blocker doesn’t get killed.</string>
+    <string name="add_protected_site_title">Add Blocked Site or Phrase</string>
+    <string name="add_site_hint">e.g. pornhub.com or keyword</string>
+    <string name="btn_add_to_list">Add to List</string>
+    <string name="btn_import">Import</string>
+    <string name="desc_export_list">Export List</string>
+    <string name="filter_keywords_hint">Filter keywords…</string>
+    <string name="active_restricted_targets">Active Restricted Targets</string>
+    <string name="desc_remove_item">Remove item</string>
+
+    <!-- TAB 2: APPS -->
+    <string name="help_master_app_title">Master App Blocker</string>
+    <string name="help_target_app_title">Target App Package</string>
+    <string name="tab2_name">App Blocklist</string>
+    <string name="lock2_name">App Blocker</string>
+    <string name="lock2_desc">Enforces all temporary app restrictions.</string>
+    <string name="lock2_header">Target App Package</string>
+    <string name="package_name">Enter app\'s package name</string>
+    <string name="perm_block">Block Permanently (Cannot be undone)</string>
+    <string name="add_app">Add App to Blocklist</string>
+    <string name="app_blocker">App Blocker: OFF</string>
+    <string name="app_blocker_status">App Blocker: %1$s</string>
+    <string name="tab_temporary">Temporary</string>
+    <string name="tab_permanent">Permanent</string>
+
+    <!-- TAB 3: LOCKS & CONTROLS -->
+    <string name="lock3_name">System Locks</string>
+    <string name="btn_pause_name">Temporary Bypass</string>
+    <string name="btn_pause_detection">Pause Detection (30s)</string>
+    <string name="btn_pause_detection_counting">Paused (%1$d s)</string>
+
+    <string name="category1_locks">Device Security</string>
+    <string name="uninstall_lock">Uninstall Lock: OFF</string>
+    <string name="uninstall_lock_status">Uninstall Lock: %1$s</string>
+
+    <string name="category2_locks">Configuration Locks</string>
+    <string name="list_lock">List Lock: OFF</string>
+    <string name="list_lock_en">Start Timer</string>
+    <string name="list_lock_status">List Lock: %1$s</string>
+    <string name="setting_lock">Settings Lock: OFF</string>
+    <string name="settings_lock_status">Settings Lock: %1$s</string>
+
+    <string name="category3_locks">Platform Specific</string>
+    <string name="telegram_chat">Telegram Chat Page Block: OFF</string>
+    <string name="telegram_blocker_status">Telegram Chat Page Block: %1$s</string>
+    <string name="telegram_app_block">Telegram App Lock: OFF</string>
+    <string name="telegram_app_lock_status">Telegram App Lock: %1$s</string>
+
+    <string name="reddit_app_block">Reddit App Lock: OFF</string>
+    <string name="reddit_app_lock_status">Reddit App Lock: %1$s</string>
+
+    <string name="twitter_app_block">Twitter/X App Lock: OFF</string>
+    <string name="twitter_app_lock_status">Twitter/X App Lock: %1$s</string>
+
+
+    <!-- HELP DIALOG MESSAGES -->
+    <string name="desc_help_icon">Help information</string>
+    <string name="help_temp_bypass">Temporary Bypass</string>
+    <string name="help_uninstall_lock">Uninstall Lock</string>
+    <string name="help_list_lock">List Lock</string>
+    <string name="help_settings_lock">Settings Lock</string>
+    <string name="help_telegram_chat">Telegram Chat Block</string>
+    <string name="help_telegram_app">Telegram App Lock</string>
+    <string name="help_reddit_app">Reddit App Lock</string>
+    <string name="help_twitter_app">Twitter/X App Lock</string>
+    <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.</string>
+    <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\n The app has minimal battery usage and it\'s in a sleeping state most of the time.</string>
+    <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
+    <string name="help_msg_master_app">This lock will stop you from opening certain apps you want blocked. You can block them temporarily or permanently. If the "Block Permanently" toggle is off, the app will be added to the Temporary list and will only be blocked if the lock is active. You can also remove them from the list whenever you want (except for when the List Lock is active).\nIf you hit the "Block Permanently" toggle and turn it on, the app will be added to the Permanent list and will be blocked regardless of if the blocker is active or not. BE CAREFUL as you cannot remove apps from the Permanent list.</string>
+    <string name="help_msg_target_app">You need to copy the exact package name of the app you want to block (e.g., com.instagram.android).\n\nYou can find the package name of your apps by downloading the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from the Google Play Store.</a></string>
+    <string name="help_msg_temp_bypass">This button will bypass every block and lock for 30 seconds. It won\'t however bypass Settings Lock and Telegram Chat Settings Block, meaning accessibility and device admin pages and telegram\'s Chat Settings will remain locked.</string>
+    <string name="help_msg_uninstall_lock">When active, this lock will prevent you or anyone else from uninstalling this app. The app needs device admin permissions to make this lock functional.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.\nIf Auto Blocker is on, you have to turn it off. Simply go to settings and search "Auto Blocker" and turn it off. You can turn it back on after enabling Uninstall Lock.</string>
+    <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won\'t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).</string>
+    <string name="help_msg_settings_lock">When active, this lock will block you from opening the ENTIRE accessibility page (you will not be able to turn on/off or change settings related to features like TalkBack, Spoken assistance, Visibility enhancements, etc.) and device admin (if Uninstall Lock is active) page in settings until the timer runs out.\nThis is made to prevent you from disabling the app\'s accessibility and device admin permissions which would cause the app to lose its functionality. This lock cannot be bypassed by the Temporary Bypass button.</string>
+    <string name="help_msg_telegram_chat">This lock exists because of telegram\'s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app\'s detection scope.\nFor the best protection, we recommend turning off telegram\'s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
+    <string name="help_msg_telegram_app">This lock completely blocks the Telegram app from opening until the timer runs out.</string>
+    <string name="help_msg_reddit_app">This lock completely blocks the Reddit app from opening until the timer runs out.</string>
+    <string name="help_msg_twitter_app">This lock completely blocks the Twitter/X app from opening until the timer runs out.</string>
+    <string name="help_btn_contentdesc">Help Button</string>
+
+    <!-- TAB 4: HISTORY -->
+    <string name="tab_history_title">Action Logs</string>
+    <string name="tab_history_desc">Past 24 hours of blocked activity.</string>
+    <string name="tab_history_empty">No blocks recorded recently.</string>
+    <string name="clear_his">Clear History</string>
+
+    <!-- TIME PICKER & LOCK SCREENS -->
+    <string name="setting_lock_duration">Set Settings Lock Duration</string>
+    <string name="list_lock_duration">Set List Lock Duration</string>
+    <string name="telegram_lock_duration">Set Telegram Lock Duration</string>
+    <string name="reddit_lock_duration">Set Reddit Lock Duration</string>
+    <string name="twitter_lock_duration">Set Twitter/X Lock Duration</string>
+
+    <string name="btn_lock_settings">Lock Settings</string>
+    <string name="btn_lock_list">Lock List</string>
+    <string name="btn_lock_telegram">Lock Telegram</string>
+    <string name="btn_lock_reddit">Lock Reddit</string>
+    <string name="btn_lock_twitter">Lock Twitter</string>
+
+    <string name="fmt_lock_duration">Lock Duration: %1$dd %2$dh %3$dm</string>
+
+    <string name="days">Days</string>
+    <string name="hours">Hours</string>
+    <string name="mins">Minutes</string>
+    <string name="total_hour">Total: 0 hours</string>
+
+    <string name="dialog_title_confirm">Confirm Lock</string>
+    <string name="dialog_msg_confirm">Are you sure? You will not be able to change settings for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_list">Are you sure? You will not be able to remove items from your blocklists for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_telegram">Are you sure? You will not be able to open Telegram for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_reddit">Are you sure? You will not be able to open Reddit for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_twitter">Are you sure? You will not be able to open Twitter/X for:\n\n%1$s</string>
+
+    <string name="admin_explanation">Enabling this lock will prevent the app from being uninstalled.</string>
+
+    <!-- RED WARNING SCREEN -->
+    <string name="warning_blocked_title">ACCESS TO THIS WEBSITE IS BLOCKED!\nDO NOT LOSE</string>
+    <string name="warning_close">You may close in %1$ds</string>
+
+    <!-- ENGINE LOGGING REASONS -->
+    <string name="log_blocked_telegram_chat">Blocked: Telegram Chat Settings</string>
+    <string name="log_blocked_keyword">Keyword: \'%1$s\' in %2$s</string>
+    <string name="reason_telegram_temp">Telegram (Temp Lock)</string>
+    <string name="reason_reddit_temp">Reddit (Temp Lock)</string>
+    <string name="reason_twitter_temp">Twitter/X (Temp Lock)</string>
+    <string name="reason_perm_app">Permanently Blocked App</string>
+    <string name="reason_temp_app">Blocked App (Active Mode)</string>
+    <string name="reason_settings_locked">Settings Locked</string>
+
+    <!-- TOAST MESSAGES -->
+    <string name="toast_item_added">%1$s added.</string>
+    <string name="toast_item_removed">%1$s removed.</string>
+    <string name="toast_import_success">Successfully imported %1$d new sites.</string>
+    <string name="toast_admin_granted">Admin permission granted.</string>
+    <string name="toast_admin_enabled">Device Admin: Enabled</string>
+    <string name="toast_added_to_permanent_list">%1$s added to PERMANENT blocklist.</string>
+    <string name="toast_added_to_temporary_list">%1$s added to TEMPORARY blocklist.</string>
+    <string name="toast_settings_locked">Settings Locked!</string>
+    <string name="toast_list_locked">List Locked!</string>
+    <string name="toast_telegram_app_locked">Telegram Locked!</string>
+    <string name="toast_reddit_app_locked">Reddit Locked!</string>
+    <string name="toast_twitter_app_locked">Twitter/X Locked!</string>
+    <string name="toast_detection_reenabled">Detection Re-enabled</string>
+    <string name="toast_list_saved">List saved to Documents!</string>
+    <string name="toast_history_cleared">History cleared.</string>
+
+    <string name="toast_cannot_remove_locked">Cannot remove sites while list is locked.</string>
+    <string name="toast_permanent_cannot_remove">Permanent blocks cannot be removed.</string>
+    <string name="toast_timer_running">Timer is already running.</string>
+    <string name="toast_settings_lock_active">Settings lock is already active.</string>
+    <string name="toast_telegram_locked">Telegram is already locked.</string>
+    <string name="toast_reddit_locked">Reddit is already locked.</string>
+    <string name="toast_twitter_locked">Twitter/X is already locked.</string>
+    <string name="toast_import_failed">Failed to read file.</string>
+    <string name="toast_admin_denied">Admin permission denied.</string>
+    <string name="toast_admin_disabled">Device Admin: Disabled</string>
+    <string name="toast_package_name_empty">Package name cannot be empty.</string>
+    <string name="toast_already_on_permanent_list">%1$s is already on a permanent list.</string>
+    <string name="toast_already_on_temporary_list">%1$s is already on a temporary list.</string>
+    <string name="toast_enter_website">Please enter a website.</string>
+    <string name="toast_site_exists">This site is already on the list!</string>
+    <string name="toast_select_duration">Please select a duration greater than 0.</string>
+    <string name="toast_save_failed">Failed to save</string>
+    <string name="toast_chat_settings_blocked">Chat Settings are blocked.</string>
+    <string name="toast_browser_error">Error: Could not identify browser.</string>
+    <string name="toast_cannot_go_back">You must wait.</string>
+    <string name="toast_time_tampering">Time tampering detected! All active locks have been penalized with 24 hours.</string>
+    <string name="toast_list_lock_restricts_disable">Cannot disable while List Lock is active.</string>
+
+</resources>

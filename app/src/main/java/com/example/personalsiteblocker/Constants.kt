@@ -1,0 +1,94 @@
+package com.example.personalsiteblocker
+
+object Constants {
+    object Prefs {
+        const val BLOCKER = "BlockedSitesPrefs"
+    }
+
+    object Keys {
+        const val BLOCKED_SITES = "blocked_sites_key"
+        const val APP_BLOCKER_ACTIVE = "app_blocker_active"
+        const val TELEGRAM_BLOCKER_ACTIVE = "telegram_blocker_active"
+        const val TEMP_TELEGRAM_LOCK_END = "temp_telegram_lock_end_time"
+        const val LIST_LOCK_END = "list_lock_end_time"
+        const val SETTINGS_LOCK_END = "settings_lock_end_time"
+        const val CUSTOM_TEMP_APPS = "custom_temp_apps_key"
+        const val CUSTOM_PERM_APPS = "custom_perm_apps_key"
+        const val TEMP_REDDIT_LOCK_END = "temp_reddit_lock_end_time"
+        const val TEMP_TWITTER_LOCK_END = "temp_twitter_lock_end_time"
+        const val PAUSE_DETECTION_END = "pause_detection_end_time"
+    }
+
+    object Packages {
+        const val CHROME = "com.android.chrome"
+        const val SAMSUNG_BROWSER = "com.sec.android.app.sbrowser"
+        const val FIREFOX = "org.mozilla.firefox"
+        const val SETTINGS = "com.android.settings"
+        const val TELEGRAM = "org.telegram.messenger"
+        const val REDDIT = "com.reddit.frontpage"
+        const val TWITTER = "com.twitter.android"
+        const val X_APP = "com.x.android"
+        const val EDGE = "com.microsoft.emmx"
+        const val BRAVE = "com.brave.browser"
+        const val OPERA = "com.opera.browser"
+        const val OPERA_GX = "com.opera.gx"
+        const val DUCKDUCKGO = "com.duckduckgo.mobile.android"
+        const val KIWI = "com.kiwibrowser.browser"
+        const val VIVALDI = "com.vivaldi.browser"
+        const val YANDEX = "ru.yandex.searchplugin"
+        const val UC_BROWSER = "com.UCMobile.intl"
+
+    }
+
+    object Views {
+        const val CHROME_URL_BAR = "com.android.chrome:id/url_bar"
+        const val SAMSUNG_URL_BAR = "com.sec.android.app.sbrowser:id/location_bar_edit_text"
+        const val FIREFOX_URL_BAR = "org.mozilla.firefox:id/url_bar_title"
+        const val EDGE_URL_BAR = "com.microsoft.emmx:id/url_bar"
+        const val BRAVE_URL_BAR = "com.brave.browser:id/url_bar"
+        const val DUCK_URL_BAR = "com.duckduckgo.mobile.android:id/omnibarTextInput"
+        const val OPERA_URL_BAR = "com.opera.browser:id/url_field"
+    }
+
+
+    object Intents {
+        const val EXTRA_LOCK_TYPE = "LOCK_TYPE"
+        const val LOCK_TYPE_SETTINGS = "SETTINGS"
+        const val LOCK_TYPE_LIST = "LIST"
+        const val LOCK_TYPE_TELEGRAM = "TELEGRAM"
+        const val EXTRA_BROWSER_PACKAGE = "BROWSER_PACKAGE_NAME"
+        const val LOCK_TYPE_REDDIT = "REDDIT"
+        const val LOCK_TYPE_TWITTER = "TWITTER"
+    }
+
+    // Accessibility Detection Keywords
+    object Detection {
+        const val CLASS_EDIT_TEXT = "android.widget.EditText"
+
+        // Keywords in a view's resource ID that strongly suggest it is a URL bar
+        val URL_ID_KEYWORDS = setOf(
+            "url", "address", "location", "omnibar",
+            "url_bar", "address_bar", "web_address", "url_field",
+            "location_bar", "browser_url", "search_url"
+        )
+
+        // Phrases in a view's content description that suggest it is a URL bar
+        val URL_DESC_KEYWORDS = setOf(
+            "url", "web address", "address bar", "location bar",
+            "search or type url", "enter address", "enter url",
+            "address and search bar"
+        )
+    }
+
+
+    object System {
+        const val BACKUP_FILE_NAME = "my_blocked_sites_backup.txt"
+        const val MIME_TYPE_TEXT = "text/plain"
+        const val DATE_FORMAT_HISTORY = "yyyy-MM-dd HH:mm:ss"
+        const val SAFE_URL = "https://www.google.com"
+    }
+
+    object Defaults {
+        val TELEGRAM_CHAT_CLUES = listOf("Chat Settings", "Message text size")
+    }
+}
