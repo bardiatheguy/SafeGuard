@@ -6,7 +6,6 @@ import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
@@ -65,10 +64,7 @@ class AppsFragment : Fragment() {
 
         binding.tabLayoutApps.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab?) {
-                val index = tab?.position ?: 0
-                viewModel.setTabIndex(index)
-                appsAdapter.isRemovalAllowed = (index == 0)
-                appsAdapter.notifyItemRangeChanged(0, appsAdapter.itemCount)
+                viewModel.setTabIndex(tab?.position ?: 0)
             }
             override fun onTabUnselected(tab: TabLayout.Tab?) {}
             override fun onTabReselected(tab: TabLayout.Tab?) {}
@@ -83,6 +79,7 @@ class AppsFragment : Fragment() {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.displayedApps.collect { apps ->
+                        appsAdapter.isRemovalAllowed = viewModel.selectedTabIndex.value == 0
                         appsAdapter.submitList(apps)
                     }
                 }

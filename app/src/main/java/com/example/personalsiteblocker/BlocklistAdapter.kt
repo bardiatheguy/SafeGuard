@@ -1,8 +1,13 @@
 package com.example.personalsiteblocker
 
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.os.Build
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.ListAdapter
 import androidx.recyclerview.widget.RecyclerView
@@ -28,6 +33,16 @@ class BlocklistAdapter(
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
         holder.binding.tvSiteName.text = item
+
+        holder.binding.ivCopy.setOnClickListener {
+            val ctx = it.context
+            val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            clipboard.setPrimaryClip(ClipData.newPlainText("item", item))
+            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+                Toast.makeText(ctx, ctx.getString(R.string.toast_copied), Toast.LENGTH_SHORT).show()
+            }
+        }
+
         if (isRemovalAllowed) {
             holder.binding.ivRemove.visibility = View.VISIBLE
             holder.binding.ivRemove.setOnClickListener {

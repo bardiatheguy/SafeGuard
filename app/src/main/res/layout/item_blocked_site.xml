@@ -19,13 +19,21 @@
         android:textStyle="bold" />
 
     <ImageView
+        android:id="@+id/iv_copy"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:src="@drawable/ic_copy"
+        android:contentDescription="@string/desc_copy_item"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:layout_marginEnd="12dp"/>
+
+    <ImageView
         android:id="@+id/iv_remove"
         android:layout_width="24dp"
         android:layout_height="24dp"
         android:src="@android:drawable/ic_menu_close_clear_cancel"
         app:tint="@color/royal_purple"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="@string/desc_remove_item"
-        android:layout_marginStart="16dp" />
+        android:contentDescription="@string/desc_remove_item" />
 
 </LinearLayout>

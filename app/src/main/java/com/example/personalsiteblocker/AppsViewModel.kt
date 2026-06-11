@@ -7,7 +7,6 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import androidx.core.content.edit
-import kotlinx.coroutines.Dispatchers
 
 class AppsViewModel(application: Application) : AndroidViewModel(application) {
     private val prefs = application.getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
@@ -16,9 +15,7 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     private val _isAppBlockerActive = MutableStateFlow(false)
     val isAppBlockerActive = _isAppBlockerActive.asStateFlow()
     private val _selectedTabIndex = MutableStateFlow(0)
-    private fun str(id: Int, vararg args: Any) = getApplication<Application>().getString(id, *args)
-
-
+    val selectedTabIndex = _selectedTabIndex.asStateFlow()
     val displayedApps: StateFlow<List<String>> = combine(
         _tempApps, _permApps, _selectedTabIndex
     ) { temp, perm, tabIndex ->
@@ -26,11 +23,10 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
             temp.toList()
         else perm.toList()
     }
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     private val _uiEvent = MutableSharedFlow<String>()
     val uiEvent = _uiEvent.asSharedFlow()
+    private fun str(id: Int, vararg args: Any) = getApplication<Application>().getString(id, *args)
 
     init {
         _tempApps.value = prefs.getStringSet(Constants.Keys.CUSTOM_TEMP_APPS, emptySet()) ?: emptySet()

@@ -104,6 +104,11 @@
     <string name="help_msg_twitter_app">This lock completely blocks the Twitter/X app from opening until the timer runs out.</string>
     <string name="help_btn_contentdesc">Help Button</string>
 
+
+    <!-- CLIPBOARD -->
+    <string name="desc_copy_item">Copy item</string>
+
+
     <!-- TAB 4: HISTORY -->
     <string name="tab_history_title">Action Logs</string>
     <string name="tab_history_desc">Past 24 hours of blocked activity.</string>
@@ -192,5 +197,6 @@
     <string name="toast_cannot_go_back">You must wait.</string>
     <string name="toast_time_tampering">Time tampering detected! All active locks have been penalized with 24 hours.</string>
     <string name="toast_list_lock_restricts_disable">Cannot disable while List Lock is active.</string>
+    <string name="toast_copied">Copied</string>
 
 </resources>
