@@ -14,10 +14,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PersonalSiteBlocker">
 
-        <activity
-            android:name=".WarningActivity"
-            android:exported="false"/>
-
         <service
             android:name=".MyAccessibilityService"
             android:exported="true"
@@ -31,6 +27,10 @@
         </service>
 
         <activity
+            android:name=".WarningActivity"
+            android:exported="false"/>
+
+        <activity
             android:name=".MainActivity"
             android:exported="true">
             <intent-filter>
@@ -41,6 +41,8 @@
 
         <activity android:name=".LockActivity"
             android:screenOrientation="fullSensor"/>
+
+        <activity android:name=".AddCustomLockActivity" android:exported="false"/>
 
 
         <receiver

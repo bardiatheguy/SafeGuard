@@ -90,8 +90,8 @@
                     android:layout_width="18dp"
                     android:layout_height="18dp"
                     android:src="@drawable/ic_help_circle"
+                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
-                    android:contentDescription="@string/desc_help_icon"
                     android:background="?attr/selectableItemBackgroundBorderless"/>
             </LinearLayout>
 
@@ -218,8 +218,8 @@
                 android:layout_width="18dp"
                 android:layout_height="18dp"
                 android:src="@drawable/ic_help_circle"
+                android:contentDescription="@string/help_btn_contentdesc"
                 android:layout_marginStart="8dp"
-                android:contentDescription="@string/desc_help_icon"
                 android:background="?attr/selectableItemBackgroundBorderless"/>
         </LinearLayout>
 

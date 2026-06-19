@@ -1,26 +1,20 @@
 package com.example.personalsiteblocker
 
 import android.app.Application
-import android.content.Context
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableSharedFlow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
 import androidx.core.content.edit
+import java.util.UUID
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
-class LocksViewModel(application: Application) : AndroidViewModel(application) {
-    private val prefs = application.getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
-    private val _uiEvent = MutableSharedFlow<String>()
-    val uiEvent = _uiEvent.asSharedFlow()
+class LocksViewModel(application: Application) : BasePrefsViewModel(application) {
     private val _isTelegramBlockerActive = MutableStateFlow(false)
     val isTelegramBlockerActive = _isTelegramBlockerActive.asStateFlow()
-    private fun str(id: Int, vararg args: Any) = getApplication<Application>().getString(id, *args)
+    private val _customLocks = MutableStateFlow<List<CustomLock>>(emptyList())
+    val customLocks = _customLocks.asStateFlow()
 
     init {
         refreshStates()
+        loadCustomLocks()
     }
 
     fun refreshStates() {
@@ -28,10 +22,9 @@ class LocksViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleTelegramBlocker() {
-        val listLockEnd = prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L)
         val currentState = _isTelegramBlockerActive.value
 
-        if (currentState && listLockEnd > System.currentTimeMillis()) {
+        if (currentState && isListLockActive()) {
             emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
             return
         }
@@ -46,9 +39,8 @@ class LocksViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit { putLong(Constants.Keys.PAUSE_DETECTION_END, endTime) }
     }
 
-    fun canDisableUninstallLock(): Boolean {
-        val listLockEnd = prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L)
-        if (listLockEnd > System.currentTimeMillis()) {
+    fun checkAndBlockIfListLocked(): Boolean {
+        if (isListLockActive()) {
             emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
             return false
         }
@@ -63,11 +55,34 @@ class LocksViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit { putLong(prefKey, 0L) }
     }
 
-    fun isListLockActive(): Boolean {
-        return prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L) > System.currentTimeMillis()
+    fun loadCustomLocks() {
+        val json = prefs.getString(Constants.Keys.CUSTOM_PLATFORM_LOCKS, "") ?: ""
+        _customLocks.value = CustomLock.listFromJson(json)
     }
 
-    private fun emitUiEvent(message: String) {
-        viewModelScope.launch { _uiEvent.emit(message) }
+    fun addCustomLock(name: String, packageName: String) {
+        val newLock = CustomLock(
+            id = UUID.randomUUID().toString(),
+            name = name,
+            packageName = packageName
+        )
+        val updated = _customLocks.value + newLock
+        _customLocks.value = updated
+        prefs.edit { putString(Constants.Keys.CUSTOM_PLATFORM_LOCKS, CustomLock.listToJson(updated)) }
+        emitUiEvent(str(R.string.toast_custom_lock_added, name))
+    }
+
+    fun removeCustomLock(lock: CustomLock) {
+        if (isListLockActive()) {
+            emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
+            return
+        }
+        val updated = _customLocks.value.filter { it.id != lock.id }
+        _customLocks.value = updated
+        prefs.edit {
+            putString(Constants.Keys.CUSTOM_PLATFORM_LOCKS, CustomLock.listToJson(updated))
+            remove(lock.prefKey)
+        }
+        emitUiEvent(str(R.string.toast_custom_lock_removed, lock.name))
     }
 }

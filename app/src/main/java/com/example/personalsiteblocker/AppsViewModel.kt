@@ -1,15 +1,11 @@
 package com.example.personalsiteblocker
 
 import android.app.Application
-import android.content.Context
-import androidx.lifecycle.AndroidViewModel
+import androidx.core.content.edit
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.*
-import kotlinx.coroutines.launch
-import androidx.core.content.edit
 
-class AppsViewModel(application: Application) : AndroidViewModel(application) {
-    private val prefs = application.getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
+class AppsViewModel(application: Application) : BasePrefsViewModel(application) {
     private val _tempApps = MutableStateFlow<Set<String>>(emptySet())
     private val _permApps = MutableStateFlow<Set<String>>(emptySet())
     private val _isAppBlockerActive = MutableStateFlow(false)
@@ -21,12 +17,10 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     ) { temp, perm, tabIndex ->
         if (tabIndex == 0)
             temp.toList()
-        else perm.toList()
+        else
+            perm.toList()
     }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
-    private val _uiEvent = MutableSharedFlow<String>()
-    val uiEvent = _uiEvent.asSharedFlow()
-    private fun str(id: Int, vararg args: Any) = getApplication<Application>().getString(id, *args)
 
     init {
         _tempApps.value = prefs.getStringSet(Constants.Keys.CUSTOM_TEMP_APPS, emptySet()) ?: emptySet()
@@ -39,8 +33,7 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun toggleAppBlocker() {
-        val listLockEndTime = prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L)
-        if (_isAppBlockerActive.value && listLockEndTime > System.currentTimeMillis()) {
+        if (_isAppBlockerActive.value && isListLockActive()) {
             emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
             return
         }
@@ -57,7 +50,7 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
             }
             val newSet = _permApps.value.toMutableSet().apply { add(packageName) }
             _permApps.value = newSet
-            prefs.edit { putStringSet(Constants.Keys.CUSTOM_PERM_APPS, newSet)}
+            prefs.edit { putStringSet(Constants.Keys.CUSTOM_PERM_APPS, newSet) }
             emitUiEvent(str(R.string.toast_added_to_permanent_list, packageName))
         }
         else {
@@ -73,7 +66,7 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun removeTempApp(packageName: String) {
-        if (prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L) > System.currentTimeMillis()) {
+        if (isListLockActive()) {
             emitUiEvent(str(R.string.toast_cannot_remove_locked))
             return
         }
@@ -81,9 +74,5 @@ class AppsViewModel(application: Application) : AndroidViewModel(application) {
         _tempApps.value = newSet
         prefs.edit { putStringSet(Constants.Keys.CUSTOM_TEMP_APPS, newSet) }
         emitUiEvent(str(R.string.toast_item_removed, packageName))
-    }
-
-    private fun emitUiEvent(message: String) {
-        viewModelScope.launch { _uiEvent.emit(message) }
     }
 }

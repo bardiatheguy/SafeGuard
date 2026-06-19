@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true"
-    android:background="#121212">
+    android:background="@color/surface_dark">
 
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment"

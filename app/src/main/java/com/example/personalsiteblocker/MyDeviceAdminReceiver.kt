@@ -13,6 +13,6 @@ class MyDeviceAdminReceiver : DeviceAdminReceiver() {
 
     override fun onDisabled(context: Context, intent: Intent) {
         super.onDisabled(context, intent)
-        Toast.makeText(context,context.getString(R.string.toast_admin_disabled), Toast.LENGTH_SHORT).show()
+        Toast.makeText(context, context.getString(R.string.toast_admin_disabled), Toast.LENGTH_SHORT).show()
     }
 }

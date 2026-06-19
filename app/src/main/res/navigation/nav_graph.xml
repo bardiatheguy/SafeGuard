@@ -7,25 +7,25 @@
     <fragment
         android:id="@+id/nav_websites"
         android:name="com.example.personalsiteblocker.WebsitesFragment"
-        android:label="Websites" />
+        android:label="@string/nav_websites"/>
 
     <fragment
         android:id="@+id/nav_apps"
         android:name="com.example.personalsiteblocker.AppsFragment"
-        android:label="Apps" />
+        android:label="@string/nav_apps"/>
 
     <fragment
         android:id="@+id/nav_locks"
         android:name="com.example.personalsiteblocker.LocksFragment"
-        android:label="Locks" />
+        android:label="@string/nav_locks"/>
 
     <fragment
         android:id="@+id/nav_history"
         android:name="com.example.personalsiteblocker.HistoryFragment"
-        android:label="History" />
+        android:label="@string/nav_history"/>
 
     <fragment
         android:id="@+id/nav_settings"
         android:name="com.example.personalsiteblocker.SettingsFragment"
-        android:label="Settings" />
+        android:label="@string/nav_settings"/>
 </navigation>

@@ -10,6 +10,7 @@
     <string name="btn_cancel">Cancel</string>
     <string name="close">Close</string>
     <string name="btn_got_it">Got it</string>
+    <string name="remove">Remove</string>
 
     <!-- BOTTOM NAVIGATION -->
     <string name="nav_websites">Websites</string>
@@ -78,17 +79,32 @@
     <string name="twitter_app_block">Twitter/X App Lock: OFF</string>
     <string name="twitter_app_lock_status">Twitter/X App Lock: %1$s</string>
 
+    <!-- Custom Platform Locks -->
+    <string name="add_custom_platform_lock">Add Custom Platform Lock</string>
+    <string name="add_custom_lock_title">New Platform Lock</string>
+    <string name="custom_lock_name_label">Display Name</string>
+    <string name="custom_lock_name_hint">e.g. Instagram</string>
+    <string name="custom_lock_package_label">Package Name</string>
+    <string name="custom_lock_package_hint">e.g. com.instagram.android</string>
+    <string name="custom_lock_package_hint_desc">You can find package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from the Google Play Store.</a></string>
+    <string name="btn_add_custom_lock">Add Lock</string>
+    <string name="custom_lock_duration_title">Set Lock Duration</string>
+    <string name="btn_lock_custom">Lock App</string>
+    <string name="dialog_msg_confirm_custom">Are you sure? You will not be able to open %1$s for:\n\n%2$s</string>
+    <string name="reason_custom_lock">Custom App Lock</string>
+    <string name="dialog_title_remove_custom_lock">Remove Lock</string>
+    <string name="dialog_msg_remove_custom_lock">Remove the \'%1$s\' lock?\nThis will also clear any active timer.</string>
+    <string name="desc_remove_custom_lock">Remove custom lock</string>
+    <string name="fmt_custom_lock_status">%1$s: %2$s</string>
+
 
     <!-- HELP DIALOG MESSAGES -->
-    <string name="desc_help_icon">Help information</string>
     <string name="help_temp_bypass">Temporary Bypass</string>
     <string name="help_uninstall_lock">Uninstall Lock</string>
     <string name="help_list_lock">List Lock</string>
     <string name="help_settings_lock">Settings Lock</string>
     <string name="help_telegram_chat">Telegram Chat Block</string>
-    <string name="help_telegram_app">Telegram App Lock</string>
-    <string name="help_reddit_app">Reddit App Lock</string>
-    <string name="help_twitter_app">Twitter/X App Lock</string>
+    <string name="help_platform_specific">Platform Specific Locks</string>
     <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.</string>
     <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\n The app has minimal battery usage and it\'s in a sleeping state most of the time.</string>
     <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
@@ -99,9 +115,7 @@
     <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won\'t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).</string>
     <string name="help_msg_settings_lock">When active, this lock will block you from opening the ENTIRE accessibility page (you will not be able to turn on/off or change settings related to features like TalkBack, Spoken assistance, Visibility enhancements, etc.) and device admin (if Uninstall Lock is active) page in settings until the timer runs out.\nThis is made to prevent you from disabling the app\'s accessibility and device admin permissions which would cause the app to lose its functionality. This lock cannot be bypassed by the Temporary Bypass button.</string>
     <string name="help_msg_telegram_chat">This lock exists because of telegram\'s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app\'s detection scope.\nFor the best protection, we recommend turning off telegram\'s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
-    <string name="help_msg_telegram_app">This lock completely blocks the Telegram app from opening until the timer runs out.</string>
-    <string name="help_msg_reddit_app">This lock completely blocks the Reddit app from opening until the timer runs out.</string>
-    <string name="help_msg_twitter_app">This lock completely blocks the Twitter/X app from opening until the timer runs out.</string>
+    <string name="help_msg_platform_specific">These locks completely block specific apps from opening until their timer runs out.\nIf you want to block a custom app, use the \"Add Custom Platform Lock\" button at the bottom to create locks for any other app using its package name. You can remove the custom locks whenever you want.</string>
     <string name="help_btn_contentdesc">Help Button</string>
 
 
@@ -174,9 +188,7 @@
     <string name="toast_detection_reenabled">Detection Re-enabled</string>
     <string name="toast_list_saved">List saved to Documents!</string>
     <string name="toast_history_cleared">History cleared.</string>
-
     <string name="toast_cannot_remove_locked">Cannot remove sites while list is locked.</string>
-    <string name="toast_permanent_cannot_remove">Permanent blocks cannot be removed.</string>
     <string name="toast_timer_running">Timer is already running.</string>
     <string name="toast_settings_lock_active">Settings lock is already active.</string>
     <string name="toast_telegram_locked">Telegram is already locked.</string>
@@ -198,5 +210,10 @@
     <string name="toast_time_tampering">Time tampering detected! All active locks have been penalized with 24 hours.</string>
     <string name="toast_list_lock_restricts_disable">Cannot disable while List Lock is active.</string>
     <string name="toast_copied">Copied</string>
+    <string name="toast_custom_app_locked">%1$s Locked!</string>
+    <string name="toast_custom_lock_name_empty">Please enter a display name.</string>
+    <string name="toast_custom_lock_added">%1$s lock added.</string>
+    <string name="toast_custom_lock_removed">%1$s lock removed.</string>
+    <string name="toast_cannot_remove_timer_active">Cannot remove while the timer is active.</string>
 
 </resources>

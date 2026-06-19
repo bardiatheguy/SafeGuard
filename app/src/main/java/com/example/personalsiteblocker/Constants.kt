@@ -17,27 +17,15 @@ object Constants {
         const val TEMP_REDDIT_LOCK_END = "temp_reddit_lock_end_time"
         const val TEMP_TWITTER_LOCK_END = "temp_twitter_lock_end_time"
         const val PAUSE_DETECTION_END = "pause_detection_end_time"
+        const val CUSTOM_PLATFORM_LOCKS = "custom_platform_locks"
     }
 
     object Packages {
-        const val CHROME = "com.android.chrome"
         const val SAMSUNG_BROWSER = "com.sec.android.app.sbrowser"
-        const val FIREFOX = "org.mozilla.firefox"
-        const val SETTINGS = "com.android.settings"
         const val TELEGRAM = "org.telegram.messenger"
         const val REDDIT = "com.reddit.frontpage"
         const val TWITTER = "com.twitter.android"
         const val X_APP = "com.x.android"
-        const val EDGE = "com.microsoft.emmx"
-        const val BRAVE = "com.brave.browser"
-        const val OPERA = "com.opera.browser"
-        const val OPERA_GX = "com.opera.gx"
-        const val DUCKDUCKGO = "com.duckduckgo.mobile.android"
-        const val KIWI = "com.kiwibrowser.browser"
-        const val VIVALDI = "com.vivaldi.browser"
-        const val YANDEX = "ru.yandex.searchplugin"
-        const val UC_BROWSER = "com.UCMobile.intl"
-
     }
 
     object Views {
@@ -59,6 +47,10 @@ object Constants {
         const val EXTRA_BROWSER_PACKAGE = "BROWSER_PACKAGE_NAME"
         const val LOCK_TYPE_REDDIT = "REDDIT"
         const val LOCK_TYPE_TWITTER = "TWITTER"
+        const val LOCK_TYPE_CUSTOM = "CUSTOM"
+        const val EXTRA_CUSTOM_LOCK_PREF_KEY = "EXTRA_CUSTOM_LOCK_PREF_KEY"
+        const val EXTRA_CUSTOM_LOCK_NAME = "EXTRA_CUSTOM_LOCK_NAME"
+        const val EXTRA_CUSTOM_LOCK_PACKAGE = "EXTRA_CUSTOM_LOCK_PACKAGE"
     }
 
     // Accessibility Detection Keywords

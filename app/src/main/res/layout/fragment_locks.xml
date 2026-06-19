@@ -222,13 +222,27 @@
             android:padding="16dp"
             android:layout_marginBottom="24dp">
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/category3_locks"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
-                android:textSize="16sp"/>
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/category3_locks"
+                    android:textColor="@color/text_primary"
+                    android:textStyle="bold"
+                    android:textSize="16sp"/>
+                <ImageView
+                    android:id="@+id/iv_help_platform_specific"
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_help_circle"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:layout_marginStart="8dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"/>
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -286,14 +300,6 @@
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
-                <ImageView
-                    android:id="@+id/iv_help_telegram_app"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
-                    android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
 
                 <Space
                     android:layout_width="0dp"
@@ -328,14 +334,6 @@
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
-                <ImageView
-                    android:id="@+id/iv_help_reddit_app"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
-                    android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
 
                 <Space
                     android:layout_width="0dp"
@@ -370,14 +368,6 @@
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
-                <ImageView
-                    android:id="@+id/iv_help_twitter_app"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
-                    android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
 
                 <Space
                     android:layout_width="0dp"
@@ -392,6 +382,47 @@
                     app:backgroundTint="@color/royal_purple"
                     app:cornerRadius="8dp"/>
             </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/container_custom_platform_locks"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"/>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/surface_light"
+                android:layout_marginVertical="12dp"/>
+
+            <LinearLayout
+                android:id="@+id/btn_add_custom_platform_lock"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:background="@drawable/bg_dashed_border"
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginTop="12dp"
+                android:layerType="software"
+                android:clickable="true"
+                android:focusable="true">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:src="@drawable/ic_add_circle"
+                    android:importantForAccessibility="no"
+                    android:layout_marginEnd="8dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/add_custom_platform_lock"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="14sp"/>
+            </LinearLayout>
+
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

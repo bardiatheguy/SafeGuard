@@ -47,7 +47,7 @@ class BlocklistAdapter(
             holder.binding.ivRemove.visibility = View.VISIBLE
             holder.binding.ivRemove.setOnClickListener {
                 val pos = holder.bindingAdapterPosition
-                if (pos != RecyclerView.NO_ID.toInt())
+                if (pos != RecyclerView.NO_POSITION)
                     onRemoveClick?.invoke(getItem(pos), pos)
             }
         }

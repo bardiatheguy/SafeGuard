@@ -2,6 +2,8 @@ package com.example.personalsiteblocker
 
 import android.accessibilityservice.AccessibilityService
 import android.accessibilityservice.AccessibilityServiceInfo
+import android.app.admin.DevicePolicyManager
+import android.content.ComponentName
 import android.content.Intent
 import android.content.SharedPreferences
 import android.util.Log
@@ -10,11 +12,12 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import com.example.personalsiteblocker.database.AppDatabase
 import com.example.personalsiteblocker.database.HistoryLog
-import kotlinx.coroutines.*
 import java.text.SimpleDateFormat
+import java.util.ArrayDeque
 import java.util.Date
 import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.*
 
 class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -34,12 +37,15 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private var pauseDetectionEndTime = 0L
     private var samsungPollingJob: Job? = null
     private lateinit var prefs: SharedPreferences
-    private lateinit var dpm: android.app.admin.DevicePolicyManager
-    private lateinit var adminComponent: android.content.ComponentName
-    private val nodeQueue = java.util.ArrayDeque<AccessibilityNodeInfo>(32)
+    private lateinit var dpm: DevicePolicyManager
+    private lateinit var adminComponent: ComponentName
+    private val nodeQueue = ArrayDeque<AccessibilityNodeInfo>(32)
     private val foundClueSet = mutableSetOf<String>()
     private val dateFormat = SimpleDateFormat(Constants.System.DATE_FORMAT_HISTORY, Locale.getDefault())
     private val historyDao by lazy { AppDatabase.getDatabase(applicationContext).historyDao() }
+    private val customPlatformLockEndTimes = mutableMapOf<String, Long>()
+    private val customPlatformLockNames = mutableMapOf<String, String>()
+    private val prefKeyToPackage = mutableMapOf<String, String>()
 
     override fun onCreate() {
         super.onCreate()
@@ -69,6 +75,14 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
                 targetSet.clear()
                 targetSet.addAll(sharedPreferences.getStringSet(key, emptySet()) ?: emptySet())
             }
+            Constants.Keys.CUSTOM_PLATFORM_LOCKS -> reloadCustomPlatformLocks()
+            else -> {
+                if (key.startsWith("custom_lock_end_")) {
+                    prefKeyToPackage[key]?.let { pkg ->
+                        customPlatformLockEndTimes[pkg] = sharedPreferences.getLong(key, 0L)
+                    }
+                }
+            }
         }
     }
 
@@ -76,8 +90,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         super.onServiceConnected()
         loadSettingsFromStorage()
         updateServiceInfo()
-        dpm = getSystemService(DEVICE_POLICY_SERVICE) as android.app.admin.DevicePolicyManager
-        adminComponent = android.content.ComponentName(this, MyDeviceAdminReceiver::class.java)
+        dpm = getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
+        adminComponent = ComponentName(this, MyDeviceAdminReceiver::class.java)
     }
 
     private fun loadSettingsFromStorage() {
@@ -98,6 +112,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         listLockEndTime = prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L)
 
         pauseDetectionEndTime = prefs.getLong(Constants.Keys.PAUSE_DETECTION_END, 0L)
+
+        reloadCustomPlatformLocks()
     }
 
     private fun updateServiceInfo() {
@@ -150,14 +166,14 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             (packageName == Constants.Packages.TWITTER || packageName == Constants.Packages.X_APP) && twitterBlockEndTime > currentTime -> R.string.reason_twitter_temp
             customPermBlockedApps.contains(packageName) -> R.string.reason_perm_app
             isAppBlockerActive && customTempBlockedApps.contains(packageName) -> R.string.reason_temp_app
+            (customPlatformLockEndTimes[packageName] ?: 0L) > currentTime -> R.string.reason_custom_lock
             else -> null
         }
 
-        return reason?.let {
-            blockAction("${getString(it)}: $packageName")
-            true
-        }
-            ?: false
+        if (reason == null)
+            return false
+        blockAction("${getString(reason)}: $packageName")
+        return true
     }
 
     private fun checkUrlAndContent(packageName: String, rootNode: AccessibilityNodeInfo, isPaused: Boolean) {
@@ -298,7 +314,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
         val isUninstallLockActive = dpm.isAdminActive(adminComponent)
 
-        val queue = java.util.ArrayDeque<AccessibilityNodeInfo>()
+        val queue = ArrayDeque<AccessibilityNodeInfo>()
         queue.add(rootNode)
 
         while (queue.isNotEmpty()) {
@@ -369,6 +385,19 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             putExtra(Constants.Intents.EXTRA_BROWSER_PACKAGE, browserPackage)
         }
         startActivity(intent)
+    }
+
+    private fun reloadCustomPlatformLocks() {
+        customPlatformLockEndTimes.clear()
+        customPlatformLockNames.clear()
+        prefKeyToPackage.clear()
+        val json = prefs.getString(Constants.Keys.CUSTOM_PLATFORM_LOCKS, "") ?: ""
+        val locks = CustomLock.listFromJson(json)
+        for (lock in locks) {
+            customPlatformLockNames[lock.packageName] = lock.name
+            customPlatformLockEndTimes[lock.packageName] = prefs.getLong(lock.prefKey, 0L)
+            prefKeyToPackage[lock.prefKey] = lock.packageName
+        }
     }
 
     override fun onInterrupt() { stopSamsungPolling() }

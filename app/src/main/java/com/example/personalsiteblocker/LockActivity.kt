@@ -5,17 +5,18 @@ import android.widget.NumberPicker
 import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import com.example.personalsiteblocker.databinding.ActivityLockBinding
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
-import androidx.core.content.edit
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 
 class LockActivity : AppCompatActivity() {
-
     private lateinit var binding: ActivityLockBinding
     private lateinit var lockConfig: LockConfig
+    private var customPrefKey: String = ""
+    private var customLockName: String = ""
     private enum class LockConfig(
         val intentExtra: String,
         @param:StringRes val titleRes: Int,
@@ -28,7 +29,8 @@ class LockActivity : AppCompatActivity() {
         LIST(Constants.Intents.LOCK_TYPE_LIST, R.string.list_lock_duration, R.string.btn_lock_list, R.string.dialog_msg_confirm_list, R.string.toast_list_locked, Constants.Keys.LIST_LOCK_END),
         TELEGRAM(Constants.Intents.LOCK_TYPE_TELEGRAM, R.string.telegram_lock_duration, R.string.btn_lock_telegram, R.string.dialog_msg_confirm_telegram, R.string.toast_telegram_app_locked, Constants.Keys.TEMP_TELEGRAM_LOCK_END),
         REDDIT(Constants.Intents.LOCK_TYPE_REDDIT, R.string.reddit_lock_duration, R.string.btn_lock_reddit, R.string.dialog_msg_confirm_reddit, R.string.toast_reddit_app_locked, Constants.Keys.TEMP_REDDIT_LOCK_END),
-        TWITTER(Constants.Intents.LOCK_TYPE_TWITTER, R.string.twitter_lock_duration, R.string.btn_lock_twitter, R.string.dialog_msg_confirm_twitter, R.string.toast_twitter_app_locked, Constants.Keys.TEMP_TWITTER_LOCK_END);
+        TWITTER(Constants.Intents.LOCK_TYPE_TWITTER, R.string.twitter_lock_duration, R.string.btn_lock_twitter, R.string.dialog_msg_confirm_twitter, R.string.toast_twitter_app_locked, Constants.Keys.TEMP_TWITTER_LOCK_END),
+        CUSTOM(Constants.Intents.LOCK_TYPE_CUSTOM, R.string.custom_lock_duration_title, R.string.btn_lock_custom, R.string.dialog_msg_confirm_custom, R.string.toast_custom_app_locked, "");
 
         companion object {
             fun fromIntent(extra: String?): LockConfig {
@@ -47,8 +49,16 @@ class LockActivity : AppCompatActivity() {
         lockConfig = LockConfig.fromIntent(lockTypeExtra)
 
 
-        binding.tvLockTitle.text = getString(lockConfig.titleRes)
-        binding.btnConfirmLock.text = getString(lockConfig.buttonRes)
+        if (lockConfig == LockConfig.CUSTOM) {
+            customLockName = intent.getStringExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_NAME) ?: "Lock"
+            customPrefKey = intent.getStringExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_PREF_KEY) ?: ""
+            binding.tvLockTitle.text = getString(R.string.custom_lock_duration_title)
+            binding.btnConfirmLock.text = getString(R.string.btn_lock_custom)
+        }
+        else {
+            binding.tvLockTitle.text = getString(lockConfig.titleRes)
+            binding.btnConfirmLock.text = getString(lockConfig.buttonRes)
+        }
 
         setupPickers()
 
@@ -93,12 +103,12 @@ class LockActivity : AppCompatActivity() {
 
     private fun showConfirmationDialog(duration: Long) {
         val timeString = binding.tvPreviewTime.text.toString()
-
+        val message = if (lockConfig == LockConfig.CUSTOM) { getString(R.string.dialog_msg_confirm_custom, customLockName, timeString) } else { getString(lockConfig.dialogMsgRes, timeString) }
 
         MaterialAlertDialogBuilder(this)
             .setTitle(getString(R.string.dialog_title_confirm))
-            .setMessage(getString(lockConfig.dialogMsgRes, timeString))
-            .setPositiveButton(getString(lockConfig.buttonRes)) { _, _ ->
+            .setMessage(message)
+            .setPositiveButton(binding.btnConfirmLock.text) { _, _ ->
                 applyLock(duration)
             }
             .setNegativeButton(getString(R.string.btn_cancel), null)
@@ -107,11 +117,18 @@ class LockActivity : AppCompatActivity() {
 
     private fun applyLock(duration: Long) {
         val endTime = System.currentTimeMillis() + duration
+        val actualPrefKey = if (lockConfig == LockConfig.CUSTOM) customPrefKey else lockConfig.prefKey
+        val toastMessage = if (lockConfig == LockConfig.CUSTOM) {
+            getString(R.string.toast_custom_app_locked, customLockName)
+        }
+        else {
+            getString(lockConfig.toastRes)
+        }
 
         getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE).edit {
-            putLong(lockConfig.prefKey, endTime)
+            putLong(actualPrefKey, endTime)
         }
-        Toast.makeText(this, getString(lockConfig.toastRes), Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()
         finish()
     }
 }

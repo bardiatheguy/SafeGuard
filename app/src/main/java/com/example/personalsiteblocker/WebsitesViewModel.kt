@@ -1,34 +1,27 @@
 package com.example.personalsiteblocker
 
 import android.app.Application
-import android.content.Context
 import android.net.Uri
-import androidx.lifecycle.AndroidViewModel
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
+import java.io.BufferedReader
+import java.io.InputStreamReader
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
-import java.io.BufferedReader
-import java.io.InputStreamReader
-import androidx.core.content.edit
-import androidx.core.net.toUri
 
-class WebsitesViewModel(application: Application) : AndroidViewModel(application) {
-
-    private val prefs = application.getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
+class WebsitesViewModel(application: Application) : BasePrefsViewModel(application) {
     private val _masterSites = MutableStateFlow<Set<String>>(emptySet())
     private val _searchQuery = MutableStateFlow("")
     val displayedSites: StateFlow<List<String>> = combine(_masterSites, _searchQuery) { sites, query ->
         if (query.isEmpty())
             sites.toList()
         else
-            sites.filter{ it.contains(query) }
+            sites.filter { it.contains(query) }
     }
         .flowOn(Dispatchers.Default)
         .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
-    private val _uiEvent = MutableSharedFlow<String>()
-    private fun str(id: Int, vararg args: Any) = getApplication<Application>().getString(id, *args)
-    val uiEvent = _uiEvent.asSharedFlow()
 
     init {
         loadSites()
@@ -57,7 +50,7 @@ class WebsitesViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun removeSite(site: String) {
-        if (isListLocked()) {
+        if (isListLockActive()) {
             emitUiEvent(str(R.string.toast_cannot_remove_locked))
             return
         }
@@ -69,10 +62,8 @@ class WebsitesViewModel(application: Application) : AndroidViewModel(application
 
     private fun saveSites(newSet: Set<String>) {
         _masterSites.value = newSet
-
         prefs.edit { putStringSet(Constants.Keys.BLOCKED_SITES, newSet) }
     }
-
 
     fun importSitesFromUri(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
@@ -101,7 +92,6 @@ class WebsitesViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-
     fun exportSitesToUri(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             try {
@@ -126,13 +116,5 @@ class WebsitesViewModel(application: Application) : AndroidViewModel(application
 
         val uri = urlWithScheme.toUri()
         return uri.host?.removePrefix("www.") ?: rawInput
-    }
-
-    private fun isListLocked(): Boolean {
-        return prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L) > System.currentTimeMillis()
-    }
-
-    private fun emitUiEvent(message: String) {
-        viewModelScope.launch { _uiEvent.emit(message) }
     }
 }

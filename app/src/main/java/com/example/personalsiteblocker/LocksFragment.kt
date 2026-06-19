@@ -10,6 +10,7 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -21,13 +22,15 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.personalsiteblocker.databinding.FragmentLocksBinding
+import com.example.personalsiteblocker.databinding.ItemCustomLockRowBinding
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import java.util.Locale
+
 
 class LocksFragment : Fragment() {
     private var _binding: FragmentLocksBinding? = null
@@ -43,6 +46,7 @@ class LocksFragment : Fragment() {
         val button: MaterialButton,
         val statusTextView: TextView,
         @param:StringRes val statusStringResId: Int,
+        val customStatusLabel: String? = null,
         val onTimerCleared: (() -> Unit)? = null
     )
 
@@ -50,6 +54,14 @@ class LocksFragment : Fragment() {
         val message = getString(if (result.resultCode == Activity.RESULT_OK) R.string.toast_admin_granted else R.string.toast_admin_denied)
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
         updateUninstallLockUi()
+    }
+
+    private val addCustomLockLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val name = result.data?.getStringExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_NAME) ?: return@registerForActivityResult
+            val packageName = result.data?.getStringExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_PACKAGE) ?: return@registerForActivityResult
+            viewModel.addCustomLock(name, packageName)
+        }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -91,6 +103,11 @@ class LocksFragment : Fragment() {
                         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
                     }
                 }
+                launch {
+                    viewModel.customLocks.collect { locks ->
+                        renderCustomLocks(locks)
+                    }
+                }
             }
         }
     }
@@ -101,9 +118,7 @@ class LocksFragment : Fragment() {
         binding.ivHelpListLock.setOnClickListener { showHelpDialog(getString(R.string.help_list_lock), getString(R.string.help_msg_list_lock)) }
         binding.ivHelpSettingsLock.setOnClickListener { showHelpDialog(getString(R.string.help_settings_lock), getString(R.string.help_msg_settings_lock)) }
         binding.ivHelpTelegramChat.setOnClickListener { showHelpDialog(getString(R.string.help_telegram_chat), getString(R.string.help_msg_telegram_chat)) }
-        binding.ivHelpTelegramApp.setOnClickListener { showHelpDialog(getString(R.string.help_telegram_app), getString(R.string.help_msg_telegram_app)) }
-        binding.ivHelpRedditApp.setOnClickListener { showHelpDialog(getString(R.string.help_reddit_app), getString(R.string.help_msg_reddit_app)) }
-        binding.ivHelpTwitterApp.setOnClickListener { showHelpDialog(getString(R.string.help_twitter_app), getString(R.string.help_msg_twitter_app)) }
+        binding.ivHelpPlatformSpecific.setOnClickListener { showHelpDialog(getString(R.string.help_platform_specific), getString(R.string.help_msg_platform_specific)) }
     }
 
     private fun setupListeners() {
@@ -116,7 +131,7 @@ class LocksFragment : Fragment() {
         binding.btnUninstallLock.setOnClickListener {
             val isAdmin = devicePolicyManager.isAdminActive(componentName)
             if (isAdmin) {
-                if (viewModel.canDisableUninstallLock()) {
+                if (viewModel.checkAndBlockIfListLocked()) {
                     devicePolicyManager.removeActiveAdmin(componentName)
                     viewLifecycleOwner.lifecycleScope.launch {
                         delay(300.milliseconds)
@@ -133,8 +148,9 @@ class LocksFragment : Fragment() {
             }
         }
 
-        binding.btnTelegramBlocker.setOnClickListener {
-            viewModel.toggleTelegramBlocker()
+        binding.btnTelegramBlocker.setOnClickListener { viewModel.toggleTelegramBlocker() }
+        binding.btnAddCustomPlatformLock.setOnClickListener {
+            addCustomLockLauncher.launch(Intent(requireContext(), AddCustomLockActivity::class.java))
         }
 
         setupLockLauncher(binding.btnTempLock, Constants.Keys.LIST_LOCK_END, Constants.Intents.LOCK_TYPE_LIST, R.string.toast_timer_running)
@@ -195,6 +211,91 @@ class LocksFragment : Fragment() {
         }
     }
 
+    private fun renderCustomLocks(locks: List<CustomLock>) {
+        val currentTime = System.currentTimeMillis()
+
+
+        activeTimers.keys.filter { key ->
+            key.startsWith("custom_lock_end_") && locks.none { it.prefKey == key }
+        }.toList().forEach { key ->
+            activeTimers[key]?.cancel()
+            activeTimers.remove(key)
+        }
+
+        binding.containerCustomPlatformLocks.removeAllViews()
+
+        locks.forEach { lock ->
+
+            val divider = View(requireContext())
+            val dp1 = (resources.displayMetrics.density).toInt()
+            val dp12 = (12 * resources.displayMetrics.density).toInt()
+            divider.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp1).apply {
+                setMargins(0, dp12, 0, dp12)
+            }
+            divider.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
+            binding.containerCustomPlatformLocks.addView(divider)
+
+
+            val rowBinding = ItemCustomLockRowBinding.inflate(layoutInflater, binding.containerCustomPlatformLocks, false)
+            val endTime = viewModel.getLockEndTime(lock.prefKey)
+            val isTimerActive = endTime > currentTime
+
+            val config = LockTimerConfig(
+                prefKey = lock.prefKey,
+                button = rowBinding.btnCustomLockTimer,
+                statusTextView = rowBinding.tvCustomLockStatus,
+                statusStringResId = 0,
+                customStatusLabel = lock.name,
+                onTimerCleared = {
+                    rowBinding.ivDeleteCustomLock.alpha = 1.0f
+                }
+            )
+
+            if (isTimerActive) {
+                activeTimers[lock.prefKey]?.cancel()
+                activeTimers.remove(lock.prefKey)
+                startLockTimer(endTime - currentTime, config)
+                rowBinding.ivDeleteCustomLock.alpha = 0.3f
+            }
+            else {
+                if (endTime > 0L) viewModel.clearLockTimer(lock.prefKey)
+                rowBinding.tvCustomLockStatus.text = getString(R.string.fmt_custom_lock_status, lock.name, getString(R.string.status_off))
+                rowBinding.tvCustomLockStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
+                rowBinding.btnCustomLockTimer.isEnabled = true
+                rowBinding.btnCustomLockTimer.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
+                rowBinding.btnCustomLockTimer.alpha = 1.0f
+                rowBinding.ivDeleteCustomLock.alpha = 1.0f
+            }
+
+            rowBinding.btnCustomLockTimer.setOnClickListener {
+                if (activeTimers.containsKey(lock.prefKey)) {
+                    Toast.makeText(requireContext(), getString(R.string.toast_timer_running), Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                startActivity(Intent(requireContext(), LockActivity::class.java).apply {
+                    putExtra(Constants.Intents.EXTRA_LOCK_TYPE, Constants.Intents.LOCK_TYPE_CUSTOM)
+                    putExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_PREF_KEY, lock.prefKey)
+                    putExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_NAME, lock.name)
+                })
+            }
+
+            rowBinding.ivDeleteCustomLock.setOnClickListener {
+                if (activeTimers.containsKey(lock.prefKey)) {
+                    Toast.makeText(requireContext(), getString(R.string.toast_cannot_remove_timer_active), Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(getString(R.string.dialog_title_remove_custom_lock))
+                    .setMessage(getString(R.string.dialog_msg_remove_custom_lock, lock.name))
+                    .setPositiveButton(getString(R.string.remove)) { _, _ -> viewModel.removeCustomLock(lock) }
+                    .setNegativeButton(getString(R.string.cancel), null)
+                    .show()
+            }
+
+            binding.containerCustomPlatformLocks.addView(rowBinding.root)
+        }
+    }
+
     private fun startLockTimer(durationInMillis: Long, config: LockTimerConfig) {
         config.button.isEnabled = false
         config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
@@ -218,14 +319,25 @@ class LocksFragment : Fragment() {
                 else {
                     "$statusOn (${String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)})"
                 }
-                config.statusTextView.text = getString(config.statusStringResId, formattedTime)
+
+                config.statusTextView.text = when {
+                    config.customStatusLabel != null -> getString(R.string.fmt_custom_lock_status, config.customStatusLabel, formattedTime)
+                    config.statusStringResId != 0 -> getString(config.statusStringResId, formattedTime)
+                    else -> formattedTime
+                }
             }
 
             override fun onFinish() {
                 config.button.isEnabled = true
                 config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
                 config.button.alpha = 1.0f
-                config.statusTextView.text = getString(config.statusStringResId, getString(R.string.status_off))
+
+                val statusOff = getString(R.string.status_off)
+                config.statusTextView.text = when {
+                    config.customStatusLabel != null -> getString(R.string.fmt_custom_lock_status, config.customStatusLabel, statusOff)
+                    config.statusStringResId != 0 -> getString(config.statusStringResId, statusOff)
+                    else -> statusOff
+                }
                 config.statusTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
 
                 viewModel.clearLockTimer(config.prefKey)
@@ -244,16 +356,13 @@ class LocksFragment : Fragment() {
         pauseTimer?.cancel()
         pauseTimer = object : CountDownTimer(durationInMillis, 1000) {
             override fun onTick(millisUntilFinished: Long) {
-                val secondsRemaining = millisUntilFinished / 1000
-                binding.btnPauseDetection.text = getString(R.string.btn_pause_detection_counting, secondsRemaining)
+                binding.btnPauseDetection.text = getString(R.string.btn_pause_detection_counting, millisUntilFinished / 1000)
             }
             override fun onFinish() {
                 binding.btnPauseDetection.isEnabled = true
                 binding.btnPauseDetection.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.error_red))
                 binding.btnPauseDetection.text = getString(R.string.btn_pause_detection)
-
                 viewModel.clearLockTimer(Constants.Keys.PAUSE_DETECTION_END)
-
                 Toast.makeText(requireContext(), getString(R.string.toast_detection_reenabled), Toast.LENGTH_SHORT).show()
                 pauseTimer = null
             }
@@ -267,7 +376,6 @@ class LocksFragment : Fragment() {
 
     private fun updateToggleUi(isActive: Boolean, button: MaterialButton, textView: TextView, @StringRes stringRes: Int) {
         val listLockActive = viewModel.isListLockActive()
-
         val statusText = getString(if (isActive) R.string.status_on else R.string.status_off)
         textView.text = getString(stringRes, statusText)
 
@@ -283,14 +391,6 @@ class LocksFragment : Fragment() {
             button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
             button.alpha = 1.0f
         }
-    }
-
-    private fun showHelpDialog(title: String, message: String) {
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton(getString(R.string.btn_got_it), null)
-            .show()
     }
 
     override fun onDestroyView() {

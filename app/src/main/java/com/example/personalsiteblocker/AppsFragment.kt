@@ -1,12 +1,9 @@
 package com.example.personalsiteblocker
 
-import android.content.Context
 import android.os.Bundle
-import android.text.method.LinkMovementMethod
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -16,12 +13,10 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.personalsiteblocker.databinding.FragmentAppsBinding
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.launch
 
 class AppsFragment : Fragment() {
-
     private var _binding: FragmentAppsBinding? = null
     private val binding get() = _binding!!
     private val viewModel: AppsViewModel by viewModels()
@@ -98,8 +93,7 @@ class AppsFragment : Fragment() {
     }
 
     private fun updateAppBlockerUi(isActive: Boolean) {
-        val prefs = requireContext().getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
-        val listLockActive = prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L) > System.currentTimeMillis()
+        val listLockActive = viewModel.isListLockActive()
         val statusText = getString(if (isActive) R.string.status_on else R.string.status_off)
 
         binding.tvAppBlockerStatus.text = getString(R.string.app_blocker_status, statusText)
@@ -116,15 +110,6 @@ class AppsFragment : Fragment() {
             binding.btnAppBlockerToggle.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
             binding.btnAppBlockerToggle.alpha = 1.0f
         }
-    }
-
-    private fun showHelpDialog(title: String, message: CharSequence) {
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(title)
-            .setMessage(message)
-            .setPositiveButton(getString(R.string.btn_got_it), null)
-            .show()
-        dialog.findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
     }
 
     override fun onDestroyView() {
