@@ -20,6 +20,7 @@ class SettingsAppearanceFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: SettingsAppearanceViewModel by viewModels()
     private val themeModes = ThemeMode.entries
+    private val appLanguages = AppLanguage.entries
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentSettingsAppearanceBinding.inflate(inflater, container, false)
@@ -30,6 +31,7 @@ class SettingsAppearanceFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupThemeDropdown()
+        setupLanguageDropdown()
         setupListeners()
         observeViewModel()
     }
@@ -50,6 +52,22 @@ class SettingsAppearanceFragment : Fragment() {
         }
     }
 
+    private fun setupLanguageDropdown() {
+        binding.activeAppLanguage.setSimpleItems(R.array.language_options)
+
+        binding.activeAppLanguage.setOnItemClickListener { _, _, position, _ ->
+            val language = appLanguages[position]
+
+            binding.activeAppLanguage.dismissDropDown()
+            binding.activeAppLanguage.clearFocus()
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                delay(200.milliseconds)
+                viewModel.setAppLanguage(language)
+            }
+        }
+    }
+
     private fun setupListeners() {
         binding.ivBack.setOnRippleClickListener {
             findNavController().popBackStack()
@@ -59,11 +77,22 @@ class SettingsAppearanceFragment : Fragment() {
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.themeMode.collect { mode ->
-                    val label = resources.getStringArray(R.array.theme_mode_options)[mode.ordinal]
+                launch {
+                    viewModel.themeMode.collect { mode ->
+                        val label = resources.getStringArray(R.array.theme_mode_options)[mode.ordinal]
 
-                    if (binding.activeThemeMode.text.toString() != label) {
-                        binding.activeThemeMode.setText(label, false)
+                        if (binding.activeThemeMode.text.toString() != label) {
+                            binding.activeThemeMode.setText(label, false)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.appLanguage.collect { language ->
+                        val label = resources.getStringArray(R.array.language_options)[language.ordinal]
+
+                        if (binding.activeAppLanguage.text.toString() != label) {
+                            binding.activeAppLanguage.setText(label, false)
+                        }
                     }
                 }
             }

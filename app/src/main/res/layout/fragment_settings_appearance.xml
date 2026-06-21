@@ -7,6 +7,7 @@
     android:background="@color/true_black"
     android:padding="20dp">
 
+    <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -36,6 +37,46 @@
 
     </LinearLayout>
 
+    <!-- CARD 1: THEME -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:background="@drawable/bg_rounded_input"
+        android:padding="16dp"
+        android:layout_marginBottom="16dp"> <!-- Added bottom margin to separate the cards -->
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/setting_theme_mode"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:textSize="18sp"/> <!-- Made title bigger -->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/til_theme_mode"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+            app:boxStrokeColor="@android:color/transparent"
+            app:hintEnabled="false"
+            android:layout_marginTop="12dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                android:id="@+id/active_theme_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="none"
+                android:saveEnabled="false"
+                android:background="@drawable/bg_dropdown_ripple"
+                android:textColor="@color/text_primary"/>
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+    </LinearLayout>
+
+    <!-- CARD 2: LANGUAGE -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -46,21 +87,22 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/setting_theme_mode"
-            android:textColor="@color/text_secondary"
-            android:textSize="12sp"
-            android:layout_marginBottom="4dp"/>
+            android:text="@string/setting_language"
+            android:textColor="@color/text_primary"
+            android:textStyle="bold"
+            android:textSize="18sp"/> <!-- Made title bigger -->
 
         <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/til_theme_mode"
+            android:id="@+id/til_app_language"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
             app:boxStrokeColor="@android:color/transparent"
             app:hintEnabled="false"
+            android:layout_marginTop="12dp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
             <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                android:id="@+id/active_theme_mode"
+                android:id="@+id/active_app_language"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="none"

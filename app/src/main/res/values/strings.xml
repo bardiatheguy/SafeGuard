@@ -148,6 +148,11 @@
         <item>Dark Mode</item>
         <item>Light Mode</item>
     </string-array>
+    <string name="setting_language">Language</string>
+    <string-array name="language_options">
+        <item>System Default</item>
+        <item>English</item>
+    </string-array>
 
 
     <!-- TIME PICKER & LOCK SCREENS -->
