@@ -1,0 +1,77 @@
+package com.example.personalsiteblocker
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.fragment.app.Fragment
+import androidx.fragment.app.viewModels
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
+import com.example.personalsiteblocker.databinding.FragmentSettingsAppearanceBinding
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
+
+class SettingsAppearanceFragment : Fragment() {
+    private var _binding: FragmentSettingsAppearanceBinding? = null
+    private val binding get() = _binding!!
+    private val viewModel: SettingsAppearanceViewModel by viewModels()
+    private val themeModes = ThemeMode.entries
+
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentSettingsAppearanceBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        setupThemeDropdown()
+        setupListeners()
+        observeViewModel()
+    }
+
+    private fun setupThemeDropdown() {
+        binding.activeThemeMode.setSimpleItems(R.array.theme_mode_options)
+
+        binding.activeThemeMode.setOnItemClickListener { _, _, position, _ ->
+            val mode = themeModes[position]
+
+            binding.activeThemeMode.dismissDropDown()
+            binding.activeThemeMode.clearFocus()
+
+            viewLifecycleOwner.lifecycleScope.launch {
+                delay(200.milliseconds)
+                viewModel.setThemeMode(mode)
+            }
+        }
+    }
+
+    private fun setupListeners() {
+        binding.ivBack.setOnRippleClickListener {
+            findNavController().popBackStack()
+        }
+    }
+
+    private fun observeViewModel() {
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                viewModel.themeMode.collect { mode ->
+                    val label = resources.getStringArray(R.array.theme_mode_options)[mode.ordinal]
+
+                    if (binding.activeThemeMode.text.toString() != label) {
+                        binding.activeThemeMode.setText(label, false)
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

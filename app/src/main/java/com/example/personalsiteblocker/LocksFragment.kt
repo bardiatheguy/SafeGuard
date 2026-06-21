@@ -180,6 +180,7 @@ class LocksFragment : Fragment() {
         else {
             binding.btnPauseDetection.isEnabled = true
             binding.btnPauseDetection.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.error_red))
+            binding.btnPauseDetection.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
             binding.btnPauseDetection.text = getString(R.string.btn_pause_detection)
         }
 
@@ -206,6 +207,7 @@ class LocksFragment : Fragment() {
                 config.statusTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
                 config.button.isEnabled = true
                 config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
+                config.button.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
                 config.button.alpha = 1.0f
             }
         }
@@ -263,6 +265,7 @@ class LocksFragment : Fragment() {
                 rowBinding.tvCustomLockStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
                 rowBinding.btnCustomLockTimer.isEnabled = true
                 rowBinding.btnCustomLockTimer.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
+                rowBinding.btnCustomLockTimer.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
                 rowBinding.btnCustomLockTimer.alpha = 1.0f
                 rowBinding.ivDeleteCustomLock.alpha = 1.0f
             }
@@ -299,6 +302,7 @@ class LocksFragment : Fragment() {
     private fun startLockTimer(durationInMillis: Long, config: LockTimerConfig) {
         config.button.isEnabled = false
         config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
+        config.button.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
         config.button.alpha = 0.5f
         config.statusTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.success_green))
 
@@ -330,6 +334,7 @@ class LocksFragment : Fragment() {
             override fun onFinish() {
                 config.button.isEnabled = true
                 config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
+                config.button.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
                 config.button.alpha = 1.0f
 
                 val statusOff = getString(R.string.status_off)
@@ -352,6 +357,7 @@ class LocksFragment : Fragment() {
     private fun runPauseTimerUI(durationInMillis: Long) {
         binding.btnPauseDetection.isEnabled = false
         binding.btnPauseDetection.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
+        binding.btnPauseDetection.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
 
         pauseTimer?.cancel()
         pauseTimer = object : CountDownTimer(durationInMillis, 1000) {
@@ -361,6 +367,7 @@ class LocksFragment : Fragment() {
             override fun onFinish() {
                 binding.btnPauseDetection.isEnabled = true
                 binding.btnPauseDetection.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.error_red))
+                binding.btnPauseDetection.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
                 binding.btnPauseDetection.text = getString(R.string.btn_pause_detection)
                 viewModel.clearLockTimer(Constants.Keys.PAUSE_DETECTION_END)
                 Toast.makeText(requireContext(), getString(R.string.toast_detection_reenabled), Toast.LENGTH_SHORT).show()
@@ -383,12 +390,14 @@ class LocksFragment : Fragment() {
             textView.setTextColor(ContextCompat.getColor(requireContext(), R.color.success_green))
             button.text = getString(R.string.disable)
             button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
+            button.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
             button.alpha = if (listLockActive) 0.5f else 1.0f
         }
         else {
             textView.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
             button.text = getString(R.string.enable)
             button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
+            button.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
             button.alpha = 1.0f
         }
     }

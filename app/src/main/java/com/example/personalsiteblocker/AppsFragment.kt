@@ -102,12 +102,14 @@ class AppsFragment : Fragment() {
             binding.tvAppBlockerStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.success_green))
             binding.btnAppBlockerToggle.text = getString(R.string.disable)
             binding.btnAppBlockerToggle.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
+            binding.btnAppBlockerToggle.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
             binding.btnAppBlockerToggle.alpha = if (listLockActive) 0.5f else 1.0f
         }
         else {
             binding.tvAppBlockerStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.error_red))
             binding.btnAppBlockerToggle.text = getString(R.string.enable)
             binding.btnAppBlockerToggle.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
+            binding.btnAppBlockerToggle.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
             binding.btnAppBlockerToggle.alpha = 1.0f
         }
     }

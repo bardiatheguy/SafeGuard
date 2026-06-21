@@ -24,8 +24,25 @@
         android:name="com.example.personalsiteblocker.HistoryFragment"
         android:label="@string/nav_history"/>
 
-    <fragment
+    <navigation
         android:id="@+id/nav_settings"
-        android:name="com.example.personalsiteblocker.SettingsFragment"
-        android:label="@string/nav_settings"/>
+        app:startDestination="@id/nav_settings_home">
+
+        <fragment
+            android:id="@+id/nav_settings_home"
+            android:name="com.example.personalsiteblocker.SettingsFragment"
+            android:label="@string/nav_settings">
+
+            <action
+                android:id="@+id/action_settings_to_appearance"
+                app:destination="@id/nav_settings_appearance"/>
+
+        </fragment>
+
+        <fragment
+            android:id="@+id/nav_settings_appearance"
+            android:name="com.example.personalsiteblocker.SettingsAppearanceFragment"
+            android:label="@string/category_appearance"/>
+
+    </navigation>
 </navigation>

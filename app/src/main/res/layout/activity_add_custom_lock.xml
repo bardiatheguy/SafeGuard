@@ -83,7 +83,7 @@
         android:layout_height="55dp"
         android:text="@string/btn_add_custom_lock"
         app:backgroundTint="@color/royal_purple"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/text_on_accent"
         app:cornerRadius="8dp"
         android:layout_marginBottom="8dp"/>
 

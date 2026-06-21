@@ -2,13 +2,11 @@
 
     <style name="Theme.PersonalSiteBlocker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
 
-
-        <item name="colorPrimary">@color/royal_purple</item>
+        <item name="colorPrimary">@color/text_on_accent</item>
         <item name="colorPrimaryVariant">@color/purple_bg</item>
         <item name="colorOnPrimary">@color/text_primary</item>
-
         <item name="android:statusBarColor">@color/true_black</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightStatusBar">@bool/window_light_status_bar</item>
 
     </style>
 </resources>

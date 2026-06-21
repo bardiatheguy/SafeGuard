@@ -18,6 +18,7 @@ object Constants {
         const val TEMP_TWITTER_LOCK_END = "temp_twitter_lock_end_time"
         const val PAUSE_DETECTION_END = "pause_detection_end_time"
         const val CUSTOM_PLATFORM_LOCKS = "custom_platform_locks"
+        const val THEME_MODE = "theme_mode_key"
     }
 
     object Packages {

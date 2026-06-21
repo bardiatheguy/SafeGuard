@@ -1,6 +1,32 @@
 package com.example.personalsiteblocker
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-class SettingsFragment : Fragment(R.layout.fragment_settings)
+import androidx.navigation.fragment.findNavController
+import com.example.personalsiteblocker.databinding.FragmentSettingsBinding
 
+class SettingsFragment : Fragment() {
+    private var _binding: FragmentSettingsBinding? = null
+    private val binding get() = _binding!!
 
-// UNFINISHED. THIS IS A PLACEHOLDER
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
+        _binding = FragmentSettingsBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        binding.rowSettingsAppearance.setOnRippleClickListener {
+            findNavController().navigate(R.id.action_settings_to_appearance)
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+    }
+}

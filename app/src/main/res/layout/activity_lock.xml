@@ -25,8 +25,7 @@
         android:gravity="center"
         android:background="@drawable/bg_rounded_input"
         android:padding="16dp"
-        android:layout_marginBottom="32dp"
-        android:theme="@style/ThemeOverlay.AppCompat.Dark">
+        android:layout_marginBottom="32dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
@@ -103,7 +102,7 @@
         android:layout_height="55dp"
         android:text="@string/btn_lock_settings"
         app:backgroundTint="@color/error_red"
-        android:textColor="@color/text_primary"
+        android:textColor="@color/text_on_accent"
         app:cornerRadius="8dp"
         android:layout_marginBottom="8dp"/>
 

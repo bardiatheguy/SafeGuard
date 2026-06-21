@@ -33,6 +33,7 @@ class WarningActivity : AppCompatActivity() {
                 binding.tvCountdown.visibility = View.GONE
                 binding.btnClose.isEnabled = true
                 binding.btnClose.setBackgroundColor(getColor(R.color.error_red))
+                binding.btnClose.setTextColor(getColor(R.color.text_on_accent))
             }
         }.start()
 
