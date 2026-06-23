@@ -79,6 +79,8 @@ object Constants {
         const val MIME_TYPE_TEXT = "text/plain"
         const val DATE_FORMAT_HISTORY = "yyyy-MM-dd HH:mm:ss"
         const val SAFE_URL = "https://www.google.com"
+        const val BACKUP_JSON_FILE_NAME = "safeguard_backup.json"
+        const val MIME_TYPE_JSON = "application/json"
     }
 
     object Defaults {

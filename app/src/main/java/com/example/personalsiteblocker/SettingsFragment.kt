@@ -23,6 +23,9 @@ class SettingsFragment : Fragment() {
         binding.rowSettingsAppearance.setOnRippleClickListener {
             findNavController().navigate(R.id.action_settings_to_appearance)
         }
+        binding.rowSettingsData.setOnRippleClickListener {
+            findNavController().navigate(R.id.action_settings_to_data)
+        }
     }
 
     override fun onDestroyView() {

@@ -37,12 +37,21 @@
                 android:id="@+id/action_settings_to_appearance"
                 app:destination="@id/nav_settings_appearance"/>
 
+            <action
+                android:id="@+id/action_settings_to_data"
+                app:destination="@id/nav_settings_data"/>
+
         </fragment>
 
         <fragment
             android:id="@+id/nav_settings_appearance"
             android:name="com.example.personalsiteblocker.SettingsAppearanceFragment"
             android:label="@string/category_appearance"/>
+
+        <fragment
+            android:id="@+id/nav_settings_data"
+            android:name="com.example.personalsiteblocker.SettingsDataFragment"
+            android:label="@string/category_data"/>
 
     </navigation>
 </navigation>
