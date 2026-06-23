@@ -27,7 +27,7 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
         loadSites()
     }
 
-    private fun loadSites() {
+    fun loadSites() {
         val savedSites = prefs.getStringSet(Constants.Keys.BLOCKED_SITES, emptySet()) ?: emptySet()
         _masterSites.value = savedSites
     }

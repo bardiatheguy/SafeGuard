@@ -55,6 +55,7 @@ class WebsitesFragment : Fragment() {
         super.onResume()
         updateAccessibilityStatus()
         updateBatteryStatus()
+        viewModel.loadSites()
     }
 
     private fun setupRecyclerView() {
