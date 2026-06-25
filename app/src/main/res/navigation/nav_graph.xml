@@ -41,6 +41,10 @@
                 android:id="@+id/action_settings_to_data"
                 app:destination="@id/nav_settings_data"/>
 
+            <action
+                android:id="@+id/action_settings_to_blocking_defaults"
+                app:destination="@id/nav_settings_blocking_defaults"/>
+
         </fragment>
 
         <fragment
@@ -52,6 +56,11 @@
             android:id="@+id/nav_settings_data"
             android:name="com.example.personalsiteblocker.SettingsDataFragment"
             android:label="@string/category_data"/>
+
+        <fragment
+            android:id="@+id/nav_settings_blocking_defaults"
+            android:name="com.example.personalsiteblocker.SettingsBlockingDefaultsFragment"
+            android:label="@string/category_blocking_defaults"/>
 
     </navigation>
 </navigation>

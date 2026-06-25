@@ -134,7 +134,6 @@
     <string name="settings_title">App Settings</string>
     <string name="category_appearance">Appearance</string>
     <string name="category_appearance_desc">Theme, Language</string>
-    <string name="category_stealth">Stealth Mode</string>
     <string name="category_data">Data Management</string>
     <string name="category_data_desc">Backup &amp; Restore</string>
     <string name="category_blocking_defaults">Blocking Defaults</string>
@@ -161,6 +160,15 @@
     <string name="btn_import_backup">Import Backup</string>
     <string name="dialog_title_restore">Restore Backup</string>
     <string name="dialog_msg_restore">This will overwrite all your current blocked sites, app lists, custom locks and settings with the contents of the backup file.\nThis action cannot be undone.\nAre you sure you want to proceed?</string>
+    <string name="setting_default_timer">Default Timer Duration</string>
+    <string name="setting_default_timer_desc">Pre-selects this duration whenever a lock timer is opened.</string>
+    <string name="btn_save_default">Save Default</string>
+    <string name="setting_block_message">Custom Block Message</string>
+    <string name="setting_block_message_desc">Replaces the warning text shown when a site is blocked. Leave empty to use the default.</string>
+    <string name="block_message_hint">e.g. Stay focused!</string>
+    <string name="btn_save_message">Save Message</string>
+    <string name="toast_default_timer_saved">Default duration saved.</string>
+    <string name="toast_block_message_saved">Block message saved.</string>
 
 
     <!-- TIME PICKER & LOCK SCREENS -->

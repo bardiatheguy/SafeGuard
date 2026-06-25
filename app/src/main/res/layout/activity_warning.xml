@@ -23,6 +23,7 @@
             android:src="@android:drawable/ic_dialog_alert"
             app:tint="@color/error_red" />
         <TextView
+            android:id="@+id/tv_warning_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/warning_blocked_title"

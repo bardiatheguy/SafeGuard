@@ -76,9 +76,10 @@ class LockActivity : AppCompatActivity() {
     }
 
     private fun setupPickers() {
-        binding.npDays.apply { minValue = 0; maxValue = 30; value = 0 }
-        binding.npHours.apply { minValue = 0; maxValue = 23; value = 1 }
-        binding.npMinutes.apply { minValue = 0; maxValue = 59; value = 0 }
+        val prefs = getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE)
+        binding.npDays.apply { minValue = 0; maxValue = 30; value = prefs.getInt(Constants.Keys.DEFAULT_LOCK_DAYS, 0) }
+        binding.npHours.apply { minValue = 0; maxValue = 23; value = prefs.getInt(Constants.Keys.DEFAULT_LOCK_HOURS, 1) }
+        binding.npMinutes.apply { minValue = 0; maxValue = 59; value = prefs.getInt(Constants.Keys.DEFAULT_LOCK_MINUTES, 0) }
 
         val listener = NumberPicker.OnValueChangeListener { _, _, _ -> updatePreviewText() }
         binding.npDays.setOnValueChangedListener(listener)

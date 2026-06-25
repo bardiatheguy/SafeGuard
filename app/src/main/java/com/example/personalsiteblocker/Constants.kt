@@ -19,6 +19,10 @@ object Constants {
         const val PAUSE_DETECTION_END = "pause_detection_end_time"
         const val CUSTOM_PLATFORM_LOCKS = "custom_platform_locks"
         const val THEME_MODE = "theme_mode_key"
+        const val DEFAULT_LOCK_DAYS = "default_lock_days"
+        const val DEFAULT_LOCK_HOURS = "default_lock_hours"
+        const val DEFAULT_LOCK_MINUTES = "default_lock_minutes"
+        const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
     }
 
     object Packages {

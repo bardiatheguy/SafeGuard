@@ -1,5 +1,6 @@
 package com.example.personalsiteblocker
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -68,6 +69,7 @@ class WebsitesFragment : Fragment() {
         }
     }
 
+    @SuppressLint("BatteryLife")
     private fun setupListeners() {
         binding.cardAccessibilityWarning.setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
 

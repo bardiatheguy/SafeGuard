@@ -23,6 +23,11 @@ class WarningActivity : AppCompatActivity() {
 
         val browserPackageName = intent.getStringExtra(Constants.Intents.EXTRA_BROWSER_PACKAGE)
 
+        val blockingPrefs = getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE)
+        val customMessage = blockingPrefs.getString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, "").orEmpty()
+        if (customMessage.isNotEmpty())
+            binding.tvWarningTitle.text = customMessage
+
         binding.tvCountdown.text = getString(R.string.warning_close, 5L)
         warningTimer = object : CountDownTimer(5000, 1000) {
             override fun onTick(millisUntilFinished: Long) {
