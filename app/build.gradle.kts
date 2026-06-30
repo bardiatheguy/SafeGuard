@@ -6,7 +6,7 @@ plugins {
 android {
     namespace = "com.example.personalsiteblocker"
     compileSdk {
-        version = release(36)
+        version = release(37)
     }
 
     lint {
@@ -18,7 +18,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "4.4.4"
+        versionName = "4.4.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

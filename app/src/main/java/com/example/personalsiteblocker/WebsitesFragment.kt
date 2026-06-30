@@ -3,6 +3,7 @@ package com.example.personalsiteblocker
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.Intent
+import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
@@ -13,6 +14,8 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -30,6 +33,8 @@ class WebsitesFragment : Fragment() {
     private val binding get() = _binding!!
     private val viewModel: WebsitesViewModel by viewModels()
     private lateinit var blockedSitesAdapter: BlocklistAdapter
+    private var isKeyboardShowing = false
+
     private val importLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let { viewModel.importSitesFromUri(it) }
     }
@@ -47,6 +52,7 @@ class WebsitesFragment : Fragment() {
 
         setupRecyclerView()
         setupListeners()
+        setupKeyboardScroll()
         updateAccessibilityStatus()
         updateBatteryStatus()
         observeViewModel()
@@ -104,6 +110,37 @@ class WebsitesFragment : Fragment() {
         }
     }
 
+    private fun setupKeyboardScroll() {
+        val focusAction = {
+            binding.svWebsitesRoot.postDelayed({
+                val rect = Rect()
+                binding.btnAdd.getDrawingRect(rect)
+                binding.svWebsitesRoot.offsetDescendantRectToMyCoords(binding.btnAdd, rect)
+                binding.svWebsitesRoot.smoothScrollTo(0, rect.bottom + 50)
+            }, 300)
+        }
+
+        binding.etUrl.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus)
+                focusAction()
+        }
+        binding.etUrl.setOnClickListener {
+            focusAction()
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.svWebsitesRoot) { _, insets ->
+            val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            if (isKeyboardShowing && !imeVisible) {
+                binding.svWebsitesRoot.post {
+                    binding.svWebsitesRoot.smoothScrollTo(0, 0)
+                }
+                binding.etUrl.clearFocus()
+                binding.etSearch.clearFocus()
+            }
+            isKeyboardShowing = imeVisible
+            insets
+        }
+    }
 
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {

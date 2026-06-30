@@ -1,6 +1,7 @@
 package com.example.personalsiteblocker
 
 import android.annotation.SuppressLint
+import android.graphics.Rect
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -10,6 +11,8 @@ import android.view.ViewGroup
 import android.widget.NumberPicker
 import android.widget.Toast
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -23,6 +26,7 @@ class SettingsBlockingDefaultsFragment : Fragment() {
     private var _binding: FragmentSettingsBlockingDefaultsBinding? = null
     private val binding get() = _binding!!
     private val viewModel: SettingsBlockingDefaultsViewModel by viewModels()
+    private var isKeyboardShowing = false
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentSettingsBlockingDefaultsBinding.inflate(inflater, container, false)
@@ -34,6 +38,7 @@ class SettingsBlockingDefaultsFragment : Fragment() {
 
         setupPickers()
         setupListeners()
+        setupKeyboardScroll()
         observeViewModel()
     }
 
@@ -133,6 +138,38 @@ class SettingsBlockingDefaultsFragment : Fragment() {
         binding.etBlockMessage.setOnTouchListener { v, _ ->
             v.parent.requestDisallowInterceptTouchEvent(true)
             false
+        }
+    }
+
+    private fun setupKeyboardScroll() {
+        val scrollView = binding.root
+        val focusAction = {
+            scrollView.postDelayed({
+                val rect = Rect()
+                binding.btnSaveBlockMessage.getDrawingRect(rect)
+                scrollView.offsetDescendantRectToMyCoords(binding.btnSaveBlockMessage, rect)
+                scrollView.smoothScrollTo(0, rect.bottom + 50)
+            }, 300)
+        }
+
+        binding.etBlockMessage.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus)
+                focusAction()
+        }
+        binding.etBlockMessage.setOnClickListener {
+            focusAction()
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(scrollView) { _, insets ->
+            val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            if (isKeyboardShowing && !imeVisible) {
+                scrollView.post {
+                    scrollView.smoothScrollTo(0, 0)
+                }
+                binding.etBlockMessage.clearFocus()
+            }
+            isKeyboardShowing = imeVisible
+            insets
         }
     }
 
