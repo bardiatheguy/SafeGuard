@@ -67,9 +67,9 @@
             android:layout_marginBottom="16dp">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_dialog_alert"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_warning"
                 android:importantForAccessibility="no"
                 app:tint="@color/royal_purple"
                 android:layout_marginEnd="12dp"/>
@@ -122,9 +122,9 @@
             android:layout_marginBottom="16dp">
 
             <ImageView
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:src="@android:drawable/ic_lock_idle_charging"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_battery"
                 android:importantForAccessibility="no"
                 app:tint="@color/royal_purple"
                 android:layout_marginEnd="12dp"/>

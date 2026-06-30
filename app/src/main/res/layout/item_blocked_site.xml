@@ -20,8 +20,8 @@
 
     <ImageView
         android:id="@+id/iv_copy"
-        android:layout_width="20dp"
-        android:layout_height="20dp"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
         android:src="@drawable/ic_copy"
         android:contentDescription="@string/desc_copy_item"
         android:background="?attr/selectableItemBackgroundBorderless"
