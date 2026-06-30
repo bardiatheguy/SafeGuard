@@ -1,5 +1,7 @@
 package com.example.personalsiteblocker
 
+import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -38,6 +40,10 @@ class AppsFragment : Fragment() {
             viewModel.removeTempApp(appPackage)
         }
 
+        appsAdapter.nameTransform = { packageName ->
+            getAppNameFromPackage(requireContext(), packageName)
+        }
+
         binding.rvBlockedApps.layoutManager = LinearLayoutManager(requireContext())
         binding.rvBlockedApps.adapter = appsAdapter
 
@@ -45,6 +51,16 @@ class AppsFragment : Fragment() {
         setupKeyboardScroll()
         updateAppBlockerUi(viewModel.isAppBlockerActive.value)
         observeViewModel()
+    }
+
+    private fun getAppNameFromPackage(context: Context, packageName: String): String {
+        val pm = context.packageManager
+        return try {
+            val appInfo = pm.getApplicationInfo(packageName, PackageManager.GET_META_DATA)
+            pm.getApplicationLabel(appInfo).toString()
+        } catch (_: PackageManager.NameNotFoundException) {
+            packageName
+        }
     }
 
     private fun setupListeners() {
@@ -85,7 +101,8 @@ class AppsFragment : Fragment() {
         }
 
         binding.etPackageName.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus) focusAction()
+            if (hasFocus)
+                focusAction()
         }
         binding.etPackageName.setOnClickListener {
             focusAction()

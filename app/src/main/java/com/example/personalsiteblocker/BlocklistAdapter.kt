@@ -15,8 +15,11 @@ import com.example.personalsiteblocker.databinding.ItemBlockedSiteBinding
 
 class BlocklistAdapter(
     var isRemovalAllowed: Boolean = true,
+    var isCopyAllowed: Boolean = true,
     private val onRemoveClick: ((String, Int) -> Unit)? = null
 ) : ListAdapter<String, BlocklistAdapter.ViewHolder>(DIFF) {
+
+    var nameTransform: ((String) -> String)? = null
 
     companion object {
         private val DIFF = object : DiffUtil.ItemCallback<String>() {
@@ -32,15 +35,24 @@ class BlocklistAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = getItem(position)
-        holder.binding.tvSiteName.text = item
 
-        holder.binding.ivCopy.setOnClickListener {
-            val ctx = it.context
-            val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            clipboard.setPrimaryClip(ClipData.newPlainText("item", item))
-            if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-                Toast.makeText(ctx, ctx.getString(R.string.toast_copied), Toast.LENGTH_SHORT).show()
+        val displayText = nameTransform?.invoke(item) ?: item
+        holder.binding.tvSiteName.text = displayText
+
+        if (isCopyAllowed) {
+            holder.binding.ivCopy.visibility = View.VISIBLE
+            holder.binding.ivCopy.setOnClickListener {
+                val ctx = it.context
+                val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                clipboard.setPrimaryClip(ClipData.newPlainText("item", item))
+                if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
+                    Toast.makeText(ctx, ctx.getString(R.string.toast_copied), Toast.LENGTH_SHORT).show()
+                }
             }
+        }
+        else {
+            holder.binding.ivCopy.visibility = View.GONE
+            holder.binding.ivCopy.setOnClickListener(null)
         }
 
         if (isRemovalAllowed) {

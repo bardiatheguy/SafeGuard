@@ -29,7 +29,8 @@ class HistoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        historyAdapter = BlocklistAdapter(isRemovalAllowed = false)
+        historyAdapter = BlocklistAdapter(isRemovalAllowed = false, isCopyAllowed = false)
+
         binding.rvHistory.layoutManager = LinearLayoutManager(requireContext())
         binding.rvHistory.adapter = historyAdapter
 

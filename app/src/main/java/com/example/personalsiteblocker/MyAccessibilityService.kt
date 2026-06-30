@@ -7,6 +7,7 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.SharedPreferences
+import android.content.pm.PackageManager
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -174,7 +175,17 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
         if (reason == null)
             return false
-        blockAction("${getString(reason)}: $packageName")
+
+        val finalLogMessage = if (reason == R.string.reason_custom_lock) {
+            val customName = customPlatformLockNames[packageName] ?: packageName
+            "${getString(reason)}: $customName"
+        }
+        else {
+            val readableAppName = getReadableAppName(packageName)
+            "${getString(reason)}: $readableAppName"
+        }
+
+        blockAction(finalLogMessage)
         return true
     }
 
@@ -371,6 +382,16 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private fun stopSamsungPolling() {
         samsungPollingJob?.cancel()
         samsungPollingJob = null
+    }
+
+    private fun getReadableAppName(packageName: String): String {
+        val pm = packageManager
+        return try {
+            val appInfo = pm.getApplicationInfo(packageName, 0)
+            pm.getApplicationLabel(appInfo).toString()
+        } catch (_: PackageManager.NameNotFoundException) {
+            packageName
+        }
     }
 
     private fun addToHistory(detectedItem: String) {
