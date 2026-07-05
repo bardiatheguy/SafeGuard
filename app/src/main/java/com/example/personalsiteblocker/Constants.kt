@@ -75,6 +75,18 @@ object Constants {
             "search or type url", "enter address", "enter url",
             "address and search bar"
         )
+
+        // Phrases that suggest the current screen is within Settings' Accessibility section
+        val ACCESSIBILITY_PAGE_KEYWORDS = setOf(
+            "about accessibility", "accessibility shortcut", "accessibility menu",
+            "About accessibility", "Accessibility shortcut", "Accessibility menu",
+            "About Accessibility", "select to speak", "Display text"
+        )
+
+        // Phrases that suggest the current screen is within the device admin settings
+        val DEVICE_ADMIN_PAGE_KEYWORDS = setOf(
+            "enforce password requirements", "device admin", "Find Hub"
+        )
     }
 
 

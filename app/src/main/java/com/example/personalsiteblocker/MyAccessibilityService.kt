@@ -339,11 +339,11 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             val text = currentNode.text?.toString() ?: currentNode.contentDescription?.toString()
 
             if (text != null) {
-                if (text.contains("enforce password requirements", ignoreCase = true)) {
+                if (Constants.Detection.DEVICE_ADMIN_PAGE_KEYWORDS.any { text.contains(it, ignoreCase = true) }) {
                     return isUninstallLockActive
                 }
 
-                if (text.contains("About Accessibility", ignoreCase = true)) {
+                if (Constants.Detection.ACCESSIBILITY_PAGE_KEYWORDS.any { text.contains(it, ignoreCase = true) }) {
                     return true
                 }
             }
