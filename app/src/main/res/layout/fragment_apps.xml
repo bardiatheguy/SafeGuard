@@ -1,182 +1,196 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/sv_apps_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/true_black"
-    android:fillViewport="true">
+    android:orientation="vertical"
+    android:background="@color/true_black">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/nsv_header_container_apps"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
-
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/tab2_name"
-            android:textColor="@color/text_primary"
-            android:textSize="28sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp"/>
+        android:overScrollMode="never">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:background="@drawable/bg_rounded_input"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/lock2_name"
-                    android:textColor="@color/text_primary"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
-                <ImageView
-                    android:id="@+id/iv_help_master_app"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
-                    android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
-            </LinearLayout>
+            android:padding="20dp">
 
             <TextView
-                android:layout_width="wrap_content"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="@string/lock2_desc"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:layout_marginBottom="16dp"/>
+                android:text="@string/tab2_name"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="24dp"/>
+
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
-                <TextView
-                    android:id="@+id/tv_app_blocker_status"
-                    android:layout_width="0dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_input"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/app_blocker"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lock2_name"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        android:textSize="16sp"/>
+                    <ImageView
+                        android:id="@+id/iv_help_master_app"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_help_circle"
+                        android:contentDescription="@string/help_btn_contentdesc"
+                        android:layout_marginStart="8dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"/>
+                </LinearLayout>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/lock2_desc"
+                    android:textColor="@color/text_secondary"
+                    android:textSize="12sp"
+                    android:layout_marginBottom="16dp"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical">
+                    <TextView
+                        android:id="@+id/tv_app_blocker_status"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/app_blocker"
+                        android:textColor="@color/text_primary"
+                        android:textSize="14sp"
+                        android:textStyle="bold"/>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btn_app_blocker_toggle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/enable"
+                        app:backgroundTint="@color/surface_light"
+                        app:cornerRadius="8dp"/>
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:background="@drawable/bg_rounded_input"
+                android:padding="16dp"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginBottom="12dp">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/lock2_header"
+                        android:textColor="@color/text_primary"
+                        android:textStyle="bold"
+                        android:textSize="16sp"/>
+                    <ImageView
+                        android:id="@+id/iv_help_target_app"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:src="@drawable/ic_help_circle"
+                        android:contentDescription="@string/help_btn_contentdesc"
+                        android:layout_marginStart="8dp"
+                        android:background="?attr/selectableItemBackgroundBorderless"/>
+                </LinearLayout>
+
+                <EditText
+                    android:id="@+id/et_package_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:background="@color/true_black"
+                    android:hint="@string/package_name"
+                    android:importantForAutofill="no"
+                    android:textColorHint="@color/text_secondary"
                     android:textColor="@color/text_primary"
+                    android:paddingHorizontal="16dp"
+                    android:inputType="textNoSuggestions"
+                    android:imeOptions="actionDone"
+                    android:layout_marginBottom="16dp"/>
+
+                <com.google.android.material.switchmaterial.SwitchMaterial
+                    android:id="@+id/sw_permanent_block"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/perm_block"
+                    android:textColor="@color/error_red"
+                    android:textStyle="bold"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    app:thumbTint="@color/sel_switch_thumb"
+                    app:trackTint="@color/sel_switch_track"
+                    android:layout_marginBottom="16dp"/>
 
                 <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btn_app_blocker_toggle"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/enable"
-                    app:backgroundTint="@color/surface_light"
+                    android:id="@+id/btn_add_app"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="@string/add_app"
+                    app:backgroundTint="@color/royal_purple"
+                    android:textColor="@color/text_on_accent"
                     app:cornerRadius="8dp"/>
             </LinearLayout>
-        </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:background="@drawable/bg_rounded_input"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
-
-            <LinearLayout
+            <com.google.android.material.tabs.TabLayout
+                android:id="@+id/tab_layout_apps"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
-                <TextView
+                android:background="@color/true_black"
+                app:tabIndicatorColor="@color/royal_purple"
+                app:tabSelectedTextColor="@color/text_primary"
+                app:tabTextColor="@color/text_secondary">
+
+                <com.google.android.material.tabs.TabItem
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/lock2_header"
-                    android:textColor="@color/text_primary"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
-                <ImageView
-                    android:id="@+id/iv_help_target_app"
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
-                    android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
-            </LinearLayout>
+                    android:text="@string/tab_temporary" />
 
-            <EditText
-                android:id="@+id/et_package_name"
-                android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:background="@color/true_black"
-                android:hint="@string/package_name"
-                android:importantForAutofill="no"
-                android:textColorHint="@color/text_secondary"
-                android:textColor="@color/text_primary"
-                android:paddingHorizontal="16dp"
-                android:inputType="textNoSuggestions"
-                android:layout_marginBottom="16dp"/>
+                <com.google.android.material.tabs.TabItem
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/tab_permanent" />
+            </com.google.android.material.tabs.TabLayout>
 
-            <com.google.android.material.switchmaterial.SwitchMaterial
-                android:id="@+id/sw_permanent_block"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/perm_block"
-                android:textColor="@color/error_red"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                app:thumbTint="@color/sel_switch_thumb"
-                app:trackTint="@color/sel_switch_track"
-                android:layout_marginBottom="16dp"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btn_add_app"
-                android:layout_width="match_parent"
-                android:layout_height="55dp"
-                android:text="@string/add_app"
-                app:backgroundTint="@color/royal_purple"
-                android:textColor="@color/text_on_accent"
-                app:cornerRadius="8dp"/>
         </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
-        <com.google.android.material.tabs.TabLayout
-            android:id="@+id/tab_layout_apps"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/true_black"
-            app:tabIndicatorColor="@color/royal_purple"
-            app:tabSelectedTextColor="@color/text_primary"
-            app:tabTextColor="@color/text_secondary"
-            android:layout_marginBottom="8dp">
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_blocked_apps"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="8dp"
+        android:paddingBottom="20dp"
+        android:clipToPadding="false"
+        android:scrollbars="vertical" />
 
-            <com.google.android.material.tabs.TabItem
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/tab_temporary" />
-
-            <com.google.android.material.tabs.TabItem
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/tab_permanent" />
-        </com.google.android.material.tabs.TabLayout>
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rv_blocked_apps"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:scrollbars="vertical" />
-    </LinearLayout>
-</ScrollView>
+</LinearLayout>

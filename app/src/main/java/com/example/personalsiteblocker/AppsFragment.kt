@@ -1,5 +1,6 @@
 package com.example.personalsiteblocker
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Rect
@@ -7,6 +8,7 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
@@ -36,6 +38,30 @@ class AppsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+        setupRecyclerView()
+        setupListeners()
+        setupKeyboardScroll()
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
+            val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
+            v.setPadding(0, 0, 0, imeInsets.bottom)
+
+            val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
+            if (isKeyboardShowing && !imeVisible) {
+                binding.nsvHeaderContainerApps.post {
+                    binding.nsvHeaderContainerApps.smoothScrollTo(0, 0)
+                }
+                binding.etPackageName.clearFocus()
+            }
+            isKeyboardShowing = imeVisible
+            insets
+        }
+
+        updateAppBlockerUi(viewModel.isAppBlockerActive.value)
+        observeViewModel()
+    }
+
+    private fun setupRecyclerView() {
         appsAdapter = BlocklistAdapter(isRemovalAllowed = true) { appPackage, _ ->
             viewModel.removeTempApp(appPackage)
         }
@@ -46,11 +72,6 @@ class AppsFragment : Fragment() {
 
         binding.rvBlockedApps.layoutManager = LinearLayoutManager(requireContext())
         binding.rvBlockedApps.adapter = appsAdapter
-
-        setupListeners()
-        setupKeyboardScroll()
-        updateAppBlockerUi(viewModel.isAppBlockerActive.value)
-        observeViewModel()
     }
 
     private fun getAppNameFromPackage(context: Context, packageName: String): String {
@@ -88,46 +109,33 @@ class AppsFragment : Fragment() {
 
         binding.ivHelpMasterApp.setOnClickListener { showHelpDialog(getString(R.string.help_master_app_title), getString(R.string.help_msg_master_app)) }
         binding.ivHelpTargetApp.setOnClickListener { showHelpDialog(getString(R.string.help_target_app_title), getText(R.string.help_msg_target_app)) }
-    }
 
-    private fun setupKeyboardScroll() {
-        val focusAction = {
-            binding.svAppsRoot.postDelayed({
-                val rect = Rect()
-                binding.btnAddApp.getDrawingRect(rect)
-                binding.svAppsRoot.offsetDescendantRectToMyCoords(binding.btnAddApp, rect)
-                binding.svAppsRoot.smoothScrollTo(0, rect.bottom + 50)
-            }, 300)
-        }
-
-        binding.etPackageName.setOnFocusChangeListener { _, hasFocus ->
-            if (hasFocus)
-                focusAction()
-        }
-        binding.etPackageName.setOnClickListener {
-            focusAction()
-        }
-
-        ViewCompat.setOnApplyWindowInsetsListener(binding.svAppsRoot) { _, insets ->
-            val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
-            if (isKeyboardShowing && !imeVisible) {
-                binding.svAppsRoot.post {
-                    binding.svAppsRoot.smoothScrollTo(0, 0)
-                }
-                binding.etPackageName.clearFocus()
+        binding.etPackageName.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                binding.btnAddApp.performClick()
+                true
             }
-            isKeyboardShowing = imeVisible
-            insets
+            else
+                false
         }
     }
 
+    @SuppressLint("NotifyDataSetChanged")
     private fun observeViewModel() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
                     viewModel.displayedApps.collect { apps ->
                         appsAdapter.isRemovalAllowed = viewModel.selectedTabIndex.value == 0
-                        appsAdapter.submitList(apps)
+                        appsAdapter.submitList(null) {
+                            appsAdapter.submitList(apps) {
+                                appsAdapter.notifyDataSetChanged()
+                                binding.rvBlockedApps.post {
+                                    binding.rvBlockedApps.invalidate()
+                                    binding.rvBlockedApps.requestLayout()
+                                }
+                            }
+                        }
                     }
                 }
                 launch {
@@ -163,6 +171,26 @@ class AppsFragment : Fragment() {
             binding.btnAppBlockerToggle.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
             binding.btnAppBlockerToggle.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
             binding.btnAppBlockerToggle.alpha = 1.0f
+        }
+    }
+
+    private fun setupKeyboardScroll() {
+        val scrollView = binding.nsvHeaderContainerApps
+        val focusAction = {
+            scrollView.postDelayed({
+                val rect = Rect()
+                binding.btnAddApp.getDrawingRect(rect)
+                scrollView.offsetDescendantRectToMyCoords(binding.btnAddApp, rect)
+                scrollView.smoothScrollTo(0, rect.bottom + 50)
+            }, 300)
+        }
+
+        binding.etPackageName.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus)
+                focusAction()
+        }
+        binding.etPackageName.setOnClickListener {
+            focusAction()
         }
     }
 

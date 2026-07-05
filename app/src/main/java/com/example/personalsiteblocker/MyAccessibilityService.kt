@@ -131,9 +131,13 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val packageName = event?.packageName?.toString() ?: return
-        if (packageName == applicationContext.packageName)
-            return
+
         val rootNode = rootInActiveWindow
+        val ownPackage = applicationContext.packageName
+        if (packageName == ownPackage || rootNode?.packageName?.toString() == ownPackage) {
+            return
+        }
+
         val isPaused = System.currentTimeMillis() < pauseDetectionEndTime
 
         if (packageName == Constants.Packages.SAMSUNG_BROWSER) {
