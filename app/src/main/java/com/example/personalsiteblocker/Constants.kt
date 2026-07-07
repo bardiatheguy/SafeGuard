@@ -23,6 +23,8 @@ object Constants {
         const val DEFAULT_LOCK_HOURS = "default_lock_hours"
         const val DEFAULT_LOCK_MINUTES = "default_lock_minutes"
         const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
+        const val CACHED_URL_FIELDS = "cached_url_fields"
+        const val URL_FIELD_CACHE_RESET_AT = "url_field_cache_reset_at"
     }
 
     object Packages {

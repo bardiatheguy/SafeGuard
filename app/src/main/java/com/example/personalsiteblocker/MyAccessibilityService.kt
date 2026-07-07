@@ -12,14 +12,17 @@ import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
+import androidx.core.content.edit
 import com.example.personalsiteblocker.database.AppDatabase
 import com.example.personalsiteblocker.database.HistoryLog
 import java.text.SimpleDateFormat
 import java.util.ArrayDeque
 import java.util.Date
 import java.util.Locale
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.*
+import org.json.JSONObject
 
 @SuppressLint("AccessibilityPolicy")
 class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
@@ -49,6 +52,11 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private val customPlatformLockEndTimes = mutableMapOf<String, Long>()
     private val customPlatformLockNames = mutableMapOf<String, String>()
     private val prefKeyToPackage = mutableMapOf<String, String>()
+    private var pauseEndRecheckJob: Job? = null
+    private val cachedUrlFields = mutableMapOf<String, String>()
+    private var urlFieldCacheResetAt = 0L
+    private val urlFieldCacheMaxAgeMillis = 15.days.inWholeMilliseconds
+    private data class UrlBarResult(val text: String, val viewId: String?)
 
     override fun onCreate() {
         super.onCreate()
@@ -68,7 +76,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             Constants.Keys.TEMP_REDDIT_LOCK_END -> redditBlockEndTime = sharedPreferences.getLong(key, 0L)
             Constants.Keys.TEMP_TWITTER_LOCK_END -> twitterBlockEndTime = sharedPreferences.getLong(key, 0L)
             Constants.Keys.LIST_LOCK_END -> listLockEndTime = sharedPreferences.getLong(key, 0L)
-            Constants.Keys.PAUSE_DETECTION_END -> pauseDetectionEndTime = sharedPreferences.getLong(key, 0L)
+            Constants.Keys.PAUSE_DETECTION_END -> {
+                pauseDetectionEndTime = sharedPreferences.getLong(key, 0L)
+                schedulePauseEndRecheck()
+            }
             Constants.Keys.BLOCKED_SITES -> {
                 masterBlockedSites.clear()
                 masterBlockedSites.addAll(sharedPreferences.getStringSet(key, emptySet()) ?: emptySet())
@@ -115,8 +126,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         listLockEndTime = prefs.getLong(Constants.Keys.LIST_LOCK_END, 0L)
 
         pauseDetectionEndTime = prefs.getLong(Constants.Keys.PAUSE_DETECTION_END, 0L)
+        schedulePauseEndRecheck()
 
         reloadCustomPlatformLocks()
+        loadCachedUrlFields()
     }
 
     private fun updateServiceInfo() {
@@ -139,7 +152,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         }
 
         val isPaused = System.currentTimeMillis() < pauseDetectionEndTime
+        evaluateForegroundState(packageName, rootNode, isPaused)
+    }
 
+    private fun evaluateForegroundState(packageName: String, rootNode: AccessibilityNodeInfo?, isPaused: Boolean) {
         if (packageName == Constants.Packages.SAMSUNG_BROWSER) {
             if (!isPaused)
                 handleSamsungBrowser(rootNode)
@@ -206,7 +222,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         if (isPaused)
             return
 
-        findUrlBarText(rootNode)?.let { url -> checkForBannedWords(url, packageName) }
+        val urlResult = findCachedUrlField(rootNode, packageName) ?: findUrlBarText(rootNode)
+        urlResult?.let { checkForBannedWords(it.text, packageName, it.viewId) }
     }
 
     private fun blockAction(reason: String) {
@@ -215,13 +232,14 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         performGlobalAction(GLOBAL_ACTION_HOME)
     }
 
-    private fun checkForBannedWords(url: String, packageName: String): Boolean {
+    private fun checkForBannedWords(url: String, packageName: String, viewId: String? = null): Boolean {
+        if (viewId != null)
+            cacheUrlField(packageName, viewId)
 
         val lowerText = url.lowercase(Locale.getDefault())
 
         for (site in masterBlockedSites) {
             if (site.isNotBlank() && lowerText.contains(site)) {
-                Log.d(TAG, "Blocked detected! -> '$site' in '$url'")
                 addToHistory(getString(R.string.log_blocked_keyword, site, url))
                 launchWarningScreen(packageName)
                 return true
@@ -229,7 +247,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         }
         return false
     }
-
 
     private fun isOnTelegramChatSettingsPage(rootNode: AccessibilityNodeInfo?): Boolean {
         if (rootNode == null) return false
@@ -257,7 +274,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         return false
     }
 
-    private fun findUrlBarText(rootNode: AccessibilityNodeInfo?): String? {
+    private fun findUrlBarText(rootNode: AccessibilityNodeInfo?): UrlBarResult? {
         if (rootNode == null)
             return null
 
@@ -267,6 +284,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         )
 
         var bestCandidate: String? = null
+        var bestCandidateViewId: String? = null
         var bestScore = 0
 
         nodeQueue.clear()
@@ -281,7 +299,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             val contentDesc = currentNode.contentDescription?.toString()?.lowercase(Locale.getDefault()) ?: ""
 
             if (knownUrlBarIds.contains(viewId) && !text.isNullOrEmpty())
-                return text
+                return UrlBarResult(text, viewId)
 
             if (!text.isNullOrEmpty()) {
                 var score = 0
@@ -301,6 +319,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
                 if (score > bestScore) {
                     bestScore = score
                     bestCandidate = text
+                    bestCandidateViewId = viewId.ifEmpty { null }
                 }
             }
 
@@ -309,7 +328,23 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             }
         }
 
-        return if (bestScore >= 3) bestCandidate else null
+        val finalCandidate = bestCandidate ?: return null
+        return if (bestScore >= 3) UrlBarResult(finalCandidate, bestCandidateViewId) else null
+    }
+
+    private fun findCachedUrlField(rootNode: AccessibilityNodeInfo?, packageName: String): UrlBarResult? {
+        if (rootNode == null)
+            return null
+
+        if (System.currentTimeMillis() - urlFieldCacheResetAt >= urlFieldCacheMaxAgeMillis) {
+            resetUrlFieldCache()
+            return null
+        }
+
+        val cachedViewId = cachedUrlFields[packageName] ?: return null
+        val text = rootNode.findAccessibilityNodeInfosByViewId(cachedViewId).firstOrNull()?.text?.toString()
+
+        return if (text.isNullOrEmpty()) null else UrlBarResult(text, cachedViewId)
     }
 
     private fun looksLikeUrl(text: String): Boolean {
@@ -356,8 +391,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     private fun handleSamsungBrowser(rootNode: AccessibilityNodeInfo?) {
 
-        val capturedText = findUrlBarText(rootNode)
-        if (!capturedText.isNullOrEmpty() && checkForBannedWords(capturedText, Constants.Packages.SAMSUNG_BROWSER)) {
+        val result = findCachedUrlField(rootNode, Constants.Packages.SAMSUNG_BROWSER) ?: findUrlBarText(rootNode)
+        if (result != null && checkForBannedWords(result.text, Constants.Packages.SAMSUNG_BROWSER, result.viewId)) {
             stopSamsungPolling()
             return
         }
@@ -373,8 +408,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             repeat(20) {
                 val rootNode = rootInActiveWindow
                 if (rootNode != null) {
-                    val capturedText = findUrlBarText(rootNode)
-                    if (!capturedText.isNullOrEmpty() && checkForBannedWords(capturedText, Constants.Packages.SAMSUNG_BROWSER)) {
+                    val result = findCachedUrlField(rootNode, Constants.Packages.SAMSUNG_BROWSER) ?: findUrlBarText(rootNode)
+                    if (result != null && checkForBannedWords(result.text, Constants.Packages.SAMSUNG_BROWSER, result.viewId)) {
                         return@launch
                     }
                 }
@@ -388,12 +423,36 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         samsungPollingJob = null
     }
 
+    private fun schedulePauseEndRecheck() {
+        pauseEndRecheckJob?.cancel()
+
+        val delayMillis = pauseDetectionEndTime - System.currentTimeMillis()
+        if (delayMillis <= 0L)
+            return
+
+        pauseEndRecheckJob = serviceScope.launch {
+            delay(delayMillis.milliseconds)
+            recheckForegroundApp()
+        }
+    }
+
+    private fun recheckForegroundApp() {
+        val rootNode = rootInActiveWindow
+        val packageName = rootNode?.packageName?.toString() ?: return
+
+        if (packageName == applicationContext.packageName)
+            return
+
+        evaluateForegroundState(packageName, rootNode, isPaused = false)
+    }
+
     private fun getReadableAppName(packageName: String): String {
         val pm = packageManager
         return try {
             val appInfo = pm.getApplicationInfo(packageName, 0)
             pm.getApplicationLabel(appInfo).toString()
-        } catch (_: PackageManager.NameNotFoundException) {
+        }
+        catch (_: PackageManager.NameNotFoundException) {
             packageName
         }
     }
@@ -425,6 +484,50 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             customPlatformLockEndTimes[lock.packageName] = prefs.getLong(lock.prefKey, 0L)
             prefKeyToPackage[lock.prefKey] = lock.packageName
         }
+    }
+
+    private fun loadCachedUrlFields() {
+        cachedUrlFields.clear()
+        urlFieldCacheResetAt = prefs.getLong(Constants.Keys.URL_FIELD_CACHE_RESET_AT, 0L)
+
+        if (urlFieldCacheResetAt == 0L || System.currentTimeMillis() - urlFieldCacheResetAt >= urlFieldCacheMaxAgeMillis) {
+            resetUrlFieldCache()
+            return
+        }
+
+        val json = prefs.getString(Constants.Keys.CACHED_URL_FIELDS, null) ?: return
+        try {
+            val obj = JSONObject(json)
+            for (pkg in obj.keys())
+                cachedUrlFields[pkg] = obj.getString(pkg)
+        }
+        catch (e: Exception) {
+            Log.e(TAG, "Failed to parse cached URL fields JSON", e)
+        }
+    }
+
+    private fun resetUrlFieldCache() {
+        cachedUrlFields.clear()
+        urlFieldCacheResetAt = System.currentTimeMillis()
+        prefs.edit {
+            remove(Constants.Keys.CACHED_URL_FIELDS)
+            putLong(Constants.Keys.URL_FIELD_CACHE_RESET_AT, urlFieldCacheResetAt)
+        }
+    }
+
+    private fun cacheUrlField(packageName: String, viewId: String) {
+        if (cachedUrlFields[packageName] == viewId)
+            return
+
+        cachedUrlFields[packageName] = viewId
+        persistCachedUrlFields()
+    }
+
+    private fun persistCachedUrlFields() {
+        val json = JSONObject()
+        for ((pkg, viewId) in cachedUrlFields)
+            json.put(pkg, viewId)
+        prefs.edit { putString(Constants.Keys.CACHED_URL_FIELDS, json.toString()) }
     }
 
     override fun onInterrupt() { stopSamsungPolling() }
