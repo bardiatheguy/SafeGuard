@@ -1,8 +1,6 @@
 package com.example.personalsiteblocker
 
 import android.annotation.SuppressLint
-import android.content.Context
-import android.content.pm.PackageManager
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -67,21 +65,11 @@ class AppsFragment : Fragment() {
         }
 
         appsAdapter.nameTransform = { packageName ->
-            getAppNameFromPackage(requireContext(), packageName)
+            requireContext().getReadableAppName(packageName)
         }
 
         binding.rvBlockedApps.layoutManager = LinearLayoutManager(requireContext())
         binding.rvBlockedApps.adapter = appsAdapter
-    }
-
-    private fun getAppNameFromPackage(context: Context, packageName: String): String {
-        val pm = context.packageManager
-        return try {
-            val appInfo = pm.getApplicationInfo(packageName, PackageManager.GET_META_DATA)
-            pm.getApplicationLabel(appInfo).toString()
-        } catch (_: PackageManager.NameNotFoundException) {
-            packageName
-        }
     }
 
     private fun setupListeners() {

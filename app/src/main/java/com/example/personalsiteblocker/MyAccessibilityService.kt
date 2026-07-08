@@ -7,7 +7,6 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.SharedPreferences
-import android.content.pm.PackageManager
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -15,14 +14,20 @@ import android.widget.Toast
 import androidx.core.content.edit
 import com.example.personalsiteblocker.database.AppDatabase
 import com.example.personalsiteblocker.database.HistoryLog
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 import java.text.SimpleDateFormat
 import java.util.ArrayDeque
 import java.util.Date
 import java.util.Locale
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
-import kotlinx.coroutines.*
-import org.json.JSONObject
 
 @SuppressLint("AccessibilityPolicy")
 class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
@@ -446,17 +451,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             return
 
         evaluateForegroundState(packageName, rootNode, isPaused = false)
-    }
-
-    private fun getReadableAppName(packageName: String): String {
-        val pm = packageManager
-        return try {
-            val appInfo = pm.getApplicationInfo(packageName, 0)
-            pm.getApplicationLabel(appInfo).toString()
-        }
-        catch (_: PackageManager.NameNotFoundException) {
-            packageName
-        }
     }
 
     private fun addToHistory(detectedItem: String) {

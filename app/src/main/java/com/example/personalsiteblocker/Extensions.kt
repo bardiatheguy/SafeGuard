@@ -1,6 +1,7 @@
 package com.example.personalsiteblocker
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -38,5 +39,15 @@ fun View.setOnRippleClickListener(delayMillis: Long = 150, action: () -> Unit) {
             action()
             view.isEnabled = true
         }
+    }
+}
+
+fun Context.getReadableAppName(packageName: String): String {
+    return try {
+        val appInfo = packageManager.getApplicationInfo(packageName, 0)
+        packageManager.getApplicationLabel(appInfo).toString()
+    }
+    catch (_: PackageManager.NameNotFoundException) {
+        packageName
     }
 }
