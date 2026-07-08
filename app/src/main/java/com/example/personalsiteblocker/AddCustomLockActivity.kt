@@ -3,6 +3,7 @@ package com.example.personalsiteblocker
 import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
+import android.text.method.LinkMovementMethod
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -18,6 +19,7 @@ class AddCustomLockActivity : AppCompatActivity() {
         binding = ActivityAddCustomLockBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.tvCustomLockPackageHintDesc.movementMethod = LinkMovementMethod.getInstance()
         setupListeners()
         setupKeyboardScroll()
     }
