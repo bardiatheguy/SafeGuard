@@ -23,6 +23,10 @@ class AppsViewModel(application: Application) : BasePrefsViewModel(application) 
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
     init {
+        loadApps()
+    }
+
+    fun loadApps() {
         _tempApps.value = prefs.getStringSet(Constants.Keys.CUSTOM_TEMP_APPS, emptySet()) ?: emptySet()
         _permApps.value = prefs.getStringSet(Constants.Keys.CUSTOM_PERM_APPS, emptySet()) ?: emptySet()
         _isAppBlockerActive.value = prefs.getBoolean(Constants.Keys.APP_BLOCKER_ACTIVE, false)

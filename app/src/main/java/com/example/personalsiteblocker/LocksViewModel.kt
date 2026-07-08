@@ -14,11 +14,11 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
 
     init {
         refreshStates()
-        loadCustomLocks()
     }
 
     fun refreshStates() {
         _isTelegramBlockerActive.value = prefs.getBoolean(Constants.Keys.TELEGRAM_BLOCKER_ACTIVE, false)
+        loadCustomLocks()
     }
 
     fun toggleTelegramBlocker() {

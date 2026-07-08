@@ -53,7 +53,7 @@
     <!-- TAB 3: LOCKS & CONTROLS -->
     <string name="lock3_name">System Locks</string>
     <string name="btn_pause_name">Temporary Bypass</string>
-    <string name="btn_pause_detection">Pause Detection (30s)</string>
+    <string name="btn_pause_detection">Pause Detection (%1$ds)</string>
     <string name="btn_pause_detection_counting">Paused (%1$d s)</string>
 
     <string name="category1_locks">Device Security</string>

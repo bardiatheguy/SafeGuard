@@ -59,6 +59,11 @@ class AppsFragment : Fragment() {
         observeViewModel()
     }
 
+    override fun onResume() {
+        super.onResume()
+        viewModel.loadApps()
+    }
+
     private fun setupRecyclerView() {
         appsAdapter = BlocklistAdapter(isRemovalAllowed = true) { appPackage, _ ->
             viewModel.removeTempApp(appPackage)

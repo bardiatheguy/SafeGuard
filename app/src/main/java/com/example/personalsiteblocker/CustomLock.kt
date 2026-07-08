@@ -18,6 +18,8 @@ data class CustomLock(
     }
 
     companion object {
+        private const val TAG = "CustomLock"
+
         fun fromJson(json: JSONObject) = CustomLock(
             id = json.getString("id"),
             name = json.getString("name"),
@@ -31,7 +33,7 @@ data class CustomLock(
                 (0 until array.length()).map { fromJson(array.getJSONObject(it)) }
             }
             catch (e: Exception) {
-                Log.e("CustomLock", "Failed to parse platform locks JSON", e)
+                Log.e(TAG, "Failed to parse platform locks JSON", e)
                 emptyList()
             }
         }
