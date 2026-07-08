@@ -2,7 +2,7 @@
 
     <style name="Theme.PersonalSiteBlocker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
 
-        <item name="colorPrimary">@color/text_on_accent</item>
+        <item name="colorPrimary">@color/royal_purple</item>
         <item name="colorPrimaryVariant">@color/purple_bg</item>
         <item name="colorOnPrimary">@color/text_primary</item>
         <item name="android:statusBarColor">@color/true_black</item>
