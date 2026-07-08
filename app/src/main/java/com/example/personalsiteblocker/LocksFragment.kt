@@ -218,8 +218,8 @@ class LocksFragment : Fragment() {
 
 
         activeTimers.keys.filter { key ->
-            key.startsWith("custom_lock_end_") && locks.none { it.prefKey == key }
-        }.toList().forEach { key ->
+            key.startsWith(Constants.Keys.CUSTOM_LOCK_PREF_PREFIX) && locks.none { it.prefKey == key }
+        }.forEach { key ->
             activeTimers[key]?.cancel()
             activeTimers.remove(key)
         }

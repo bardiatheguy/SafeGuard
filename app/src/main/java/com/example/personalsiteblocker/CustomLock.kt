@@ -9,7 +9,7 @@ data class CustomLock(
     val name: String,
     val packageName: String
 ) {
-    val prefKey: String get() = "custom_lock_end_$id"
+    val prefKey: String get() = "${Constants.Keys.CUSTOM_LOCK_PREF_PREFIX}$id"
 
     fun toJson(): JSONObject = JSONObject().apply {
         put("id", id)

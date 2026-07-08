@@ -96,7 +96,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             }
             Constants.Keys.CUSTOM_PLATFORM_LOCKS -> reloadCustomPlatformLocks()
             else -> {
-                if (key.startsWith("custom_lock_end_")) {
+                if (key.startsWith(Constants.Keys.CUSTOM_LOCK_PREF_PREFIX)) {
                     prefKeyToPackage[key]?.let { pkg ->
                         customPlatformLockEndTimes[pkg] = sharedPreferences.getLong(key, 0L)
                     }
