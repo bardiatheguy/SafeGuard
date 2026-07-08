@@ -13,7 +13,7 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val prefs = getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE)
+        val prefs = blockerPrefs()
         val savedOrdinal = prefs.getInt(Constants.Keys.THEME_MODE, ThemeMode.SYSTEM_DEFAULT.ordinal)
         AppCompatDelegate.setDefaultNightMode(ThemeMode.fromOrdinalSafe(savedOrdinal).nightMode)
 

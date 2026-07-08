@@ -23,7 +23,7 @@ class WarningActivity : AppCompatActivity() {
 
         val browserPackageName = intent.getStringExtra(Constants.Intents.EXTRA_BROWSER_PACKAGE)
 
-        val blockingPrefs = getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE)
+        val blockingPrefs = blockerPrefs()
         val customMessage = blockingPrefs.getString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, "").orEmpty()
         if (customMessage.isNotEmpty())
             binding.tvWarningTitle.text = customMessage

@@ -65,7 +65,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     override fun onCreate() {
         super.onCreate()
-        prefs = getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE)
+        prefs = blockerPrefs()
         prefs.registerOnSharedPreferenceChangeListener(this)
     }
 
@@ -373,11 +373,11 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
         val isUninstallLockActive = dpm.isAdminActive(adminComponent)
 
-        val queue = ArrayDeque<AccessibilityNodeInfo>()
-        queue.add(rootNode)
+        nodeQueue.clear()
+        nodeQueue.add(rootNode)
 
-        while (queue.isNotEmpty()) {
-            val currentNode = queue.removeFirst()
+        while (nodeQueue.isNotEmpty()) {
+            val currentNode = nodeQueue.removeFirst()
             val text = currentNode.text?.toString() ?: currentNode.contentDescription?.toString()
 
             if (text != null) {
@@ -390,7 +390,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
                 }
             }
             for (i in 0 until currentNode.childCount) {
-                currentNode.getChild(i)?.let { queue.add(it) }
+                currentNode.getChild(i)?.let { nodeQueue.add(it) }
             }
         }
         return false

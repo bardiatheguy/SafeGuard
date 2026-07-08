@@ -185,7 +185,7 @@ class WebsitesFragment : Fragment() {
                 }
                 launch {
                     viewModel.uiEvent.collect { message ->
-                        Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+                        showToast(message)
                     }
                 }
             }

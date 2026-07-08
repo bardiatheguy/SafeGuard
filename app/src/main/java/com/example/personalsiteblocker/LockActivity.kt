@@ -76,7 +76,7 @@ class LockActivity : AppCompatActivity() {
     }
 
     private fun setupPickers() {
-        val prefs = getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE)
+        val prefs = blockerPrefs()
         binding.npDays.apply { minValue = 0; maxValue = 30; value = prefs.getInt(Constants.Keys.DEFAULT_LOCK_DAYS, 0) }
         binding.npHours.apply { minValue = 0; maxValue = 23; value = prefs.getInt(Constants.Keys.DEFAULT_LOCK_HOURS, 1) }
         binding.npMinutes.apply { minValue = 0; maxValue = 59; value = prefs.getInt(Constants.Keys.DEFAULT_LOCK_MINUTES, 0) }
@@ -126,7 +126,7 @@ class LockActivity : AppCompatActivity() {
             getString(lockConfig.toastRes)
         }
 
-        getSharedPreferences(Constants.Prefs.BLOCKER, MODE_PRIVATE).edit {
+        blockerPrefs().edit {
             putLong(actualPrefKey, endTime)
         }
         Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()

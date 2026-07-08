@@ -1,11 +1,13 @@
 package com.example.personalsiteblocker
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
@@ -51,3 +53,11 @@ fun Context.getReadableAppName(packageName: String): String {
         packageName
     }
 }
+
+fun Context.blockerPrefs(): SharedPreferences =
+    getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
+
+fun Fragment.showToast(message: String) {
+    Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+}
+
