@@ -157,6 +157,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     private fun evaluateForegroundState(packageName: String, rootNode: AccessibilityNodeInfo?, isPaused: Boolean) {
         if (packageName == Constants.Packages.SAMSUNG_BROWSER) {
+            if (performPackageChecks(packageName, rootNode, isPaused))
+                return
             if (!isPaused)
                 handleSamsungBrowser(rootNode)
             else
