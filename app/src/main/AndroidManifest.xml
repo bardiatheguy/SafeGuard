@@ -9,6 +9,12 @@
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
         </intent>
+        <intent>
+            <action android:name="android.settings.ACCESSIBILITY_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.app.action.ADD_DEVICE_ADMIN" />
+        </intent>
     </queries>
 
     <application
@@ -22,7 +28,7 @@
         android:theme="@style/Theme.PersonalSiteBlocker">
 
         <service
-            android:name=".MyAccessibilityService"
+            android:name=".service.MyAccessibilityService"
             android:exported="true"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
             tools:ignore="AccessibilityPolicy">
@@ -35,7 +41,7 @@
         </service>
 
         <activity
-            android:name=".WarningActivity"
+            android:name=".ui.warning.WarningActivity"
             android:exported="false"/>
 
         <activity
@@ -47,14 +53,14 @@
             </intent-filter>
         </activity>
 
-        <activity android:name=".LockActivity"
+        <activity android:name=".ui.locks.LockActivity"
             android:screenOrientation="fullSensor"/>
 
-        <activity android:name=".AddCustomLockActivity" android:exported="false"/>
+        <activity android:name=".ui.locks.AddCustomLockActivity" android:exported="false"/>
 
 
         <receiver
-            android:name=".MyDeviceAdminReceiver"
+            android:name=".receiver.MyDeviceAdminReceiver"
             android:permission="android.permission.BIND_DEVICE_ADMIN"
             android:exported="true">
             <meta-data
@@ -67,7 +73,7 @@
 
 
         <receiver
-            android:name=".TimeCheatReceiver"
+            android:name=".receiver.TimeCheatReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.TIME_SET" />

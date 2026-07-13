@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.personalsiteblocker"
+    namespace = "com.bardject.safeguard"
     compileSdk {
         version = release(37)
     }
@@ -14,11 +14,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.bardject.SafeGuard"
+        applicationId = "com.bardject.safeguard"
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "4.6.0"
+        versionName = "4.7.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

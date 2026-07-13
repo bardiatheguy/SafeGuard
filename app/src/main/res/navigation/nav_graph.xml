@@ -6,22 +6,22 @@
 
     <fragment
         android:id="@+id/nav_websites"
-        android:name="com.example.personalsiteblocker.WebsitesFragment"
+        android:name="com.bardject.safeguard.ui.websites.WebsitesFragment"
         android:label="@string/nav_websites"/>
 
     <fragment
         android:id="@+id/nav_apps"
-        android:name="com.example.personalsiteblocker.AppsFragment"
+        android:name="com.bardject.safeguard.ui.apps.AppsFragment"
         android:label="@string/nav_apps"/>
 
     <fragment
         android:id="@+id/nav_locks"
-        android:name="com.example.personalsiteblocker.LocksFragment"
+        android:name="com.bardject.safeguard.ui.locks.LocksFragment"
         android:label="@string/nav_locks"/>
 
     <fragment
         android:id="@+id/nav_history"
-        android:name="com.example.personalsiteblocker.HistoryFragment"
+        android:name="com.bardject.safeguard.ui.history.HistoryFragment"
         android:label="@string/nav_history"/>
 
     <navigation
@@ -30,7 +30,7 @@
 
         <fragment
             android:id="@+id/nav_settings_home"
-            android:name="com.example.personalsiteblocker.SettingsFragment"
+            android:name="com.bardject.safeguard.ui.settings.SettingsFragment"
             android:label="@string/nav_settings">
 
             <action
@@ -49,17 +49,17 @@
 
         <fragment
             android:id="@+id/nav_settings_appearance"
-            android:name="com.example.personalsiteblocker.SettingsAppearanceFragment"
+            android:name="com.bardject.safeguard.ui.settings.appearance.SettingsAppearanceFragment"
             android:label="@string/category_appearance"/>
 
         <fragment
             android:id="@+id/nav_settings_data"
-            android:name="com.example.personalsiteblocker.SettingsDataFragment"
+            android:name="com.bardject.safeguard.ui.settings.data.SettingsDataFragment"
             android:label="@string/category_data"/>
 
         <fragment
             android:id="@+id/nav_settings_blocking_defaults"
-            android:name="com.example.personalsiteblocker.SettingsBlockingDefaultsFragment"
+            android:name="com.bardject.safeguard.ui.settings.defaults.SettingsBlockingDefaultsFragment"
             android:label="@string/category_blocking_defaults"/>
 
     </navigation>
