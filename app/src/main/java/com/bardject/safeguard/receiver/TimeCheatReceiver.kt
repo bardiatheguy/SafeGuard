@@ -12,6 +12,8 @@ import kotlin.time.Duration.Companion.hours
 
 class TimeCheatReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        if (intent.action != Intent.ACTION_TIME_CHANGED && intent.action != Intent.ACTION_DATE_CHANGED)
+            return
         val prefs = context.getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
         val currentTime = System.currentTimeMillis()
         val lockKeys = mutableListOf(

@@ -3,6 +3,7 @@ package com.bardject.safeguard.ui.common
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.inputmethod.InputMethodManager
@@ -63,3 +64,12 @@ fun Fragment.showToast(message: String) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
 }
 
+// TODO(samsung-olaf): temporary Samsung workaround
+fun isSamsungDevice(): Boolean =
+    Build.MANUFACTURER.equals("samsung", ignoreCase = true)
+
+// TODO(samsung-olaf): temporary workaround gate, remove with the guard.
+fun isSamsungGuardEnabled(): Boolean =
+    Constants.Workarounds.SAMSUNG_OLAF_GUARD &&
+            isSamsungDevice() &&
+            Build.VERSION.SDK_INT >= Constants.Workarounds.SAMSUNG_OLAF_MIN_SDK

@@ -26,6 +26,11 @@
     <string name="accessibility_warning_desc">Tap to enable the service to monitor URLs &amp; enforce blocks.</string>
     <string name="battery_warning_title">Battery Optimization is Active</string>
     <string name="battery_warning_desc">Tap to ignore battery optimizations so the blocker doesn’t get killed.</string>
+
+    <!-- TODO(samsung-olaf): temporary Samsung workaround -->
+    <string name="overlay_warning_title">Display Over Other Apps is Disabled</string>
+    <string name="overlay_warning_desc">Tap to allow this so that the app successfully blocks any loophole.\nA curtain will be displayed on your screen whenever accessibility services or device admin permissions get disabled.\nHit the help icon for more information.</string>
+
     <string name="add_protected_site_title">Add Blocked Site or Phrase</string>
     <string name="add_site_hint">e.g. pornhub.com or keyword</string>
     <string name="btn_add_to_list">Add to List</string>
@@ -115,6 +120,10 @@
     <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won\'t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).</string>
     <string name="help_msg_settings_lock">When active, this lock will block you from opening the ENTIRE accessibility page (you will not be able to turn on/off or change settings related to features like TalkBack, Spoken assistance, Visibility enhancements, etc.) and device admin (if Uninstall Lock is active) page in settings until the timer runs out.\nThis is made to prevent you from disabling the app\'s accessibility and device admin permissions which would cause the app to lose its functionality. This lock cannot be bypassed by the Temporary Bypass button.</string>
     <string name="help_msg_telegram_chat">This lock exists because of telegram\'s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app\'s detection scope.\nFor the best protection, we recommend turning off telegram\'s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
+
+    <!-- TODO(samsung-olaf): temporary Samsung workaround -->
+    <string name="help_msg_overlay">\nOn Samsung devices, there is a glitch where you can go to the settings menu and disable the accessibility services or device admin permissions for this app, which let\'s you bypass any lock and block enforced by the app.\nThis permission lets the app show a screen on top of others if someone tries to disable the mentioned permissions while uninstall protection and settings lock are active and will only go away if you click the button displayed on the screen and re-enable the respective permission. Without it, that screen can\'t appear.</string>
+
     <string name="help_msg_platform_specific">These locks completely block specific apps from opening until their timer runs out.\nIf you want to block a custom app, use the \"Add Custom Platform Lock\" button at the bottom to create locks for any other app using its package name. You can remove the custom locks whenever you want.</string>
     <string name="help_btn_contentdesc">Help Button</string>
 
@@ -204,6 +213,15 @@
     <string name="warning_blocked_title">ACCESS TO THIS WEBSITE IS BLOCKED!\nDO NOT LOSE</string>
     <string name="warning_close">You may close in %1$ds</string>
 
+    <!-- TODO(samsung-olaf): temporary Samsung workaround -->
+    <!-- OVERLAY WARNING SCREEN -->
+    <string name="guard_overlay_title">Accessibility Service Disabled</string>
+    <string name="guard_overlay_desc">The app requires the accessibility service to stay enabled. Re-enable it to continue.</string>
+    <string name="guard_btn_open_accessibility">Open Accessibility Settings</string>
+    <string name="guard_admin_overlay_title">Device Admin Disabled</string>
+    <string name="guard_btn_open_admin">Re-enable Device Admin</string>
+    <string name="guard_admin_overlay_desc">Uninstall protection requires device admin to stay enabled. Re-enable it to continue.</string>
+
     <!-- ENGINE LOGGING REASONS -->
     <string name="log_blocked_telegram_chat">Blocked: Telegram Chat Settings</string>
     <string name="log_blocked_keyword">Keyword: \'%1$s\' in %2$s</string>
@@ -262,4 +280,8 @@
     <string name="toast_restore_success">Backup restored successfully.</string>
     <string name="toast_restore_failed">Failed to restore backup. The file may be corrupted or invalid.</string>
 
+
+    <!-- TODO(samsung-olaf): temporary Samsung workaround -->
+    <string name="guard_notification_channel">Protection Guard</string>
+    <string name="guard_notification_title">Monitoring accessibility protection</string>
 </resources>

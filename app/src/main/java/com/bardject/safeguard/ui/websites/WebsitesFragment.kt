@@ -26,11 +26,12 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bardject.safeguard.Constants
-import com.bardject.safeguard.service.MyAccessibilityService
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentWebsitesBinding
+import com.bardject.safeguard.service.MyAccessibilityService
 import com.bardject.safeguard.ui.common.BlocklistAdapter
 import com.bardject.safeguard.ui.common.hideKeyboard
+import com.bardject.safeguard.ui.common.isSamsungGuardEnabled
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
 import kotlinx.coroutines.launch
@@ -84,6 +85,10 @@ class WebsitesFragment : Fragment() {
 
         updateAccessibilityStatus()
         updateBatteryStatus()
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        updateOverlayStatus()
+
         observeViewModel()
     }
 
@@ -91,6 +96,10 @@ class WebsitesFragment : Fragment() {
         super.onResume()
         updateAccessibilityStatus()
         updateBatteryStatus()
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        updateOverlayStatus()
+
         viewModel.loadSites()
     }
 
@@ -114,6 +123,18 @@ class WebsitesFragment : Fragment() {
             }
             startActivity(intent)
         }
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        binding.cardOverlayWarning.setOnClickListener {
+            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
+                data = "package:${requireContext().packageName}".toUri()
+            }
+            startActivity(intent)
+        }
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        binding.ivHelpOverlay.setOnClickListener { showHelpDialog(getString(R.string.overlay_warning_title), getString(
+            R.string.help_msg_overlay)) }
 
         binding.ivHelpBattery.setOnClickListener { showHelpDialog(getString(R.string.battery_warning_title), getString(
             R.string.help_msg_battery)) }
@@ -215,6 +236,12 @@ class WebsitesFragment : Fragment() {
         val pm = requireContext().getSystemService(Context.POWER_SERVICE) as PowerManager
         val isIgnoring = pm.isIgnoringBatteryOptimizations(requireContext().packageName)
         binding.cardBatteryWarning.visibility = if (isIgnoring) View.GONE else View.VISIBLE
+    }
+
+    // TODO(samsung-olaf): temporary Samsung workaround
+    private fun updateOverlayStatus() {
+        val canOverlay = Settings.canDrawOverlays(requireContext())
+        binding.cardOverlayWarning.visibility = if (isSamsungGuardEnabled() && !canOverlay) View.VISIBLE else View.GONE
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {

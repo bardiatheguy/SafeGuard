@@ -14,12 +14,13 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import androidx.core.content.edit
 import com.bardject.safeguard.Constants
-import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.R
 import com.bardject.safeguard.database.AppDatabase
 import com.bardject.safeguard.database.HistoryLog
+import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.ui.common.blockerPrefs
 import com.bardject.safeguard.ui.common.getReadableAppName
+import com.bardject.safeguard.ui.common.isSamsungGuardEnabled
 import com.bardject.safeguard.ui.locks.CustomLock
 import com.bardject.safeguard.ui.warning.WarningActivity
 import kotlinx.coroutines.CoroutineScope
@@ -34,7 +35,6 @@ import java.text.SimpleDateFormat
 import java.util.ArrayDeque
 import java.util.Date
 import java.util.Locale
-import kotlin.collections.iterator
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
 
@@ -63,8 +63,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private var deviceAdminSettingsComponent: ComponentName? = null
     private val nodeQueue = ArrayDeque<AccessibilityNodeInfo>(32)
     private val foundClueSet = mutableSetOf<String>()
-    private val dateFormat =
-        SimpleDateFormat(Constants.System.DATE_FORMAT_HISTORY, Locale.getDefault())
+    private val dateFormat = SimpleDateFormat(Constants.System.DATE_FORMAT_HISTORY, Locale.getDefault())
     private val historyDao by lazy { AppDatabase.getDatabase(applicationContext).historyDao() }
     private val customPlatformLockEndTimes = mutableMapOf<String, Long>()
     private val customPlatformLockNames = mutableMapOf<String, String>()
@@ -124,6 +123,12 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         dpm = getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
         adminComponent = ComponentName(this, MyDeviceAdminReceiver::class.java)
         resolveRestrictedSettingsComponents()
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        if (dpm.isAdminActive(adminComponent))
+            prefs.edit { putBoolean(Constants.Keys.UNINSTALL_LOCK_ENABLED, true) }
+        if (isSamsungGuardEnabled() && prefs.getLong(Constants.Keys.SETTINGS_LOCK_END, 0L) > System.currentTimeMillis())
+            AccessibilityGuardService.start(this)
     }
 
     private fun resolveRestrictedSettingsComponents() {
@@ -132,9 +137,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
         deviceAdminSettingsComponent = packageManager.resolveActivity(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN), 0)
             ?.activityInfo?.let { ComponentName(it.packageName, it.name) }
-
-        Log.d(TAG, "Accessibility settings resolved to: $accessibilitySettingsComponent")
-        Log.d(TAG, "Device admin settings resolved to: $deviceAdminSettingsComponent")
     }
 
     private fun loadSettingsFromStorage() {
@@ -185,7 +187,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
             val eventComponent = event.className?.let { ComponentName(packageName, it.toString()) }
             if (eventComponent != null &&
-                (eventComponent == accessibilitySettingsComponent || eventComponent == deviceAdminSettingsComponent)) {
+                (eventComponent == accessibilitySettingsComponent ||
+                        (eventComponent == deviceAdminSettingsComponent && dpm.isAdminActive(adminComponent)))) {
                 blockAction(getString(R.string.reason_settings_locked))
                 return
             }

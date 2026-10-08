@@ -22,10 +22,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.bardject.safeguard.Constants
-import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentLocksBinding
 import com.bardject.safeguard.databinding.ItemCustomLockRowBinding
+import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
 import com.google.android.material.button.MaterialButton
@@ -62,6 +62,11 @@ class LocksFragment : Fragment() {
     private val deviceAdminLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val message = getString(if (result.resultCode == Activity.RESULT_OK) R.string.toast_admin_granted else R.string.toast_admin_denied)
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        if (result.resultCode == Activity.RESULT_OK)
+            viewModel.setUninstallLockEnabled(true)
+
         updateUninstallLockUi()
     }
 
@@ -147,6 +152,10 @@ class LocksFragment : Fragment() {
             val isAdmin = devicePolicyManager.isAdminActive(componentName)
             if (isAdmin) {
                 if (viewModel.checkAndBlockIfListLocked()) {
+
+                    // TODO(samsung-olaf): temporary Samsung workaround
+                    viewModel.setUninstallLockEnabled(false)
+
                     devicePolicyManager.removeActiveAdmin(componentName)
                     viewLifecycleOwner.lifecycleScope.launch {
                         delay(300.milliseconds)

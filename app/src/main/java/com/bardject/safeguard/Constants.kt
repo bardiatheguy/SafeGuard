@@ -1,5 +1,7 @@
 package com.bardject.safeguard
 
+import android.os.Build
+
 object Constants {
     object Prefs {
         const val BLOCKER = "BlockedSitesPrefs"
@@ -26,6 +28,9 @@ object Constants {
         const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
         const val CACHED_URL_FIELDS = "cached_url_fields"
         const val URL_FIELD_CACHE_RESET_AT = "url_field_cache_reset_at"
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        const val UNINSTALL_LOCK_ENABLED = "uninstall_lock_enabled"
     }
 
     object Packages {
@@ -104,5 +109,13 @@ object Constants {
 
     object Defaults {
         val TELEGRAM_CHAT_CLUES = listOf("Chat Settings", "Message text size")
+    }
+
+    // TODO(samsung-olaf): temporary. Kill switch for the Samsung guard workaround.
+    object Workarounds {
+        const val SAMSUNG_OLAF_GUARD = true
+
+        // One UI 7 (Android 15) is the first version with the delay, older versions are fine
+        const val SAMSUNG_OLAF_MIN_SDK = Build.VERSION_CODES.VANILLA_ICE_CREAM
     }
 }
