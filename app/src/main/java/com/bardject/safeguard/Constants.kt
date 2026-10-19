@@ -39,6 +39,8 @@ object Constants {
         const val APP_LOCK_BLOCK_SCREENSHOTS = "app_lock_block_screenshots"
         const val APP_LOCK_LENGTH = "app_lock_length"
         const val APP_LOCK_AUTO_UNLOCK = "app_lock_auto_unlock"
+        const val CLOCK_BOOT_TIME = "clock_boot_time"
+        const val CLOCK_BOOT_COUNT = "clock_boot_count"
 
         // TODO(samsung-olaf): temporary Samsung workaround
         const val UNINSTALL_LOCK_ENABLED = "uninstall_lock_enabled"

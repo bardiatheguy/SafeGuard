@@ -6,6 +6,7 @@ import android.content.Intent
 import android.os.Bundle
 import android.view.View
 import com.bardject.safeguard.data.AppLockManager
+import com.bardject.safeguard.data.ClockManager
 import com.bardject.safeguard.ui.applock.AppLockActivity
 import com.bardject.safeguard.ui.common.appLockPrefs
 import com.bardject.safeguard.ui.common.updateScreenshotBlock
@@ -16,6 +17,7 @@ class SafeGuardApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        ClockManager.ensureAnchor(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
                 startedActivities++

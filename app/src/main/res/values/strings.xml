@@ -303,7 +303,6 @@
     <string name="toast_chat_settings_blocked">Chat Settings are blocked.</string>
     <string name="toast_browser_error">Error: Could not identify browser.</string>
     <string name="toast_cannot_go_back">You must wait.</string>
-    <string name="toast_time_tampering">Time tampering detected! All active locks have been penalized with 24 hours.</string>
     <string name="toast_list_lock_restricts_disable">Cannot disable while List Lock is active.</string>
     <string name="toast_copied">Copied</string>
     <string name="toast_custom_app_locked">%1$s Locked!</string>
