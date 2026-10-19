@@ -45,6 +45,10 @@
                 android:id="@+id/action_settings_to_blocking_defaults"
                 app:destination="@id/nav_settings_blocking_defaults"/>
 
+            <action
+                android:id="@+id/action_settings_to_app_lock"
+                app:destination="@id/nav_settings_app_lock"/>
+
         </fragment>
 
         <fragment
@@ -61,6 +65,11 @@
             android:id="@+id/nav_settings_blocking_defaults"
             android:name="com.bardject.safeguard.ui.settings.defaults.SettingsBlockingDefaultsFragment"
             android:label="@string/category_blocking_defaults"/>
+
+        <fragment
+            android:id="@+id/nav_settings_app_lock"
+            android:name="com.bardject.safeguard.ui.settings.applock.SettingsAppLockFragment"
+            android:label="@string/category_app_lock"/>
 
     </navigation>
 </navigation>

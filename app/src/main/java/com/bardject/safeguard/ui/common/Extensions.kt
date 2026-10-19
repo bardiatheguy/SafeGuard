@@ -1,19 +1,25 @@
 package com.bardject.safeguard.ui.common
 
+import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
+import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import android.widget.Toast
+import androidx.biometric.BiometricPrompt
+import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.findViewTreeLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.AppLockManager
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -60,8 +66,32 @@ fun Context.getReadableAppName(packageName: String): String {
 fun Context.blockerPrefs(): SharedPreferences =
     getSharedPreferences(Constants.Prefs.BLOCKER, Context.MODE_PRIVATE)
 
+fun Context.appLockPrefs(): SharedPreferences =
+    getSharedPreferences(Constants.Prefs.APP_LOCK, Context.MODE_PRIVATE)
+
+fun Activity.updateScreenshotBlock() {
+    if (AppLockManager.isScreenshotBlockEnabled(appLockPrefs()))
+        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    else
+        window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
+}
+
 fun Fragment.showToast(message: String) {
     Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
+}
+
+fun FragmentActivity.showBiometricPrompt(onSuccess: () -> Unit) {
+    val callback = object : BiometricPrompt.AuthenticationCallback() {
+        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+            onSuccess()
+        }
+    }
+    val promptInfo = BiometricPrompt.PromptInfo.Builder()
+        .setTitle(getString(R.string.biometric_prompt_title))
+        .setNegativeButtonText(getString(R.string.cancel))
+        .setAllowedAuthenticators(AppLockManager.AUTHENTICATORS)
+        .build()
+    BiometricPrompt(this, ContextCompat.getMainExecutor(this), callback).authenticate(promptInfo)
 }
 
 // TODO(samsung-olaf): temporary Samsung workaround

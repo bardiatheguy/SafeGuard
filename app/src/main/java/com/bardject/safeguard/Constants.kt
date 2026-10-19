@@ -5,6 +5,7 @@ import android.os.Build
 object Constants {
     object Prefs {
         const val BLOCKER = "BlockedSitesPrefs"
+        const val APP_LOCK = "AppLockPrefs"
     }
 
     object Keys {
@@ -28,6 +29,16 @@ object Constants {
         const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
         const val CACHED_URL_FIELDS = "cached_url_fields"
         const val URL_FIELD_CACHE_RESET_AT = "url_field_cache_reset_at"
+        const val APP_LOCK_TYPE = "app_lock_type"
+        const val APP_LOCK_HASH = "app_lock_hash"
+        const val APP_LOCK_SALT = "app_lock_salt"
+        const val APP_LOCK_BIOMETRIC = "app_lock_biometric"
+        const val APP_LOCK_FAILED_ATTEMPTS = "app_lock_failed_attempts"
+        const val APP_LOCK_COOLDOWN_END = "app_lock_cooldown_end"
+        const val APP_LOCK_COOLDOWN_END_CLOCK = "app_lock_cooldown_end_clock"
+        const val APP_LOCK_BLOCK_SCREENSHOTS = "app_lock_block_screenshots"
+        const val APP_LOCK_LENGTH = "app_lock_length"
+        const val APP_LOCK_AUTO_UNLOCK = "app_lock_auto_unlock"
 
         // TODO(samsung-olaf): temporary Samsung workaround
         const val UNINSTALL_LOCK_ENABLED = "uninstall_lock_enabled"
@@ -64,6 +75,11 @@ object Constants {
         const val EXTRA_CUSTOM_LOCK_PREF_KEY = "EXTRA_CUSTOM_LOCK_PREF_KEY"
         const val EXTRA_CUSTOM_LOCK_NAME = "EXTRA_CUSTOM_LOCK_NAME"
         const val EXTRA_CUSTOM_LOCK_PACKAGE = "EXTRA_CUSTOM_LOCK_PACKAGE"
+        const val EXTRA_APP_LOCK_MODE = "APP_LOCK_MODE"
+        const val EXTRA_APP_LOCK_TYPE = "APP_LOCK_TYPE"
+        const val APP_LOCK_MODE_UNLOCK = "UNLOCK"
+        const val APP_LOCK_MODE_VERIFY = "VERIFY"
+        const val APP_LOCK_MODE_SETUP = "SETUP"
     }
 
     // Accessibility Detection Keywords

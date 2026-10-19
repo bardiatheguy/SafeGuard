@@ -7,10 +7,12 @@
 
     <cloud-backup>
         <include domain="sharedpref" path="."/>
+        <exclude domain="sharedpref" path="AppLockPrefs.xml"/>
     </cloud-backup>
 
     <device-transfer>
         <include domain="sharedpref" path="."/>
+        <exclude domain="sharedpref" path="AppLockPrefs.xml"/>
     </device-transfer>
 
 </data-extraction-rules>

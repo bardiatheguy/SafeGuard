@@ -31,6 +31,9 @@ class SettingsFragment : Fragment() {
         binding.rowSettingsBlockingDefaults.setOnRippleClickListener {
             findNavController().navigate(R.id.action_settings_to_blocking_defaults)
         }
+        binding.rowSettingsAppLock.setOnRippleClickListener {
+            findNavController().navigate(R.id.action_settings_to_app_lock)
+        }
     }
 
     override fun onDestroyView() {

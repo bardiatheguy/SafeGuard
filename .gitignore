@@ -19,3 +19,4 @@ local.properties
 output-metadata.json
 google-services.json
 *.hprof
+/app/release/mapping.txt
