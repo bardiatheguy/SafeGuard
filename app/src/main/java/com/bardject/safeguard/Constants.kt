@@ -39,6 +39,9 @@ object Constants {
         const val APP_LOCK_BLOCK_SCREENSHOTS = "app_lock_block_screenshots"
         const val APP_LOCK_LENGTH = "app_lock_length"
         const val APP_LOCK_AUTO_UNLOCK = "app_lock_auto_unlock"
+        const val APP_LOCK_RECOVERY_KEYS = "app_lock_recovery_keys"
+        const val APP_LOCK_AUTO_REMOVE_END = "app_lock_auto_remove_end"
+        const val APP_LOCK_DELAY_MINUTES = "app_lock_delay_minutes"
         const val CLOCK_BOOT_TIME = "clock_boot_time"
         const val CLOCK_BOOT_COUNT = "clock_boot_count"
 
@@ -123,6 +126,7 @@ object Constants {
         const val SAFE_URL = "https://www.google.com"
         const val BACKUP_JSON_FILE_NAME = "safeguard_backup.json"
         const val MIME_TYPE_JSON = "application/json"
+        const val RECOVERY_KEYS_FILE_NAME = "safeguard_recovery_keys.txt"
     }
 
     object Defaults {

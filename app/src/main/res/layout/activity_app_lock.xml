@@ -91,6 +91,15 @@
             app:cornerRadius="8dp"/>
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_app_lock_recovery"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:textColor="@color/text_secondary"
+            android:visibility="gone"
+            app:cornerRadius="8dp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_app_lock_cancel"
             android:layout_width="match_parent"
             android:layout_height="55dp"

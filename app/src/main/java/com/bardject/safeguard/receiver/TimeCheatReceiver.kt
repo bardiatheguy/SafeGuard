@@ -6,6 +6,7 @@ import android.content.Intent
 import androidx.core.content.edit
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.data.ClockManager
+import com.bardject.safeguard.ui.common.appLockPrefs
 import com.bardject.safeguard.ui.common.blockerPrefs
 import com.bardject.safeguard.ui.locks.CustomLock
 import kotlin.time.Duration.Companion.days
@@ -46,5 +47,9 @@ class TimeCheatReceiver : BroadcastReceiver() {
                 }
             }
         }
+        val lockPrefs = context.appLockPrefs()
+        val removeEnd = lockPrefs.getLong(Constants.Keys.APP_LOCK_AUTO_REMOVE_END, 0L)
+        if (removeEnd - timeBefore in 1..MAX_LOCK_TIME)
+            lockPrefs.edit(commit = true) { putLong(Constants.Keys.APP_LOCK_AUTO_REMOVE_END, removeEnd + jump) }
     }
 }

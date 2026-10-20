@@ -30,7 +30,7 @@ class SafeGuardApp : Application() {
             override fun onActivityStopped(activity: Activity) {
                 startedActivities--
                 if (startedActivities == 0 && !activity.isChangingConfigurations)
-                    AppLockManager.lock()
+                    AppLockManager.onAppBackgrounded(appLockPrefs())
             }
 
             override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}

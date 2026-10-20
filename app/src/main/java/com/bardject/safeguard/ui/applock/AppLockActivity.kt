@@ -28,6 +28,8 @@ class AppLockActivity : AppCompatActivity() {
     private var firstEntry: String? = null
     private var cooldownTimer: CountDownTimer? = null
     private var autoUnlockLength = 0
+    private var isRecovering = false
+    private var hasBiometric = false
     private val typeName get() = resources.getStringArray(R.array.app_lock_type_options)[lockType.ordinal]
 
     private enum class Mode(val intentExtra: String) {
@@ -72,6 +74,9 @@ class AppLockActivity : AppCompatActivity() {
         updatePrompt()
         setupBiometrics(savedInstanceState == null)
 
+        binding.btnAppLockRecovery.visibility = if (mode != Mode.SETUP && AppLockManager.hasRecoveryKeys(appLockPrefs())) View.VISIBLE else View.GONE
+        updateRecoveryButton()
+
         val cooldown = AppLockManager.getCooldownMillis(appLockPrefs())
         if (mode != Mode.SETUP && cooldown > 0)
             startCooldown(cooldown)
@@ -79,24 +84,28 @@ class AppLockActivity : AppCompatActivity() {
         if (mode == Mode.UNLOCK) {
             onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
                 override fun handleOnBackPressed() {
-                    finishAffinity()
+                    if (isRecovering)
+                        setRecovering(false)
+                    else
+                        finishAffinity()
                 }
             })
         }
     }
 
     private fun setupInput() {
-        val isPattern = lockType == AppLockType.PATTERN
+        val isPattern = lockType == AppLockType.PATTERN && !isRecovering
         binding.patternAppLock.visibility = if (isPattern) View.VISIBLE else View.GONE
         binding.etAppLockInput.visibility = if (isPattern) View.GONE else View.VISIBLE
         binding.btnAppLockConfirm.visibility = if (isPattern) View.GONE else View.VISIBLE
         binding.btnAppLockCancel.visibility = if (mode == Mode.UNLOCK) View.GONE else View.VISIBLE
 
         if (!isPattern) {
-            binding.etAppLockInput.inputType = if (lockType == AppLockType.PIN)
-                InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
-            else
-                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            binding.etAppLockInput.inputType = when {
+                isRecovering -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD or InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+                lockType == AppLockType.PIN -> InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                else -> InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            }
             binding.etAppLockInput.requestFocus()
             window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE)
         }
@@ -121,7 +130,7 @@ class AppLockActivity : AppCompatActivity() {
         binding.etAppLockInput.doOnTextChanged { text, _, _, _ ->
             binding.tvAppLockError.text = ""
             val typed = text?.toString().orEmpty()
-            if (autoUnlockLength > 0 && typed.length == autoUnlockLength)
+            if (autoUnlockLength > 0 && !isRecovering && typed.length == autoUnlockLength)
                 binding.etAppLockInput.post { onCredentialEntered(typed) }
         }
 
@@ -130,6 +139,9 @@ class AppLockActivity : AppCompatActivity() {
         }
 
         binding.btnAppLockBiometric.setOnClickListener { showBiometricPrompt { onVerified() } }
+
+        binding.btnAppLockRecovery.setOnClickListener { setRecovering(!isRecovering) }
+
         binding.btnAppLockCancel.setOnClickListener { finish() }
     }
 
@@ -137,6 +149,7 @@ class AppLockActivity : AppCompatActivity() {
         val canUseBiometric = mode != Mode.SETUP &&
                 AppLockManager.isBiometricEnabled(appLockPrefs()) &&
                 AppLockManager.canUseBiometric(this)
+        hasBiometric = canUseBiometric
 
         binding.btnAppLockBiometric.visibility = if (canUseBiometric) View.VISIBLE else View.GONE
         if (canUseBiometric && isFirstLaunch)
@@ -144,10 +157,11 @@ class AppLockActivity : AppCompatActivity() {
     }
 
     private fun onCredentialEntered(credential: String) {
-        if (mode == Mode.SETUP)
-            handleSetup(credential)
-        else
-            handleVerify(credential)
+        when {
+            isRecovering -> handleRecovery(credential)
+            mode == Mode.SETUP -> handleSetup(credential)
+            else -> handleVerify(credential)
+        }
     }
 
     private fun handleVerify(credential: String) {
@@ -164,6 +178,40 @@ class AppLockActivity : AppCompatActivity() {
         }
         else
             showError(getString(R.string.error_app_lock_wrong, typeName))
+    }
+
+    private fun handleRecovery(input: String) {
+        val prefs = appLockPrefs()
+        if (AppLockManager.getCooldownMillis(prefs) == 0L && AppLockManager.verifyRecoveryKey(prefs, input)) {
+            AppLockManager.clear(prefs)
+            showToast(getString(R.string.toast_app_lock_recovered))
+            onVerified()
+            return
+        }
+
+        val cooldown = AppLockManager.getCooldownMillis(prefs)
+        if (cooldown > 0) {
+            clearInput(isError = true)
+            startCooldown(cooldown)
+        }
+        else
+            showError(getString(R.string.error_recovery_key_wrong))
+    }
+
+    private fun setRecovering(recovering: Boolean) {
+        isRecovering = recovering
+        clearInput()
+        setupInput()
+        updatePrompt()
+        updateRecoveryButton()
+        binding.btnAppLockBiometric.visibility = if (hasBiometric && !recovering) View.VISIBLE else View.GONE
+    }
+
+    private fun updateRecoveryButton() {
+        binding.btnAppLockRecovery.text = if (isRecovering)
+            getString(R.string.btn_back_to_lock)
+        else
+            getString(R.string.btn_forgot_credential, typeName)
     }
 
     private fun handleSetup(credential: String) {
@@ -241,11 +289,16 @@ class AppLockActivity : AppCompatActivity() {
 
     private fun updatePrompt() {
         binding.tvAppLockTitle.text = when {
+            isRecovering -> getString(R.string.app_lock_recovery_title)
             mode != Mode.SETUP -> getString(R.string.app_lock_enter, typeName)
             firstEntry == null -> getString(R.string.app_lock_set, typeName)
             else -> getString(R.string.app_lock_confirm, typeName)
         }
-        binding.tvAppLockHint.text = if (mode == Mode.SETUP && firstEntry == null) getHintText() else ""
+        binding.tvAppLockHint.text = when {
+            isRecovering -> getString(R.string.app_lock_recovery_hint)
+            mode == Mode.SETUP && firstEntry == null -> getHintText()
+            else -> ""
+        }
     }
 
     private fun getHintText(): String {
