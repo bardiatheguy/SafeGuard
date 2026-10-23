@@ -10,6 +10,7 @@ import android.os.CountDownTimer
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -57,6 +58,20 @@ class LocksFragment : Fragment() {
         @param:StringRes val statusStringResId: Int,
         val customStatusLabel: String? = null,
         val onTimerCleared: (() -> Unit)? = null
+    )
+
+    private data class DefaultLock(
+        val prefKey: String,
+        @param:StringRes val nameRes: Int,
+        val divider: View,
+        val row: View,
+        val deleteIcon: ImageView
+    )
+
+    private val defaultLocks get() = listOf(
+        DefaultLock(Constants.Keys.TEMP_TELEGRAM_LOCK_END, R.string.lock_name_telegram, binding.dividerTelegramLock, binding.rowTelegramLock, binding.ivDeleteTelegramLock),
+        DefaultLock(Constants.Keys.TEMP_REDDIT_LOCK_END, R.string.lock_name_reddit, binding.dividerRedditLock, binding.rowRedditLock, binding.ivDeleteRedditLock),
+        DefaultLock(Constants.Keys.TEMP_TWITTER_LOCK_END, R.string.lock_name_twitter, binding.dividerTwitterLock, binding.rowTwitterLock, binding.ivDeleteTwitterLock)
     )
 
     private val deviceAdminLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -122,6 +137,11 @@ class LocksFragment : Fragment() {
                         renderCustomLocks(locks)
                     }
                 }
+                launch {
+                    viewModel.removedDefaults.collect { removed ->
+                        renderDefaultLocks(removed)
+                    }
+                }
             }
         }
     }
@@ -173,6 +193,7 @@ class LocksFragment : Fragment() {
         }
 
         binding.btnTelegramBlocker.setOnClickListener { viewModel.toggleTelegramBlocker() }
+
         binding.btnAddCustomPlatformLock.setOnClickListener {
             addCustomLockLauncher.launch(
                 Intent(
@@ -187,6 +208,7 @@ class LocksFragment : Fragment() {
         setupLockLauncher(binding.btnTempTelegramLock, Constants.Keys.TEMP_TELEGRAM_LOCK_END, Constants.Intents.LOCK_TYPE_TELEGRAM, R.string.toast_telegram_locked)
         setupLockLauncher(binding.btnTempRedditLock, Constants.Keys.TEMP_REDDIT_LOCK_END, Constants.Intents.LOCK_TYPE_REDDIT, R.string.toast_reddit_locked)
         setupLockLauncher(binding.btnTempTwitterLock, Constants.Keys.TEMP_TWITTER_LOCK_END, Constants.Intents.LOCK_TYPE_TWITTER, R.string.toast_twitter_locked)
+        setupDefaultLockRemoval()
     }
 
     private fun setupLockLauncher(button: MaterialButton, prefKey: String, lockType: String, @StringRes toastMsg: Int) {
@@ -241,6 +263,7 @@ class LocksFragment : Fragment() {
                 config.button.alpha = 1.0f
             }
         }
+        updateDefaultLockIcons()
     }
 
     private fun renderCustomLocks(locks: List<CustomLock>) {
@@ -331,6 +354,39 @@ class LocksFragment : Fragment() {
         }
     }
 
+    private fun setupDefaultLockRemoval() {
+        defaultLocks.forEach { lock ->
+            lock.deleteIcon.setOnClickListener {
+                if (activeTimers.containsKey(lock.prefKey)) {
+                    Toast.makeText(requireContext(), getString(R.string.toast_cannot_remove_timer_active), Toast.LENGTH_SHORT).show()
+                    return@setOnClickListener
+                }
+                val name = getString(lock.nameRes)
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(getString(R.string.dialog_title_remove_custom_lock))
+                    .setMessage(getString(R.string.dialog_msg_remove_custom_lock, name))
+                    .setPositiveButton(getString(R.string.remove)) { _, _ -> viewModel.removeDefaultLock(lock.prefKey, name) }
+                    .setNegativeButton(getString(R.string.cancel), null)
+                    .show()
+            }
+        }
+    }
+
+    private fun renderDefaultLocks(removed: Set<String>) {
+        defaultLocks.forEach { lock ->
+            val visibility = if (lock.prefKey in removed) View.GONE else View.VISIBLE
+            lock.divider.visibility = visibility
+            lock.row.visibility = visibility
+        }
+        updateDefaultLockIcons()
+    }
+
+    private fun updateDefaultLockIcons() {
+        defaultLocks.forEach { lock ->
+            lock.deleteIcon.alpha = if (activeTimers.containsKey(lock.prefKey)) 0.3f else 1.0f
+        }
+    }
+
     private fun startLockTimer(durationInMillis: Long, config: LockTimerConfig) {
         config.button.isEnabled = false
         config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
@@ -380,6 +436,7 @@ class LocksFragment : Fragment() {
                 viewModel.clearLockTimer(config.prefKey)
                 activeTimers.remove(config.prefKey)
                 config.onTimerCleared?.invoke()
+                updateDefaultLockIcons()
             }
         }.start()
 

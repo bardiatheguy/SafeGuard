@@ -276,12 +276,14 @@
             </LinearLayout>
 
             <View
+                android:id="@+id/divider_telegram_lock"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/surface_light"
                 android:layout_marginVertical="12dp"/>
 
             <LinearLayout
+                android:id="@+id/row_telegram_lock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -297,6 +299,15 @@
                     android:textSize="14sp"
                     android:textStyle="bold"/>
 
+                <ImageView
+                    android:id="@+id/iv_delete_telegram_lock"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_trash"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/desc_remove_custom_lock"
+                    android:layout_marginEnd="12dp"/>
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_telegram_lock"
                     android:layout_width="wrap_content"
@@ -307,12 +318,14 @@
             </LinearLayout>
 
             <View
+                android:id="@+id/divider_reddit_lock"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/surface_light"
                 android:layout_marginVertical="12dp"/>
 
             <LinearLayout
+                android:id="@+id/row_reddit_lock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -328,6 +341,15 @@
                     android:textSize="14sp"
                     android:textStyle="bold"/>
 
+                <ImageView
+                    android:id="@+id/iv_delete_reddit_lock"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_trash"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/desc_remove_custom_lock"
+                    android:layout_marginEnd="12dp"/>
+
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_reddit_lock"
                     android:layout_width="wrap_content"
@@ -338,12 +360,14 @@
             </LinearLayout>
 
             <View
+                android:id="@+id/divider_twitter_lock"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
                 android:background="@color/surface_light"
                 android:layout_marginVertical="12dp"/>
 
             <LinearLayout
+                android:id="@+id/row_twitter_lock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
@@ -358,6 +382,15 @@
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold"/>
+
+                <ImageView
+                    android:id="@+id/iv_delete_twitter_lock"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:src="@drawable/ic_trash"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/desc_remove_custom_lock"
+                    android:layout_marginEnd="12dp"/>
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_twitter_lock"

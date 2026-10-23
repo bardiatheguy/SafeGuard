@@ -21,6 +21,7 @@ object Constants {
         const val TEMP_TWITTER_LOCK_END = "temp_twitter_lock_end_time"
         const val PAUSE_DETECTION_END = "pause_detection_end_time"
         const val CUSTOM_PLATFORM_LOCKS = "custom_platform_locks"
+        const val REMOVED_DEFAULT_LOCKS = "removed_default_locks"
         const val CUSTOM_LOCK_PREF_PREFIX = "custom_lock_end_"
         const val THEME_MODE = "theme_mode_key"
         const val DEFAULT_LOCK_DAYS = "default_lock_days"

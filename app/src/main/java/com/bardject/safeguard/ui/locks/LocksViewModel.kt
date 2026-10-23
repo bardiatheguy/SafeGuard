@@ -14,6 +14,8 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
     val isTelegramBlockerActive = _isTelegramBlockerActive.asStateFlow()
     private val _customLocks = MutableStateFlow<List<CustomLock>>(emptyList())
     val customLocks = _customLocks.asStateFlow()
+    private val _removedDefaults = MutableStateFlow<Set<String>>(emptySet())
+    val removedDefaults = _removedDefaults.asStateFlow()
 
     init {
         refreshStates()
@@ -21,6 +23,7 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
 
     fun refreshStates() {
         _isTelegramBlockerActive.value = prefs.getBoolean(Constants.Keys.TELEGRAM_BLOCKER_ACTIVE, false)
+        _removedDefaults.value = prefs.getStringSet(Constants.Keys.REMOVED_DEFAULT_LOCKS, emptySet()).orEmpty()
         loadCustomLocks()
     }
 
@@ -87,6 +90,20 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
             remove(lock.prefKey)
         }
         emitUiEvent(str(R.string.toast_custom_lock_removed, lock.name))
+    }
+
+    fun removeDefaultLock(prefKey: String, name: String) {
+        if (isListLockActive()) {
+            emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
+            return
+        }
+        val updated = _removedDefaults.value + prefKey
+        _removedDefaults.value = updated
+        prefs.edit {
+            putStringSet(Constants.Keys.REMOVED_DEFAULT_LOCKS, updated)
+            remove(prefKey)
+        }
+        emitUiEvent(str(R.string.toast_custom_lock_removed, name))
     }
 
     // TODO(samsung-olaf): temporary Samsung workaround
