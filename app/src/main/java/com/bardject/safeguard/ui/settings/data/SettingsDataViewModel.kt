@@ -31,6 +31,10 @@ class SettingsDataViewModel(application: Application) : BasePrefsViewModel(appli
     }
 
     fun importBackup(uri: Uri) {
+        if (isListLockActive()) {
+            emitUiEvent(str(R.string.toast_restore_blocked))
+            return
+        }
         viewModelScope.launch(Dispatchers.IO) {
             try {
                 val json = getApplication<Application>().contentResolver.openInputStream(uri)?.use { stream ->

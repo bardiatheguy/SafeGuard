@@ -57,6 +57,10 @@ class SettingsDataFragment : Fragment() {
         }
 
         binding.btnImportBackup.setOnClickListener {
+            if (viewModel.isListLockActive()) {
+                showToast(getString(R.string.toast_restore_blocked))
+                return@setOnClickListener
+            }
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(getString(R.string.dialog_title_restore))
                 .setMessage(getString(R.string.dialog_msg_restore))
