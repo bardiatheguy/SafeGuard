@@ -3,7 +3,9 @@ package com.bardject.safeguard.ui.apps
 import android.annotation.SuppressLint
 import android.graphics.Rect
 import android.os.Bundle
+import android.view.GestureDetector
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
@@ -17,15 +19,17 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
-import com.bardject.safeguard.ui.common.BlocklistAdapter
+import androidx.recyclerview.widget.RecyclerView
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentAppsBinding
+import com.bardject.safeguard.ui.common.BlocklistAdapter
 import com.bardject.safeguard.ui.common.getReadableAppName
 import com.bardject.safeguard.ui.common.hideKeyboard
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 class AppsFragment : Fragment() {
     private var _binding: FragmentAppsBinding? = null
@@ -43,6 +47,7 @@ class AppsFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         setupRecyclerView()
+        setupTabSwipe()
         setupListeners()
         setupKeyboardScroll()
 
@@ -81,6 +86,39 @@ class AppsFragment : Fragment() {
 
         binding.rvBlockedApps.layoutManager = LinearLayoutManager(requireContext())
         binding.rvBlockedApps.adapter = appsAdapter
+    }
+
+    private fun setupTabSwipe() {
+        val minDistance = 80 * resources.displayMetrics.density
+        val detector =
+            GestureDetector(requireContext(), object : GestureDetector.SimpleOnGestureListener() {
+                override fun onFling(
+                    e1: MotionEvent?,
+                    e2: MotionEvent,
+                    velocityX: Float,
+                    velocityY: Float
+                ): Boolean {
+                    if (e1 == null)
+                        return false
+
+                    val dx = e2.x - e1.x
+                    val dy = e2.y - e1.y
+                    if (abs(dx) < minDistance || abs(dx) < abs(dy) * 2)
+                        return false
+
+                    val tabs = binding.tabLayoutApps
+                    val target = (tabs.selectedTabPosition + (if (dx < 0) 1 else -1) + tabs.tabCount) % tabs.tabCount
+                    tabs.getTabAt(target)?.select()
+                    return true
+                }
+            })
+
+        binding.rvBlockedApps.addOnItemTouchListener(object : RecyclerView.SimpleOnItemTouchListener() {
+            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                detector.onTouchEvent(e)
+                return false
+            }
+        })
     }
 
     private fun setupListeners() {
