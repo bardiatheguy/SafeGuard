@@ -15,6 +15,7 @@
         android:gravity="center"
         android:orientation="vertical"
         android:padding="32dp">
+
         <ImageView
             android:layout_width="64dp"
             android:layout_height="64dp"
@@ -22,35 +23,37 @@
             android:importantForAccessibility="no"
             android:src="@android:drawable/ic_dialog_alert"
             app:tint="@color/error_red" />
+
         <TextView
             android:id="@+id/tv_warning_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:text="@string/warning_blocked_title"
             android:textAlignment="center"
             android:textColor="@color/error_red"
             android:textSize="24sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp"/>
+            android:textStyle="bold" />
+
         <TextView
             android:id="@+id/tv_countdown"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
             android:text="@string/warning_close"
             android:textColor="@color/text_primary"
             android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="16dp" />
+            android:textStyle="bold" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_close"
             android:layout_width="match_parent"
             android:layout_height="55dp"
+            android:enabled="false"
             android:text="@string/close"
             android:textColor="@color/text_primary"
             app:backgroundTint="@color/surface_light"
-            app:cornerRadius="8dp"
-            android:enabled="false"/>
+            app:cornerRadius="8dp" />
 
     </LinearLayout>
 </LinearLayout>

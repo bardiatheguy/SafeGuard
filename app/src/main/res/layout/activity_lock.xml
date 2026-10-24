@@ -3,86 +3,96 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
+    android:background="@color/true_black"
     android:gravity="center"
-    android:padding="24dp"
-    android:background="@color/true_black">
+    android:orientation="vertical"
+    android:padding="24dp">
 
     <TextView
         android:id="@+id/tv_lock_title"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/setting_lock_duration"
-        android:textSize="24sp"
-        android:textStyle="bold"
         android:layout_marginBottom="32dp"
-        android:textColor="@color/text_primary"/>
+        android:text="@string/setting_lock_duration"
+        android:textColor="@color/text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center"
+        android:layout_marginBottom="32dp"
         android:background="@drawable/bg_rounded_input"
-        android:padding="16dp"
-        android:layout_marginBottom="32dp">
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="16dp">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="vertical">
+
             <TextView
-                android:text="@string/days"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginBottom="8dp"
+                android:text="@string/days"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+
             <NumberPicker
                 android:id="@+id/np_days"
                 android:layout_width="wrap_content"
-                android:layout_height="150dp"/>
+                android:layout_height="150dp" />
         </LinearLayout>
 
-        <Space android:layout_width="24dp" android:layout_height="wrap_content"/>
+        <Space
+            android:layout_width="24dp"
+            android:layout_height="wrap_content" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="vertical">
+
             <TextView
-                android:text="@string/hours"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginBottom="8dp"
+                android:text="@string/hours"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+
             <NumberPicker
                 android:id="@+id/np_hours"
                 android:layout_width="wrap_content"
-                android:layout_height="150dp"/>
+                android:layout_height="150dp" />
         </LinearLayout>
 
-        <Space android:layout_width="24dp" android:layout_height="wrap_content"/>
+        <Space
+            android:layout_width="24dp"
+            android:layout_height="wrap_content" />
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:gravity="center">
+            android:gravity="center"
+            android:orientation="vertical">
+
             <TextView
-                android:text="@string/mins"
-                android:textColor="@color/text_primary"
-                android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="8dp"/>
+                android:layout_marginBottom="8dp"
+                android:text="@string/mins"
+                android:textColor="@color/text_primary"
+                android:textStyle="bold" />
+
             <NumberPicker
                 android:id="@+id/np_minutes"
                 android:layout_width="wrap_content"
-                android:layout_height="150dp"/>
+                android:layout_height="150dp" />
         </LinearLayout>
     </LinearLayout>
 
@@ -90,29 +100,29 @@
         android:id="@+id/tv_preview_time"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/total_hour"
         android:layout_marginBottom="32dp"
+        android:text="@string/total_hour"
+        android:textColor="@color/royal_purple"
         android:textSize="16sp"
-        android:textStyle="bold"
-        android:textColor="@color/royal_purple"/>
+        android:textStyle="bold" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_confirm_lock"
         android:layout_width="match_parent"
         android:layout_height="55dp"
+        android:layout_marginBottom="8dp"
         android:text="@string/btn_lock_settings"
-        app:backgroundTint="@color/error_red"
         android:textColor="@color/text_on_accent"
-        app:cornerRadius="8dp"
-        android:layout_marginBottom="8dp"/>
+        app:backgroundTint="@color/error_red"
+        app:cornerRadius="8dp" />
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btn_cancel"
+        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:layout_width="match_parent"
         android:layout_height="55dp"
         android:text="@string/cancel"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
         android:textColor="@color/text_secondary"
-        app:cornerRadius="8dp"/>
+        app:cornerRadius="8dp" />
 
 </LinearLayout>

@@ -10,70 +10,70 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="center"
+        android:orientation="vertical"
         android:padding="24dp">
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/add_custom_lock_title"
-            android:textSize="24sp"
-            android:textStyle="bold"
             android:layout_marginBottom="32dp"
-            android:textColor="@color/text_primary"/>
+            android:text="@string/add_custom_lock_title"
+            android:textColor="@color/text_primary"
+            android:textSize="24sp"
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_marginBottom="24dp"
             android:background="@drawable/bg_rounded_input"
-            android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
                 android:text="@string/custom_lock_name_label"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:layout_marginBottom="4dp"/>
+                android:textSize="12sp" />
 
             <EditText
                 android:id="@+id/et_custom_lock_name"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:layout_marginBottom="16dp"
                 android:background="@color/true_black"
                 android:hint="@string/custom_lock_name_hint"
+                android:imeOptions="actionNext"
                 android:importantForAutofill="no"
-                android:textColorHint="@color/text_secondary"
-                android:textColor="@color/text_primary"
-                android:paddingHorizontal="16dp"
                 android:inputType="text"
-                android:layout_marginBottom="16dp"
-                android:imeOptions="actionNext"/>
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
                 android:text="@string/custom_lock_package_label"
                 android:textColor="@color/text_secondary"
-                android:textSize="12sp"
-                android:layout_marginBottom="4dp"/>
+                android:textSize="12sp" />
 
             <EditText
                 android:id="@+id/et_custom_lock_package"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
+                android:layout_marginBottom="8dp"
                 android:background="@color/true_black"
                 android:hint="@string/custom_lock_package_hint"
+                android:imeOptions="actionDone"
                 android:importantForAutofill="no"
-                android:textColorHint="@color/text_secondary"
-                android:textColor="@color/text_primary"
-                android:paddingHorizontal="16dp"
                 android:inputType="textNoSuggestions"
-                android:layout_marginBottom="8dp"
-                android:imeOptions="actionDone"/>
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/text_primary"
+                android:textColorHint="@color/text_secondary" />
 
             <TextView
                 android:id="@+id/tv_custom_lock_package_hint_desc"
@@ -81,27 +81,27 @@
                 android:layout_height="wrap_content"
                 android:text="@string/custom_lock_package_hint_desc"
                 android:textColor="@color/text_secondary"
-                android:textSize="11sp"/>
+                android:textSize="11sp" />
         </LinearLayout>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_add_custom_lock_confirm"
             android:layout_width="match_parent"
             android:layout_height="55dp"
+            android:layout_marginBottom="8dp"
             android:text="@string/btn_add_custom_lock"
-            app:backgroundTint="@color/royal_purple"
             android:textColor="@color/text_on_accent"
-            app:cornerRadius="8dp"
-            android:layout_marginBottom="8dp"/>
+            app:backgroundTint="@color/royal_purple"
+            app:cornerRadius="8dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_add_custom_lock_cancel"
+            style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="55dp"
             android:text="@string/cancel"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
             android:textColor="@color/text_secondary"
-            app:cornerRadius="8dp"/>
+            app:cornerRadius="8dp" />
 
     </LinearLayout>
 </ScrollView>

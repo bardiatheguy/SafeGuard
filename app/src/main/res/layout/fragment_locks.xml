@@ -15,41 +15,43 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="24dp"
             android:text="@string/lock3_name"
             android:textColor="@color/text_primary"
             android:textSize="28sp"
-            android:textStyle="bold"
-            android:layout_marginBottom="24dp"/>
+            android:textStyle="bold" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
             android:background="@drawable/bg_warning_card"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
+                android:layout_marginBottom="12dp"
                 android:gravity="center_vertical"
-                android:layout_marginBottom="12dp">
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/btn_pause_name"
                     android:textColor="@color/text_primary"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
                 <ImageView
                     android:id="@+id/iv_help_bypass"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:src="@drawable/ic_help_circle" />
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -57,33 +59,34 @@
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
                 android:text="@string/btn_pause_detection"
-                app:backgroundTint="@color/error_red"
                 android:textColor="@color/text_primary"
-                app:cornerRadius="8dp"/>
+                app:backgroundTint="@color/error_red"
+                app:cornerRadius="8dp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
             android:background="@drawable/bg_rounded_input"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/category1_locks"
                 android:textColor="@color/text_primary"
-                android:textStyle="bold"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginTop="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_uninstall_lock_status"
                     android:layout_width="wrap_content"
@@ -91,20 +94,21 @@
                     android:text="@string/uninstall_lock"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
+
                 <ImageView
                     android:id="@+id/iv_help_uninstall"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:src="@drawable/ic_help_circle" />
 
                 <Space
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"/>
+                    android:layout_weight="1" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_uninstall_lock"
@@ -112,32 +116,33 @@
                     android:layout_height="wrap_content"
                     android:text="@string/enable"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_marginBottom="16dp"
             android:background="@drawable/bg_rounded_input"
-            android:padding="16dp"
-            android:layout_marginBottom="16dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/category2_locks"
                 android:textColor="@color/text_primary"
-                android:textStyle="bold"
-                android:textSize="16sp"/>
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginTop="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_temp_lock_status"
                     android:layout_width="0dp"
@@ -146,16 +151,17 @@
                     android:text="@string/list_lock"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
+
                 <ImageView
                     android:id="@+id/iv_help_list_lock"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="12dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:src="@drawable/ic_help_circle" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_lock"
@@ -163,22 +169,23 @@
                     android:layout_height="wrap_content"
                     android:text="@string/list_lock_en"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
 
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/surface_light"
-                android:layout_marginVertical="12dp"/>
+                android:layout_marginVertical="12dp"
+                android:background="@color/surface_light" />
 
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_settings_lock_status"
                     android:layout_width="0dp"
@@ -187,16 +194,17 @@
                     android:text="@string/setting_lock"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
+
                 <ImageView
                     android:id="@+id/iv_help_settings_lock"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
                     android:layout_marginEnd="12dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:src="@drawable/ic_help_circle" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_settings_lock"
@@ -204,46 +212,49 @@
                     android:layout_height="wrap_content"
                     android:text="@string/list_lock_en"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
+            android:layout_marginBottom="24dp"
             android:background="@drawable/bg_rounded_input"
-            android:padding="16dp"
-            android:layout_marginBottom="24dp">
+            android:orientation="vertical"
+            android:padding="16dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/category3_locks"
                     android:textColor="@color/text_primary"
-                    android:textStyle="bold"
-                    android:textSize="16sp"/>
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
                 <ImageView
                     android:id="@+id/iv_help_platform_specific"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:src="@drawable/ic_help_circle" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
                 android:layout_marginTop="12dp"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_telegram_blocker_status"
                     android:layout_width="wrap_content"
@@ -251,20 +262,21 @@
                     android:text="@string/telegram_chat"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
+
                 <ImageView
                     android:id="@+id/iv_help_telegram_chat"
                     android:layout_width="18dp"
                     android:layout_height="18dp"
-                    android:src="@drawable/ic_help_circle"
-                    android:contentDescription="@string/help_btn_contentdesc"
                     android:layout_marginStart="8dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/help_btn_contentdesc"
+                    android:src="@drawable/ic_help_circle" />
 
                 <Space
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"/>
+                    android:layout_weight="1" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_telegram_blocker"
@@ -272,41 +284,42 @@
                     android:layout_height="wrap_content"
                     android:text="@string/enable"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
 
             <View
                 android:id="@+id/divider_telegram_lock"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/surface_light"
-                android:layout_marginVertical="12dp"/>
+                android:layout_marginVertical="12dp"
+                android:background="@color/surface_light" />
 
             <LinearLayout
                 android:id="@+id/row_telegram_lock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_temp_telegram_lock_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
                     android:text="@string/telegram_app_block"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
                 <ImageView
                     android:id="@+id/iv_delete_telegram_lock"
                     android:layout_width="25dp"
                     android:layout_height="25dp"
-                    android:src="@drawable/ic_trash"
+                    android:layout_marginEnd="12dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/desc_remove_custom_lock"
-                    android:layout_marginEnd="12dp"/>
+                    android:src="@drawable/ic_trash" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_telegram_lock"
@@ -314,41 +327,42 @@
                     android:layout_height="wrap_content"
                     android:text="@string/list_lock_en"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
 
             <View
                 android:id="@+id/divider_reddit_lock"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/surface_light"
-                android:layout_marginVertical="12dp"/>
+                android:layout_marginVertical="12dp"
+                android:background="@color/surface_light" />
 
             <LinearLayout
                 android:id="@+id/row_reddit_lock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_temp_reddit_lock_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
                     android:text="@string/reddit_app_block"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
                 <ImageView
                     android:id="@+id/iv_delete_reddit_lock"
                     android:layout_width="25dp"
                     android:layout_height="25dp"
-                    android:src="@drawable/ic_trash"
+                    android:layout_marginEnd="12dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/desc_remove_custom_lock"
-                    android:layout_marginEnd="12dp"/>
+                    android:src="@drawable/ic_trash" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_reddit_lock"
@@ -356,41 +370,42 @@
                     android:layout_height="wrap_content"
                     android:text="@string/list_lock_en"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
 
             <View
                 android:id="@+id/divider_twitter_lock"
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/surface_light"
-                android:layout_marginVertical="12dp"/>
+                android:layout_marginVertical="12dp"
+                android:background="@color/surface_light" />
 
             <LinearLayout
                 android:id="@+id/row_twitter_lock"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:gravity="center_vertical">
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
                 <TextView
                     android:id="@+id/tv_temp_twitter_lock_status"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
                     android:layout_marginEnd="12dp"
+                    android:layout_weight="1"
                     android:text="@string/twitter_app_block"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
-                    android:textStyle="bold"/>
+                    android:textStyle="bold" />
 
                 <ImageView
                     android:id="@+id/iv_delete_twitter_lock"
                     android:layout_width="25dp"
                     android:layout_height="25dp"
-                    android:src="@drawable/ic_trash"
+                    android:layout_marginEnd="12dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/desc_remove_custom_lock"
-                    android:layout_marginEnd="12dp"/>
+                    android:src="@drawable/ic_trash" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_temp_twitter_lock"
@@ -398,47 +413,47 @@
                     android:layout_height="wrap_content"
                     android:text="@string/list_lock_en"
                     app:backgroundTint="@color/royal_purple"
-                    app:cornerRadius="8dp"/>
+                    app:cornerRadius="8dp" />
             </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/container_custom_platform_locks"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"/>
+                android:orientation="vertical" />
 
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/surface_light"
-                android:layout_marginVertical="12dp"/>
+                android:layout_marginVertical="12dp"
+                android:background="@color/surface_light" />
 
             <LinearLayout
                 android:id="@+id/btn_add_custom_platform_lock"
                 android:layout_width="match_parent"
                 android:layout_height="50dp"
-                android:background="@drawable/bg_dashed_border"
-                android:foreground="?attr/selectableItemBackground"
-                android:orientation="horizontal"
-                android:gravity="center"
                 android:layout_marginTop="12dp"
-                android:layerType="software"
+                android:background="@drawable/bg_dashed_border"
                 android:clickable="true"
-                android:focusable="true">
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:gravity="center"
+                android:layerType="software"
+                android:orientation="horizontal">
 
                 <ImageView
                     android:layout_width="20dp"
                     android:layout_height="20dp"
-                    android:src="@drawable/ic_add_circle"
+                    android:layout_marginEnd="8dp"
                     android:importantForAccessibility="no"
-                    android:layout_marginEnd="8dp"/>
+                    android:src="@drawable/ic_add_circle" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/add_custom_platform_lock"
                     android:textColor="@color/text_secondary"
-                    android:textSize="14sp"/>
+                    android:textSize="14sp" />
             </LinearLayout>
 
         </LinearLayout>
