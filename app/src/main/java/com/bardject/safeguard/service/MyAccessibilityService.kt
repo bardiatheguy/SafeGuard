@@ -70,6 +70,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private val prefKeyToPackage = mutableMapOf<String, String>()
     private var pauseEndRecheckJob: Job? = null
     private val cachedUrlFields = mutableMapOf<String, String>()
+    private val lastKnownUrls = mutableMapOf<String, String>()
+    private val learnedBrowsers = mutableSetOf<String>()
     private var urlFieldCacheResetAt = 0L
     private val urlFieldCacheMaxAgeMillis = 15.days.inWholeMilliseconds
     private data class UrlBarResult(val text: String, val viewId: String?)
@@ -148,6 +150,9 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         customTempBlockedApps.addAll(prefs.getStringSet(Constants.Keys.CUSTOM_TEMP_APPS, emptySet()) ?: emptySet())
         customPermBlockedApps.addAll(prefs.getStringSet(Constants.Keys.CUSTOM_PERM_APPS, emptySet()) ?: emptySet())
 
+        learnedBrowsers.clear()
+        learnedBrowsers.addAll(prefs.getStringSet(Constants.Keys.LEARNED_BROWSERS, emptySet()) ?: emptySet())
+
         isAppBlockerActive = prefs.getBoolean(Constants.Keys.APP_BLOCKER_ACTIVE, false)
         isTelegramChatSettingsBlocked = prefs.getBoolean(Constants.Keys.TELEGRAM_BLOCKER_ACTIVE, false)
 
@@ -210,8 +215,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
                 return
             if (!isPaused)
                 handleSamsungBrowser(rootNode)
-            else
+            else {
                 stopSamsungPolling()
+                findCurrentUrl(rootNode, packageName)
+            }
         }
         else {
             stopSamsungPolling()
@@ -272,11 +279,9 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
                 return
             }
         }
-
+        val urlResult = findCurrentUrl(rootNode, packageName)
         if (isPaused)
             return
-
-        val urlResult = findCachedUrlField(rootNode, packageName) ?: findUrlBarText(rootNode)
         urlResult?.let { checkForBannedWords(it.text, packageName, it.viewId) }
     }
 
@@ -387,6 +392,29 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         return if (bestScore >= 3) UrlBarResult(finalCandidate, bestCandidateViewId) else null
     }
 
+    private fun isKnownBrowser(packageName: String): Boolean =
+        packageName in Constants.Packages.BROWSERS || packageName in learnedBrowsers
+
+    private fun learnBrowser(packageName: String) {
+        if (isKnownBrowser(packageName))
+            return
+
+        learnedBrowsers.add(packageName)
+        prefs.edit { putStringSet(Constants.Keys.LEARNED_BROWSERS, learnedBrowsers.toSet()) }
+    }
+
+    private fun findCurrentUrl(rootNode: AccessibilityNodeInfo?, packageName: String): UrlBarResult? {
+        val result = findCachedUrlField(rootNode, packageName) ?: findUrlBarText(rootNode)
+        if (result != null) {
+            if (looksLikeUrl(result.text))
+                learnBrowser(packageName)
+            if (isKnownBrowser(packageName))
+                lastKnownUrls[packageName] = result.text
+        }
+
+        return result ?: lastKnownUrls[packageName]?.let { UrlBarResult(it, null) }
+    }
+
     private fun findCachedUrlField(rootNode: AccessibilityNodeInfo?, packageName: String): UrlBarResult? {
         if (rootNode == null)
             return null
@@ -453,7 +481,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     private fun handleSamsungBrowser(rootNode: AccessibilityNodeInfo?) {
 
-        val result = findCachedUrlField(rootNode, Constants.Packages.SAMSUNG_BROWSER) ?: findUrlBarText(rootNode)
+        val result = findCurrentUrl(rootNode, Constants.Packages.SAMSUNG_BROWSER)
         if (result != null && checkForBannedWords(result.text, Constants.Packages.SAMSUNG_BROWSER, result.viewId)) {
             stopSamsungPolling()
             return
@@ -470,7 +498,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             repeat(20) {
                 val rootNode = rootInActiveWindow
                 if (rootNode != null) {
-                    val result = findCachedUrlField(rootNode, Constants.Packages.SAMSUNG_BROWSER) ?: findUrlBarText(rootNode)
+                    val result = findCurrentUrl(rootNode, Constants.Packages.SAMSUNG_BROWSER)
                     if (result != null && checkForBannedWords(result.text, Constants.Packages.SAMSUNG_BROWSER, result.viewId)) {
                         return@launch
                     }
@@ -486,12 +514,11 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     }
 
     private fun schedulePauseEndRecheck() {
-        pauseEndRecheckJob?.cancel()
-
         val delayMillis = pauseDetectionEndTime - System.currentTimeMillis()
         if (delayMillis <= 0L)
             return
 
+        pauseEndRecheckJob?.cancel()
         pauseEndRecheckJob = serviceScope.launch {
             delay(delayMillis.milliseconds)
             recheckForegroundApp()

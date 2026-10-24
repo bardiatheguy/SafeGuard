@@ -30,6 +30,7 @@ object Constants {
         const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
         const val CACHED_URL_FIELDS = "cached_url_fields"
         const val URL_FIELD_CACHE_RESET_AT = "url_field_cache_reset_at"
+        const val LEARNED_BROWSERS = "learned_browsers"
         const val APP_LOCK_TYPE = "app_lock_type"
         const val APP_LOCK_HASH = "app_lock_hash"
         const val APP_LOCK_SALT = "app_lock_salt"
@@ -56,6 +57,15 @@ object Constants {
         const val REDDIT = "com.reddit.frontpage"
         const val TWITTER = "com.twitter.android"
         const val X_APP = "com.x.android"
+        val BROWSERS = setOf(
+            SAMSUNG_BROWSER,
+            "com.android.chrome",
+            "org.mozilla.firefox",
+            "com.microsoft.emmx",
+            "com.brave.browser",
+            "com.duckduckgo.mobile.android",
+            "com.opera.browser"
+        )
     }
 
     object Views {
