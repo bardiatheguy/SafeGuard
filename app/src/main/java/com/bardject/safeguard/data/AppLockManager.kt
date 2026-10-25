@@ -31,12 +31,13 @@ object AppLockManager {
     private const val HASH_BITS = 256
     private const val SALT_SIZE = 16
     private const val MAX_ATTEMPTS = 5
-    private val COOLDOWN = 1.minutes
     private const val VAULT_KEY_ALIAS = "safeguard_app_lock_vault_key"
     private const val RECOVERY_KEY_COUNT = 5
     private const val RECOVERY_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     private const val GCM_IV_SIZE = 12
     private const val GCM_TAG_BITS = 128
+    private val COOLDOWN = 1.minutes
+    var onUnlocked: (() -> Unit)? = null
 
     @Volatile
     private var isUnlocked = false
@@ -51,6 +52,7 @@ object AppLockManager {
     fun unlock() {
         isUnlocked = true
         lockDeadline = 0L
+        onUnlocked?.invoke()
     }
 
     fun getType(prefs: SharedPreferences): AppLockType =

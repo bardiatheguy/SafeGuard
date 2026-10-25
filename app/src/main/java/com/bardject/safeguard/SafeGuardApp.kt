@@ -11,12 +11,15 @@ import com.bardject.safeguard.ui.applock.AppLockActivity
 import com.bardject.safeguard.ui.common.appLockPrefs
 import com.bardject.safeguard.ui.common.updateScreenshotBlock
 import com.bardject.safeguard.ui.warning.WarningActivity
+import java.lang.ref.WeakReference
 
 class SafeGuardApp : Application() {
     private var startedActivities = 0
+    private val hiddenScreens = mutableListOf<WeakReference<View>>()
 
     override fun onCreate() {
         super.onCreate()
+        AppLockManager.onUnlocked = { showHiddenScreens() }
         ClockManager.ensureAnchor(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
@@ -43,12 +46,19 @@ class SafeGuardApp : Application() {
 
     private fun gate(activity: Activity) {
         val isLocked = AppLockManager.isLockRequired(appLockPrefs())
-        activity.findViewById<View>(android.R.id.content).visibility = if (isLocked) View.INVISIBLE else View.VISIBLE
+        val content = activity.findViewById<View>(android.R.id.content)
+        content.visibility = if (isLocked) View.INVISIBLE else View.VISIBLE
 
         if (isLocked) {
+            hiddenScreens.add(WeakReference(content))
             activity.startActivity(Intent(activity, AppLockActivity::class.java).apply {
                 putExtra(Constants.Intents.EXTRA_APP_LOCK_MODE, Constants.Intents.APP_LOCK_MODE_UNLOCK)
             })
         }
+    }
+
+    private fun showHiddenScreens() {
+        hiddenScreens.forEach { it.get()?.visibility = View.VISIBLE }
+        hiddenScreens.clear()
     }
 }
