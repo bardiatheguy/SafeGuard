@@ -5,16 +5,26 @@ import android.graphics.Rect
 import android.os.Bundle
 import android.text.method.LinkMovementMethod
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.ActivityAddCustomLockBinding
+import com.bardject.safeguard.ui.picker.AppPickerActivity
 
 class AddCustomLockActivity : AppCompatActivity() {
     private lateinit var binding: ActivityAddCustomLockBinding
     private var isKeyboardShowing = false
+    private val appPickerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val name = result.data?.getStringExtra(Constants.Intents.EXTRA_PICKED_APP_NAME) ?: return@registerForActivityResult
+            val packageName = result.data?.getStringExtra(Constants.Intents.EXTRA_PICKED_APP_PACKAGE) ?: return@registerForActivityResult
+            binding.etCustomLockName.setText(name)
+            binding.etCustomLockPackage.setText(packageName)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -27,6 +37,10 @@ class AddCustomLockActivity : AppCompatActivity() {
     }
 
     private fun setupListeners() {
+        binding.ivPickApp.setOnClickListener {
+            appPickerLauncher.launch(Intent(this, AppPickerActivity::class.java))
+        }
+
         binding.btnAddCustomLockCancel.setOnClickListener { finish() }
 
         binding.btnAddCustomLockConfirm.setOnClickListener {

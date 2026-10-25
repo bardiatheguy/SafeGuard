@@ -80,6 +80,10 @@
             android:exported="false" />
 
         <activity
+            android:name=".ui.picker.AppPickerActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".ui.applock.AppLockActivity"
             android:exported="false" />
 

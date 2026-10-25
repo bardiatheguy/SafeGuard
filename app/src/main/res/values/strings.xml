@@ -47,7 +47,7 @@
     <string name="lock2_name">App Blocker</string>
     <string name="lock2_desc">Enforces all temporary app restrictions.</string>
     <string name="lock2_header">Target App Package</string>
-    <string name="package_name">Enter app\'s package name</string>
+    <string name="package_name">Enter app’s package name</string>
     <string name="perm_block">Block Permanently (Cannot be undone)</string>
     <string name="add_app">Add App to Blocklist</string>
     <string name="app_blocker">App Blocker: OFF</string>
@@ -96,7 +96,7 @@
     <string name="custom_lock_name_hint">e.g. Instagram</string>
     <string name="custom_lock_package_label">Package Name</string>
     <string name="custom_lock_package_hint">e.g. com.instagram.android</string>
-    <string name="custom_lock_package_hint_desc">You can find package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from the Google Play Store.</a></string>
+    <string name="custom_lock_package_hint_desc">Tap the search icon to pick an app from your device. Apps without a launcher icon have to be typed in manually. You can find those app’s package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from Google Play Store.</a></string>
     <string name="btn_add_custom_lock">Add Lock</string>
     <string name="custom_lock_duration_title">Set Lock Duration</string>
     <string name="btn_lock_custom">Lock App</string>
@@ -166,7 +166,7 @@
     <string name="app_lock_hint_password">Use at least %1$d characters.</string>
     <string name="app_lock_hint_pattern">Connect at least %1$d dots.</string>
     <string name="error_app_lock_wrong">Wrong %1$s.</string>
-    <string name="error_app_lock_mismatch">Entries don\'t match. Try again.</string>
+    <string name="error_app_lock_mismatch">Entries don’t match. Try again.</string>
     <string name="error_app_lock_cooldown">Too many attempts. Try again in %1$s.</string>
     <string name="setting_screenshot_block">Block Screenshots</string>
     <string name="setting_screenshot_block_desc">Stops screenshots and screen recording on every screen of the app, and hides the app in the recent apps preview.</string>
@@ -239,20 +239,20 @@
     <string name="help_telegram_chat">Telegram Chat Block</string>
     <string name="help_platform_specific">Platform Specific Locks</string>
     <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.</string>
-    <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\n The app has minimal battery usage and it\'s in a sleeping state most of the time.</string>
+    <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\n The app has minimal battery usage, and it’s in a sleeping state most of the time.</string>
     <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
     <string name="help_msg_master_app">This lock will stop you from opening certain apps you want blocked. You can block them temporarily or permanently. If the "Block Permanently" toggle is off, the app will be added to the Temporary list and will only be blocked if the lock is active. You can also remove them from the list whenever you want, except for when the List Lock is active.\nIf you hit the "Block Permanently" toggle and turn it on, the app will be added to the Permanent list and will be blocked even if the blocker is disabled. BE CAREFUL AS YOU CANNOT REMOVE APPS FROM THE PERMANENT LIST.</string>
-    <string name="help_msg_target_app">You need to copy the exact package name of the app you want to block (e.g., com.instagram.android).\n\nYou can find the package name of your apps by downloading the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from the Google Play Store.</a></string>
-    <string name="help_msg_temp_bypass">This button will bypass every block and lock for 30 seconds. It won\'t however bypass Settings Lock and Telegram Chat Settings Block, meaning accessibility and device admin pages and telegram\'s Chat Settings will remain locked.</string>
-    <string name="help_msg_uninstall_lock">When active, this lock will prevent you or anyone else from uninstalling this app. It also stops you from forcefully stopping the app (in the app\'s menu). The app needs device admin permissions to make this lock functional.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.\nIf Auto Blocker is on, you have to turn it off. Simply go to settings and search "Auto Blocker" and turn it off. You can turn it back on after enabling the Uninstall Lock.</string>
-    <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won\'t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
-    <string name="help_msg_settings_lock">When active, this lock will block you from opening the ENTIRE accessibility page (you will not be able to turn on/off or change settings related to features like TalkBack, Spoken assistance, Visibility enhancements, etc.) and device admin (if Uninstall Lock is active) page in settings until the timer runs out.\nThis is made to prevent you from disabling the app\'s accessibility and device admin permissions which would cause the app to lose its functionality. This lock cannot be bypassed by the Temporary Bypass button.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
-    <string name="help_msg_telegram_chat">This lock exists because of telegram\'s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app\'s detection scope.\nFor the best protection, we recommend turning off telegram\'s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
+    <string name="help_msg_target_app">Type the exact package name of the app you want to block (e.g., com.instagram.android), or tap the search icon to pick it from your installed apps.\nApps without a launcher icon don’t show up in the list, so their package name has to be typed in manually. You can find those app’s package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from Google Play Store.</a></string>
+    <string name="help_msg_temp_bypass">This button will bypass every block and lock for 30 seconds. It won’t however bypass Settings Lock and Telegram Chat Settings Block, meaning accessibility and device admin pages and telegram’s Chat Settings will remain locked.</string>
+    <string name="help_msg_uninstall_lock">When active, this lock will prevent you or anyone else from uninstalling this app. It also stops you from forcefully stopping the app (in the app’s menu). The app needs device admin permissions to make this lock functional.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.\nIf Auto Blocker is on, you have to turn it off. Simply go to settings and search "Auto Blocker" and turn it off. You can turn it back on after enabling the Uninstall Lock.</string>
+    <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won’t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
+    <string name="help_msg_settings_lock">When active, this lock will block you from opening the ENTIRE accessibility page (you will not be able to turn on/off or change settings related to features like TalkBack, Spoken assistance, Visibility enhancements, etc.) and device admin (if Uninstall Lock is active) page in settings until the timer runs out.\nThis is made to prevent you from disabling the app’s accessibility and device admin permissions which would cause the app to lose its functionality. This lock cannot be bypassed by the Temporary Bypass button.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
+    <string name="help_msg_telegram_chat">This lock exists because of telegram’s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app’s detection scope.\nFor the best protection, we recommend turning off telegram’s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
 
     <!-- TODO(samsung-olaf): temporary Samsung workaround -->
-    <string name="help_msg_overlay">\nOn Samsung devices, there is a glitch where you can go to the settings menu and disable the accessibility services or device admin permissions for this app, which let\'s you bypass any lock and block enforced by the app.\nThis permission lets the app show a screen on top of others if someone tries to disable the mentioned permissions while uninstall protection and settings lock are active and will only go away if you click the button displayed on the screen and re-enable the respective permission. Without it, that screen can\'t appear.</string>
+    <string name="help_msg_overlay">\nOn Samsung devices, there is a glitch where you can go to the settings menu and disable the accessibility services or device admin permissions for this app, which lets you bypass any lock and block enforced by the app.\nThis permission lets the app show a screen on top of others if someone tries to disable the mentioned permissions while uninstall protection and settings lock are active and will only go away if you click the button displayed on the screen and re-enable the respective permission. Without it, that screen can’t appear.</string>
 
-    <string name="help_msg_platform_specific">These locks completely block specific apps from opening until their timer runs out.\nIf you want to block a custom app, use the \"Add Custom Platform Lock\" button at the bottom to create locks for any other app using its package name. You can remove any of these locks whenever its timer isn\'t running.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
+    <string name="help_msg_platform_specific">These locks completely block specific apps from opening until their timer runs out.\nIf you want to block a custom app, use the \"Add Custom Platform Lock\" button at the bottom to create locks for any other app using its package name. You can remove any of these locks whenever its timer isn’t running.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
     <string name="help_btn_contentdesc">Help Button</string>
 
 
@@ -284,6 +284,14 @@
     <string name="dialog_msg_confirm_twitter">Are you sure? You will not be able to open Twitter/X for:\n\n%1$s</string>
     <string name="admin_explanation">Enabling this lock will prevent the app from being uninstalled.</string>
 
+
+    <!-- APP PICKER -->
+    <string name="app_picker_title">Choose App</string>
+    <string name="app_picker_search_hint">Search apps…</string>
+    <string name="app_picker_empty">No apps found.</string>
+    <string name="desc_pick_app">Pick from installed apps</string>
+
+
     <!-- RED WARNING SCREEN -->
     <string name="warning_blocked_title">ACCESS TO THIS WEBSITE IS BLOCKED!\nDO NOT LOSE</string>
     <string name="warning_close">You may close in %1$ds</string>
@@ -297,6 +305,7 @@
     <string name="guard_btn_open_admin">Re-enable Device Admin</string>
     <string name="guard_admin_overlay_desc">Uninstall protection requires device admin to stay enabled. Re-enable it to continue.</string>
 
+
     <!-- ENGINE LOGGING REASONS -->
     <string name="log_blocked_telegram_chat">Blocked: Telegram Chat Settings</string>
     <string name="log_blocked_keyword">Keyword: \'%1$s\' in %2$s</string>
@@ -306,6 +315,7 @@
     <string name="reason_perm_app">Permanently Blocked App</string>
     <string name="reason_temp_app">Blocked App (Active Mode)</string>
     <string name="reason_settings_locked">Settings Locked</string>
+
 
     <!-- TOAST MESSAGES -->
     <string name="toast_item_added">%1$s added.</string>

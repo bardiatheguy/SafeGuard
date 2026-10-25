@@ -1,6 +1,8 @@
 package com.bardject.safeguard.ui.apps
 
 import android.annotation.SuppressLint
+import android.app.Activity
+import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
 import android.view.GestureDetector
@@ -10,6 +12,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -20,6 +23,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentAppsBinding
 import com.bardject.safeguard.ui.common.BlocklistAdapter
@@ -27,6 +31,7 @@ import com.bardject.safeguard.ui.common.getReadableAppName
 import com.bardject.safeguard.ui.common.hideKeyboard
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
+import com.bardject.safeguard.ui.picker.AppPickerActivity
 import com.google.android.material.tabs.TabLayout
 import kotlinx.coroutines.launch
 import kotlin.math.abs
@@ -37,6 +42,12 @@ class AppsFragment : Fragment() {
     private val viewModel: AppsViewModel by viewModels()
     private lateinit var appsAdapter: BlocklistAdapter
     private var isKeyboardShowing = false
+    private val appPickerLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) {
+            val packageName = result.data?.getStringExtra(Constants.Intents.EXTRA_PICKED_APP_PACKAGE) ?: return@registerForActivityResult
+            binding.etPackageName.setText(packageName)
+        }
+    }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentAppsBinding.inflate(inflater, container, false)
@@ -122,6 +133,11 @@ class AppsFragment : Fragment() {
     }
 
     private fun setupListeners() {
+        binding.ivPickApp.setOnClickListener {
+            hideKeyboard()
+            appPickerLauncher.launch(Intent(requireContext(), AppPickerActivity::class.java))
+        }
+
         binding.btnAppBlockerToggle.setOnClickListener { viewModel.toggleAppBlocker() }
 
         binding.btnAddApp.setOnClickListener {
@@ -205,7 +221,7 @@ class AppsFragment : Fragment() {
             binding.btnAppBlockerToggle.alpha = if (listLockActive) 0.5f else 1.0f
         }
         else {
-            binding.tvAppBlockerStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.error_red))
+            binding.tvAppBlockerStatus.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
             binding.btnAppBlockerToggle.text = getString(R.string.enable)
             binding.btnAppBlockerToggle.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
             binding.btnAppBlockerToggle.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))

@@ -128,19 +128,40 @@
                         android:src="@drawable/ic_help_circle" />
                 </LinearLayout>
 
-                <EditText
-                    android:id="@+id/et_package_name"
+                <FrameLayout
                     android:layout_width="match_parent"
                     android:layout_height="50dp"
-                    android:layout_marginBottom="16dp"
-                    android:background="@color/true_black"
-                    android:hint="@string/package_name"
-                    android:imeOptions="actionDone"
-                    android:importantForAutofill="no"
-                    android:inputType="textNoSuggestions"
-                    android:paddingHorizontal="16dp"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_secondary" />
+                    android:layout_marginBottom="16dp">
+
+                    <EditText
+                        android:id="@+id/et_package_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@color/true_black"
+                        android:hint="@string/package_name"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="textNoSuggestions"
+                        android:paddingStart="16dp"
+                        android:paddingEnd="56dp"
+                        android:textColor="@color/text_primary"
+                        android:textColorHint="@color/text_secondary" />
+
+                    <ImageView
+                        android:id="@+id/iv_pick_app"
+                        android:layout_width="45dp"
+                        android:layout_height="45dp"
+                        android:layout_gravity="center_vertical|end"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/bg_icon_ripple"
+                        android:clickable="true"
+                        android:contentDescription="@string/desc_pick_app"
+                        android:focusable="true"
+                        android:padding="8dp"
+                        android:src="@drawable/ic_search"
+                        app:tint="@color/royal_purple" />
+
+                </FrameLayout>
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
                     android:id="@+id/sw_permanent_block"
@@ -148,7 +169,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
                     android:text="@string/perm_block"
-                    android:textColor="@color/error_red"
+                    android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     app:thumbTint="@color/sel_switch_thumb"
