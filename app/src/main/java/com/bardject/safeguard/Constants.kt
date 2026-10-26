@@ -49,6 +49,8 @@ object Constants {
 
         // TODO(samsung-olaf): temporary Samsung workaround
         const val UNINSTALL_LOCK_ENABLED = "uninstall_lock_enabled"
+        const val GUARD_WATCH_ACCESSIBILITY = "guard_watch_accessibility"
+        const val GUARD_WATCH_OVERLAY = "guard_watch_overlay"
     }
 
     object Packages {

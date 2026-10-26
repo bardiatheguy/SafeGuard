@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.SharedPreferences
 import android.provider.Settings
 import android.util.Log
+import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
@@ -43,6 +44,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     companion object {
         const val TAG = "MyAccessibilityService"
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        @Volatile
+        var overlayWindowManager: WindowManager? = null
     }
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private val masterBlockedSites = mutableSetOf<String>()
@@ -127,6 +132,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         resolveRestrictedSettingsComponents()
 
         // TODO(samsung-olaf): temporary Samsung workaround
+        overlayWindowManager = getSystemService(WINDOW_SERVICE) as WindowManager
         if (dpm.isAdminActive(adminComponent))
             prefs.edit { putBoolean(Constants.Keys.UNINSTALL_LOCK_ENABLED, true) }
         if (isSamsungGuardEnabled() && prefs.getLong(Constants.Keys.SETTINGS_LOCK_END, 0L) > System.currentTimeMillis())
@@ -614,5 +620,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         super.onDestroy()
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         serviceScope.cancel()
+
+        // TODO(samsung-olaf): temporary Samsung workaround
+        overlayWindowManager = null
     }
 }

@@ -4,8 +4,12 @@
  * Samsung's Freecess/OLAF (restrictJobsByOlaf, reason=ACT_START) appears to hold back
  * accessibility events from Settings for ~1.5s after an activity starts. That window lets
  * the accessibility service or device admin be disabled before the settings lock reacts.
- * While a settings lock is running, this service watches both outside the accessibility
- * event pipeline and covers the screen until they are re-enabled.
+ * While a settings lock is running, this service watches both, plus the overlay permission
+ * it draws with, outside the accessibility event pipeline and covers the screen until they
+ * are re-enabled. If the overlay permission is the missing one, the screen is covered through
+ * the accessibility service instead, which doesn't need it.
+ *  * Each one is only enforced once it has been seen enabled during the lock, so permissions
+ *  * that were never turned on don't trigger the screen.
  */
 
 package com.bardject.safeguard.service
@@ -31,6 +35,8 @@ import android.view.WindowManager
 import androidx.annotation.StringRes
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
+import androidx.core.content.edit
+import androidx.core.net.toUri
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.OverlayGuardBinding
@@ -63,7 +69,8 @@ class AccessibilityGuardService : Service() {
         @param:StringRes val buttonRes: Int
     ) {
         ACCESSIBILITY(R.string.guard_overlay_title, R.string.guard_overlay_desc, R.string.guard_btn_open_accessibility),
-        DEVICE_ADMIN(R.string.guard_admin_overlay_title, R.string.guard_admin_overlay_desc, R.string.guard_btn_open_admin)
+        DEVICE_ADMIN(R.string.guard_admin_overlay_title, R.string.guard_admin_overlay_desc, R.string.guard_btn_open_admin),
+        OVERLAY_PERMISSION(R.string.guard_permission_overlay_title, R.string.guard_permission_overlay_desc, R.string.guard_btn_open_overlay_permission)
     }
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -72,6 +79,7 @@ class AccessibilityGuardService : Service() {
     private lateinit var adminComponent: ComponentName
     private lateinit var windowManager: WindowManager
     private var overlayBinding: OverlayGuardBinding? = null
+    private var overlayManager: WindowManager? = null
     private var activeGuard: Guard? = null
     private var graceJob: Job? = null
     private var contentObserver: ContentObserver? = null
@@ -118,11 +126,27 @@ class AccessibilityGuardService : Service() {
     }
 
 
-    private fun findViolation(): Guard? = when {
-        !isSettingsLockActive() -> null
-        !isAccessibilityServiceEnabled() -> Guard.ACCESSIBILITY
-        isUninstallLockEnabled() && !dpm.isAdminActive(adminComponent) -> Guard.DEVICE_ADMIN
-        else -> null
+    private fun findViolation(): Guard? {
+        if (!isSettingsLockActive())
+            return null
+
+        val accessibilityEnabled = isAccessibilityServiceEnabled()
+        val overlayEnabled = Settings.canDrawOverlays(this)
+        val watchAccessibility = rememberEnabled(Constants.Keys.GUARD_WATCH_ACCESSIBILITY, accessibilityEnabled)
+        val watchOverlay = rememberEnabled(Constants.Keys.GUARD_WATCH_OVERLAY, overlayEnabled)
+
+        return when {
+            watchAccessibility && !accessibilityEnabled -> Guard.ACCESSIBILITY
+            isUninstallLockEnabled() && !dpm.isAdminActive(adminComponent) -> Guard.DEVICE_ADMIN
+            watchOverlay && !overlayEnabled -> Guard.OVERLAY_PERMISSION
+            else -> null
+        }
+    }
+
+    private fun rememberEnabled(key: String, isEnabled: Boolean): Boolean {
+        if (isEnabled && !prefs.getBoolean(key, false))
+            prefs.edit { putBoolean(key, true) }
+        return isEnabled || prefs.getBoolean(key, false)
     }
 
     private fun isSettingsLockActive(): Boolean =
@@ -138,11 +162,17 @@ class AccessibilityGuardService : Service() {
     }
 
     private fun showOverlay(guard: Guard) {
-        if (overlayBinding != null || !Settings.canDrawOverlays(this))
+        if (overlayBinding != null)
+            return
+
+        val canDraw = Settings.canDrawOverlays(this)
+        val manager = if (canDraw) windowManager else MyAccessibilityService.overlayWindowManager
+        if (manager == null)
             return
 
         val binding = OverlayGuardBinding.inflate(LayoutInflater.from(ContextThemeWrapper(this, R.style.Theme_PersonalSiteBlocker)))
         overlayBinding = binding
+        overlayManager = manager
         activeGuard = guard
 
         binding.tvGuardTitle.setText(guard.titleRes)
@@ -156,12 +186,13 @@ class AccessibilityGuardService : Service() {
         val params = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT,
             WindowManager.LayoutParams.MATCH_PARENT,
-            WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
+            if (canDraw) WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY else WindowManager.LayoutParams.TYPE_ACCESSIBILITY_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
             PixelFormat.TRANSLUCENT
         ).apply { gravity = Gravity.CENTER }
 
-        windowManager.addView(binding.root, params)
+        if (runCatching { manager.addView(binding.root, params) }.isFailure)
+            removeOverlay()
     }
 
     private fun buildActionIntent(guard: Guard): Intent {
@@ -171,13 +202,17 @@ class AccessibilityGuardService : Service() {
                 putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent)
                 putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, getString(R.string.admin_explanation))
             }
+            Guard.OVERLAY_PERMISSION -> Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
+                data = "package:$packageName".toUri()
+            }
         }
         return intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     private fun removeOverlay() {
-        overlayBinding?.let { runCatching { windowManager.removeView(it.root) } }
+        overlayBinding?.let { runCatching { overlayManager?.removeView(it.root) } }
         overlayBinding = null
+        overlayManager = null
         activeGuard = null
     }
 

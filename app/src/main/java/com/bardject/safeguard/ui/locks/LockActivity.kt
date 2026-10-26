@@ -136,10 +136,12 @@ class LockActivity : AppCompatActivity() {
         }
 
         // TODO(samsung-olaf): temporary Samsung workaround
-        if (lockConfig == LockConfig.SETTINGS && isSamsungGuardEnabled())
+        if (lockConfig == LockConfig.SETTINGS && isSamsungGuardEnabled()) {
+            blockerPrefs().edit {
+                remove(Constants.Keys.GUARD_WATCH_ACCESSIBILITY)
+                remove(Constants.Keys.GUARD_WATCH_OVERLAY)
+            }
             AccessibilityGuardService.start(this)
-
-        Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()
-        finish()
+        }
     }
 }
