@@ -7,7 +7,6 @@ import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.SharedPreferences
-import android.provider.Settings
 import android.util.Log
 import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
@@ -21,7 +20,6 @@ import com.bardject.safeguard.database.HistoryLog
 import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.ui.common.blockerPrefs
 import com.bardject.safeguard.ui.common.getReadableAppName
-import com.bardject.safeguard.ui.common.isSamsungGuardEnabled
 import com.bardject.safeguard.ui.locks.CustomLock
 import com.bardject.safeguard.ui.warning.WarningActivity
 import kotlinx.coroutines.CoroutineScope
@@ -45,7 +43,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     companion object {
         const val TAG = "MyAccessibilityService"
 
-        // TODO(samsung-olaf): temporary Samsung workaround
         @Volatile
         var overlayWindowManager: WindowManager? = null
     }
@@ -64,8 +61,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private lateinit var prefs: SharedPreferences
     private lateinit var dpm: DevicePolicyManager
     private lateinit var adminComponent: ComponentName
-    private var accessibilitySettingsComponent: ComponentName? = null
-    private var deviceAdminSettingsComponent: ComponentName? = null
     private val nodeQueue = ArrayDeque<AccessibilityNodeInfo>(32)
     private val foundClueSet = mutableSetOf<String>()
     private val dateFormat = SimpleDateFormat(Constants.System.DATE_FORMAT_HISTORY, Locale.getDefault())
@@ -129,22 +124,12 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         updateServiceInfo()
         dpm = getSystemService(DEVICE_POLICY_SERVICE) as DevicePolicyManager
         adminComponent = ComponentName(this, MyDeviceAdminReceiver::class.java)
-        resolveRestrictedSettingsComponents()
-
-        // TODO(samsung-olaf): temporary Samsung workaround
         overlayWindowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+
         if (dpm.isAdminActive(adminComponent))
             prefs.edit { putBoolean(Constants.Keys.UNINSTALL_LOCK_ENABLED, true) }
-        if (isSamsungGuardEnabled() && prefs.getLong(Constants.Keys.SETTINGS_LOCK_END, 0L) > System.currentTimeMillis())
+        if (prefs.getLong(Constants.Keys.SETTINGS_LOCK_END, 0L) > System.currentTimeMillis())
             AccessibilityGuardService.start(this)
-    }
-
-    private fun resolveRestrictedSettingsComponents() {
-        accessibilitySettingsComponent = packageManager.resolveActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS), 0)
-            ?.activityInfo?.let { ComponentName(it.packageName, it.name) }
-
-        deviceAdminSettingsComponent = packageManager.resolveActivity(Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN), 0)
-            ?.activityInfo?.let { ComponentName(it.packageName, it.name) }
     }
 
     private fun loadSettingsFromStorage() {
@@ -185,7 +170,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val packageName = event?.packageName?.toString() ?: return
-        val eventType = event.eventType
 
         val rootNode = rootInActiveWindow
         val ownPackage = applicationContext.packageName
@@ -193,31 +177,18 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             return
         }
 
-        if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
-            prefs.getLong(Constants.Keys.SETTINGS_LOCK_END, 0L) > System.currentTimeMillis()) {
-
-            val eventComponent = event.className?.let { ComponentName(packageName, it.toString()) }
-            if (eventComponent != null &&
-                (eventComponent == accessibilitySettingsComponent ||
-                        (eventComponent == deviceAdminSettingsComponent && dpm.isAdminActive(adminComponent)))) {
-                blockAction(getString(R.string.reason_settings_locked))
-                return
-            }
-        }
-
         val isPaused = System.currentTimeMillis() < pauseDetectionEndTime
 
-        evaluateForegroundState(packageName, rootNode, isPaused, eventType)
+        evaluateForegroundState(packageName, rootNode, isPaused)
     }
 
     private fun evaluateForegroundState(
         packageName: String,
         rootNode: AccessibilityNodeInfo?,
-        isPaused: Boolean,
-        eventType: Int = AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED
+        isPaused: Boolean
     ) {
         if (packageName == Constants.Packages.SAMSUNG_BROWSER) {
-            if (performPackageChecks(packageName, rootNode, isPaused, eventType))
+            if (performPackageChecks(packageName, isPaused))
                 return
             if (!isPaused)
                 handleSamsungBrowser(rootNode)
@@ -228,24 +199,14 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         }
         else {
             stopSamsungPolling()
-            if (performPackageChecks(packageName, rootNode, isPaused, eventType))
+            if (performPackageChecks(packageName, isPaused))
                 return
             if (rootNode != null)
                 checkUrlAndContent(packageName, rootNode, isPaused)
         }
     }
 
-    private fun performPackageChecks(packageName: String, rootNode: AccessibilityNodeInfo?, isPaused: Boolean, eventType: Int): Boolean {
-
-        if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED &&
-            prefs.getLong(Constants.Keys.SETTINGS_LOCK_END, 0L) > System.currentTimeMillis()) {
-
-            if (isRestrictedSettingsPage(rootNode)) {
-                blockAction(getString(R.string.reason_settings_locked))
-                return true
-            }
-        }
-
+    private fun performPackageChecks(packageName: String, isPaused: Boolean): Boolean {
         if (isPaused)
             return false
 
@@ -449,42 +410,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         }
     }
 
-    private fun isRestrictedSettingsPage(rootNode: AccessibilityNodeInfo?): Boolean {
-        if (rootNode == null)
-            return false
-
-        val isUninstallLockActive = dpm.isAdminActive(adminComponent)
-
-
-        val queue = ArrayDeque<AccessibilityNodeInfo>()
-        queue.add(rootNode)
-
-        while (queue.isNotEmpty()) {
-            val currentNode = queue.removeFirst()
-            val text = currentNode.text?.toString() ?: currentNode.contentDescription?.toString()
-
-            if (text != null) {
-
-                if (Constants.Detection.DEVICE_ADMIN_PAGE_KEYWORDS.any { text.contains(it, ignoreCase = true) }) {
-                    if (isUninstallLockActive) {
-                        return true
-                    }
-                }
-
-                if (Constants.Detection.ACCESSIBILITY_PAGE_KEYWORDS.any { text.contains(it, ignoreCase = true) }) {
-                    return true
-                }
-            }
-
-            for (i in 0 until currentNode.childCount) {
-                currentNode.getChild(i)?.let { childNode ->
-                    queue.add(childNode)
-                }
-            }
-        }
-        return false
-    }
-
     private fun handleSamsungBrowser(rootNode: AccessibilityNodeInfo?) {
 
         val result = findCurrentUrl(rootNode, Constants.Packages.SAMSUNG_BROWSER)
@@ -620,8 +545,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         super.onDestroy()
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         serviceScope.cancel()
-
-        // TODO(samsung-olaf): temporary Samsung workaround
         overlayWindowManager = null
     }
 }

@@ -106,7 +106,6 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
         emitUiEvent(str(R.string.toast_custom_lock_removed, name))
     }
 
-    // TODO(samsung-olaf): temporary Samsung workaround
     fun setUninstallLockEnabled(enabled: Boolean) {
         prefs.edit { putBoolean(Constants.Keys.UNINSTALL_LOCK_ENABLED, enabled) }
     }

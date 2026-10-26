@@ -11,7 +11,6 @@ import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.ActivityLockBinding
 import com.bardject.safeguard.service.AccessibilityGuardService
 import com.bardject.safeguard.ui.common.blockerPrefs
-import com.bardject.safeguard.ui.common.isSamsungGuardEnabled
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -135,8 +134,7 @@ class LockActivity : AppCompatActivity() {
             putLong(actualPrefKey, endTime)
         }
 
-        // TODO(samsung-olaf): temporary Samsung workaround
-        if (lockConfig == LockConfig.SETTINGS && isSamsungGuardEnabled()) {
+        if (lockConfig == LockConfig.SETTINGS) {
             blockerPrefs().edit {
                 remove(Constants.Keys.GUARD_WATCH_ACCESSIBILITY)
                 remove(Constants.Keys.GUARD_WATCH_OVERLAY)

@@ -1,7 +1,5 @@
 package com.bardject.safeguard
 
-import android.os.Build
-
 object Constants {
     object Prefs {
         const val BLOCKER = "BlockedSitesPrefs"
@@ -46,8 +44,6 @@ object Constants {
         const val APP_LOCK_DELAY_MINUTES = "app_lock_delay_minutes"
         const val CLOCK_BOOT_TIME = "clock_boot_time"
         const val CLOCK_BOOT_COUNT = "clock_boot_count"
-
-        // TODO(samsung-olaf): temporary Samsung workaround
         const val UNINSTALL_LOCK_ENABLED = "uninstall_lock_enabled"
         const val GUARD_WATCH_ACCESSIBILITY = "guard_watch_accessibility"
         const val GUARD_WATCH_OVERLAY = "guard_watch_overlay"
@@ -119,18 +115,6 @@ object Constants {
             "search or type url", "enter address", "enter url",
             "address and search bar"
         )
-
-        // Phrases that suggest the current screen is within Settings' Accessibility section
-        val ACCESSIBILITY_PAGE_KEYWORDS = setOf(
-            "about accessibility", "accessibility shortcut", "accessibility menu",
-            "About accessibility", "Accessibility shortcut", "Accessibility menu",
-            "About Accessibility", "select to speak", "Display text"
-        )
-
-        // Phrases that suggest the current screen is within the device admin settings
-        val DEVICE_ADMIN_PAGE_KEYWORDS = setOf(
-            "enforce password requirements", "device admin", "Find Hub"
-        )
     }
 
 
@@ -146,13 +130,5 @@ object Constants {
 
     object Defaults {
         val TELEGRAM_CHAT_CLUES = listOf("Chat Settings", "Message text size")
-    }
-
-    // TODO(samsung-olaf): temporary. Kill switch for the Samsung guard workaround.
-    object Workarounds {
-        const val SAMSUNG_OLAF_GUARD = true
-
-        // One UI 7 (Android 15) is the first version with the delay, older versions are fine
-        const val SAMSUNG_OLAF_MIN_SDK = Build.VERSION_CODES.VANILLA_ICE_CREAM
     }
 }

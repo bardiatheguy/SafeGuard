@@ -177,8 +177,6 @@
                 </LinearLayout>
             </LinearLayout>
 
-
-            <!-- TODO(samsung-olaf): temporary Samsung workaround -->
             <LinearLayout
                 android:id="@+id/card_overlay_warning"
                 android:layout_width="match_parent"

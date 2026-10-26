@@ -77,8 +77,6 @@ class LocksFragment : Fragment() {
     private val deviceAdminLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         val message = getString(if (result.resultCode == Activity.RESULT_OK) R.string.toast_admin_granted else R.string.toast_admin_denied)
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
-
-        // TODO(samsung-olaf): temporary Samsung workaround
         if (result.resultCode == Activity.RESULT_OK)
             viewModel.setUninstallLockEnabled(true)
 
@@ -173,7 +171,6 @@ class LocksFragment : Fragment() {
             if (isAdmin) {
                 if (viewModel.checkAndBlockIfListLocked()) {
 
-                    // TODO(samsung-olaf): temporary Samsung workaround
                     viewModel.setUninstallLockEnabled(false)
 
                     devicePolicyManager.removeActiveAdmin(componentName)

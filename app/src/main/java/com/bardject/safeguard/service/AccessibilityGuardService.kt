@@ -1,15 +1,11 @@
 /**
- * TODO(samsung-olaf): temporary workaround, remove once Samsung fixes the delay.
- *
- * Samsung's Freecess/OLAF (restrictJobsByOlaf, reason=ACT_START) appears to hold back
- * accessibility events from Settings for ~1.5s after an activity starts. That window lets
- * the accessibility service or device admin be disabled before the settings lock reacts.
- * While a settings lock is running, this service watches both, plus the overlay permission
- * it draws with, outside the accessibility event pipeline and covers the screen until they
- * are re-enabled. If the overlay permission is the missing one, the screen is covered through
- * the accessibility service instead, which doesn't need it.
- *  * Each one is only enforced once it has been seen enabled during the lock, so permissions
- *  * that were never turned on don't trigger the screen.
+ * Enforces the settings lock. While it is running, this service watches the accessibility
+ * service, the device admin (if the uninstall lock is on) and the overlay permission it draws
+ * with, and covers the screen until whatever got turned off is re-enabled. It works outside the
+ * accessibility event pipeline, so it doesn't depend on the settings pages being detected.
+ * Each one is only enforced once it has been seen enabled during the lock, so permissions
+ * that were never turned on don't trigger the screen. If the overlay permission is the missing
+ * one, the screen is covered through the accessibility service instead, which doesn't need it.
  */
 
 package com.bardject.safeguard.service

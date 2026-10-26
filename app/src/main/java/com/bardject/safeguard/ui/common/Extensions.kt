@@ -4,7 +4,6 @@ import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
-import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.WindowManager
@@ -93,13 +92,3 @@ fun FragmentActivity.showBiometricPrompt(onSuccess: () -> Unit) {
         .build()
     BiometricPrompt(this, ContextCompat.getMainExecutor(this), callback).authenticate(promptInfo)
 }
-
-// TODO(samsung-olaf): temporary Samsung workaround
-fun isSamsungDevice(): Boolean =
-    Build.MANUFACTURER.equals("samsung", ignoreCase = true)
-
-// TODO(samsung-olaf): temporary workaround gate, remove with the guard.
-fun isSamsungGuardEnabled(): Boolean =
-    Constants.Workarounds.SAMSUNG_OLAF_GUARD &&
-            isSamsungDevice() &&
-            Build.VERSION.SDK_INT >= Constants.Workarounds.SAMSUNG_OLAF_MIN_SDK
