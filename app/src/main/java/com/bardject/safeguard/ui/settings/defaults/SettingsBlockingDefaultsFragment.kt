@@ -18,6 +18,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
+import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentSettingsBlockingDefaultsBinding
 import com.bardject.safeguard.ui.common.hideKeyboard
@@ -43,6 +44,7 @@ class SettingsBlockingDefaultsFragment : Fragment() {
         setupListeners()
         setupKeyboardScroll()
         observeViewModel()
+        setupBypassPicker()
     }
 
     private fun setupPickers() {
@@ -116,6 +118,31 @@ class SettingsBlockingDefaultsFragment : Fragment() {
         )
     }
 
+    private fun setupBypassPicker() {
+        binding.npBypassSeconds.apply {
+            minValue = Constants.Defaults.BYPASS_SECONDS_MIN
+            maxValue = Constants.Defaults.BYPASS_SECONDS_MAX
+            value = viewModel.bypassSeconds
+        }
+        binding.npBypassSeconds.setOnValueChangedListener { _, _, _ -> updateBypassUi() }
+        updateBypassUi()
+    }
+
+    private fun updateBypassUi() {
+        val isLocked = viewModel.isListLockActive()
+        val canSave = !isLocked && binding.npBypassSeconds.value != viewModel.bypassSeconds
+
+        binding.npBypassSeconds.isEnabled = !isLocked
+        binding.npBypassSeconds.alpha = if (isLocked) 0.5f else 1.0f
+        binding.btnSaveBypass.alpha = if (isLocked) 0.5f else 1.0f
+        binding.btnSaveBypass.setBackgroundColor(
+            ContextCompat.getColor(requireContext(), if (canSave) R.color.royal_purple else R.color.surface_light)
+        )
+        binding.btnSaveBypass.setTextColor(
+            ContextCompat.getColor(requireContext(), if (canSave) R.color.text_on_accent else R.color.text_primary)
+        )
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     private fun setupListeners() {
         binding.ivBack.setOnRippleClickListener {
@@ -130,6 +157,11 @@ class SettingsBlockingDefaultsFragment : Fragment() {
             )
             updateTimerSaveButtonState()
             hideKeyboard()
+        }
+
+        binding.btnSaveBypass.setOnClickListener {
+            viewModel.setBypassSeconds(binding.npBypassSeconds.value)
+            updateBypassUi()
         }
 
         binding.btnSaveBlockMessage.setOnClickListener {
@@ -184,6 +216,11 @@ class SettingsBlockingDefaultsFragment : Fragment() {
                 }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        updateBypassUi()
     }
 
     override fun onDestroyView() {

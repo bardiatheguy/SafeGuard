@@ -38,11 +38,6 @@ import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 
 class LocksFragment : Fragment() {
-
-    companion object {
-        private const val PAUSE_DETECTION_SECONDS = 30
-    }
-
     private var _binding: FragmentLocksBinding? = null
     private val binding get() = _binding!!
     private val viewModel: LocksViewModel by viewModels()
@@ -161,7 +156,7 @@ class LocksFragment : Fragment() {
 
     private fun setupListeners() {
         binding.btnPauseDetection.setOnClickListener {
-            val duration = PAUSE_DETECTION_SECONDS.seconds.inWholeMilliseconds
+            val duration = viewModel.bypassSeconds.seconds.inWholeMilliseconds
             viewModel.triggerPauseDetection(duration)
             runPauseTimerUI(duration)
         }
@@ -230,7 +225,7 @@ class LocksFragment : Fragment() {
             binding.btnPauseDetection.isEnabled = true
             binding.btnPauseDetection.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.error_red))
             binding.btnPauseDetection.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
-            binding.btnPauseDetection.text = getString(R.string.btn_pause_detection, PAUSE_DETECTION_SECONDS)
+            binding.btnPauseDetection.text = getString(R.string.btn_pause_detection, viewModel.bypassSeconds)
         }
 
         val lockConfigs = listOf(
@@ -454,7 +449,7 @@ class LocksFragment : Fragment() {
                 binding.btnPauseDetection.isEnabled = true
                 binding.btnPauseDetection.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.error_red))
                 binding.btnPauseDetection.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_accent))
-                binding.btnPauseDetection.text = getString(R.string.btn_pause_detection, PAUSE_DETECTION_SECONDS)
+                binding.btnPauseDetection.text = getString(R.string.btn_pause_detection, viewModel.bypassSeconds)
                 viewModel.clearLockTimer(Constants.Keys.PAUSE_DETECTION_END)
                 Toast.makeText(requireContext(), getString(R.string.toast_detection_reenabled), Toast.LENGTH_SHORT).show()
                 pauseTimer = null

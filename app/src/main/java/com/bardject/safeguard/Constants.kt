@@ -25,6 +25,7 @@ object Constants {
         const val DEFAULT_LOCK_DAYS = "default_lock_days"
         const val DEFAULT_LOCK_HOURS = "default_lock_hours"
         const val DEFAULT_LOCK_MINUTES = "default_lock_minutes"
+        const val BYPASS_SECONDS = "bypass_seconds"
         const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
         const val CACHED_URL_FIELDS = "cached_url_fields"
         const val URL_FIELD_CACHE_RESET_AT = "url_field_cache_reset_at"
@@ -131,5 +132,8 @@ object Constants {
 
     object Defaults {
         val TELEGRAM_CHAT_CLUES = listOf("Chat Settings", "Message text size")
+        const val BYPASS_SECONDS = 15
+        const val BYPASS_SECONDS_MIN = 5
+        const val BYPASS_SECONDS_MAX = 30
     }
 }

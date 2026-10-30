@@ -24,6 +24,7 @@ object BackupManager {
     private const val KEY_DEFAULT_LOCK_DAYS = "default_lock_days"
     private const val KEY_DEFAULT_LOCK_HOURS = "default_lock_hours"
     private const val KEY_DEFAULT_LOCK_MINUTES = "default_lock_minutes"
+    private const val KEY_BYPASS_SECONDS = "bypass_seconds"
     private const val KEY_CUSTOM_BLOCK_MESSAGE = "custom_block_message"
     private const val KEY_REMOVED_DEFAULT_LOCKS = "removed_default_locks"
 
@@ -65,6 +66,8 @@ object BackupManager {
         root.put(KEY_DEFAULT_LOCK_HOURS, prefs.getInt(Constants.Keys.DEFAULT_LOCK_HOURS, 1))
 
         root.put(KEY_DEFAULT_LOCK_MINUTES, prefs.getInt(Constants.Keys.DEFAULT_LOCK_MINUTES, 0))
+
+        root.put(KEY_BYPASS_SECONDS, prefs.getInt(Constants.Keys.BYPASS_SECONDS, Constants.Defaults.BYPASS_SECONDS))
 
         root.put(KEY_CUSTOM_BLOCK_MESSAGE, prefs.getString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, "").orEmpty())
 
@@ -123,6 +126,9 @@ object BackupManager {
 
                 if (root.has(KEY_DEFAULT_LOCK_MINUTES))
                     putInt(Constants.Keys.DEFAULT_LOCK_MINUTES, root.getInt(KEY_DEFAULT_LOCK_MINUTES).coerceIn(0, 59))
+
+                if (root.has(KEY_BYPASS_SECONDS))
+                    putInt(Constants.Keys.BYPASS_SECONDS, root.getInt(KEY_BYPASS_SECONDS).coerceIn(Constants.Defaults.BYPASS_SECONDS_MIN, Constants.Defaults.BYPASS_SECONDS_MAX))
 
                 if (root.has(KEY_CUSTOM_BLOCK_MESSAGE))
                     putString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, root.getString(KEY_CUSTOM_BLOCK_MESSAGE).trim())

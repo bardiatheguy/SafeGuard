@@ -16,6 +16,7 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
     val customLocks = _customLocks.asStateFlow()
     private val _removedDefaults = MutableStateFlow<Set<String>>(emptySet())
     val removedDefaults = _removedDefaults.asStateFlow()
+    val bypassSeconds get() = prefs.getInt(Constants.Keys.BYPASS_SECONDS, Constants.Defaults.BYPASS_SECONDS)
 
     init {
         refreshStates()
