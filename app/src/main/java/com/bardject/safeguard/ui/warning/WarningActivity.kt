@@ -23,7 +23,11 @@ class WarningActivity : AppCompatActivity() {
         binding = ActivityWarningBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        val isAppBlock = intent.getBooleanExtra(Constants.Intents.EXTRA_IS_APP_BLOCK, false)
         val browserPackageName = intent.getStringExtra(Constants.Intents.EXTRA_BROWSER_PACKAGE)
+
+        if (isAppBlock)
+            binding.tvWarningTitle.setText(R.string.warning_app_blocked_title)
 
         val blockingPrefs = blockerPrefs()
         val customMessage = blockingPrefs.getString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, "").orEmpty()
@@ -45,22 +49,10 @@ class WarningActivity : AppCompatActivity() {
         }.start()
 
         binding.btnClose.setOnClickListener {
-            val handled = browserPackageName?.let { pkg ->
-                runCatching {
-                    startActivity(
-                        Intent(Intent.ACTION_VIEW, Constants.System.SAFE_URL.toUri())
-                            .setPackage(pkg)
-                            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                    )
-                }.isSuccess
-            }
-                ?: false
-
-            if (!handled) {
-                Toast.makeText(this, getString(R.string.toast_browser_error), Toast.LENGTH_SHORT)
-                    .show()
+            if (isAppBlock)
                 goHome()
-            }
+            else
+                openSafePage(browserPackageName)
             finish()
         }
 
@@ -71,6 +63,25 @@ class WarningActivity : AppCompatActivity() {
                 Toast.makeText(this@WarningActivity, getString(R.string.toast_cannot_go_back), Toast.LENGTH_SHORT).show()
             }
         })
+    }
+
+    private fun openSafePage(browserPackageName: String?) {
+        val handled = browserPackageName?.let { pkg ->
+            runCatching {
+                startActivity(
+                    Intent(Intent.ACTION_VIEW, Constants.System.SAFE_URL.toUri())
+                        .setPackage(pkg)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                )
+            }.isSuccess
+        }
+            ?: false
+
+        if (!handled) {
+            Toast.makeText(this, getString(R.string.toast_browser_error), Toast.LENGTH_SHORT)
+                .show()
+            goHome()
+        }
     }
 
     private fun goHome() {

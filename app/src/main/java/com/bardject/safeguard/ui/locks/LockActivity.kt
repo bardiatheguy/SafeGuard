@@ -141,5 +141,8 @@ class LockActivity : AppCompatActivity() {
             }
             AccessibilityGuardService.start(this)
         }
+
+        Toast.makeText(this, toastMessage, Toast.LENGTH_SHORT).show()
+        finish()
     }
 }

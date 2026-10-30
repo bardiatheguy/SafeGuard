@@ -221,7 +221,7 @@
     <string name="setting_default_timer_desc">Pre-selects this duration whenever a lock timer is opened.</string>
     <string name="btn_save_default">Save Default</string>
     <string name="setting_block_message">Custom Block Message</string>
-    <string name="setting_block_message_desc">Replaces the warning text shown when a site is blocked. Leave empty to use the default.</string>
+    <string name="setting_block_message_desc">Replaces the warning text shown when a site or app is blocked. Leave empty to use the default.</string>
     <string name="block_message_hint">e.g. Stay focused!</string>
     <string name="btn_save_message">Save Message</string>
     <string name="toast_default_timer_saved">Default duration saved.</string>
@@ -289,6 +289,7 @@
     <!-- RED WARNING SCREEN -->
     <string name="warning_blocked_title">ACCESS TO THIS WEBSITE IS BLOCKED!\nDO NOT LOSE</string>
     <string name="warning_close">You may close in %1$ds</string>
+    <string name="warning_app_blocked_title">ACCESS TO THIS APP IS BLOCKED!\nDO NOT LOSE</string>
 
 
     <!-- OVERLAY WARNING SCREEN -->

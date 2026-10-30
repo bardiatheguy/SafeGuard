@@ -253,9 +253,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     }
 
     private fun blockAction(reason: String) {
-        Toast.makeText(this, reason, Toast.LENGTH_SHORT).show()
         addToHistory(reason)
-        performGlobalAction(GLOBAL_ACTION_HOME)
+        launchWarningScreen(isAppBlock = true)
     }
 
     private fun checkForBannedWords(url: String, packageName: String, viewId: String? = null): Boolean {
@@ -474,10 +473,11 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         }
     }
 
-    private fun launchWarningScreen(browserPackage: String) {
+    private fun launchWarningScreen(browserPackage: String? = null, isAppBlock: Boolean = false) {
         val intent = Intent(this, WarningActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
             putExtra(Constants.Intents.EXTRA_BROWSER_PACKAGE, browserPackage)
+            putExtra(Constants.Intents.EXTRA_IS_APP_BLOCK, isAppBlock)
         }
         startActivity(intent)
     }

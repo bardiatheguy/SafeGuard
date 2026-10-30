@@ -83,6 +83,7 @@ object Constants {
         const val LOCK_TYPE_LIST = "LIST"
         const val LOCK_TYPE_TELEGRAM = "TELEGRAM"
         const val EXTRA_BROWSER_PACKAGE = "BROWSER_PACKAGE_NAME"
+        const val EXTRA_IS_APP_BLOCK = "IS_APP_BLOCK"
         const val LOCK_TYPE_REDDIT = "REDDIT"
         const val LOCK_TYPE_TWITTER = "TWITTER"
         const val LOCK_TYPE_CUSTOM = "CUSTOM"
