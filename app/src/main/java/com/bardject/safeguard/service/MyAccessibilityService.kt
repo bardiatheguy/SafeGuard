@@ -327,7 +327,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             if (knownUrlBarIds.contains(viewId) && !text.isNullOrEmpty())
                 return UrlBarResult(text, viewId)
 
-            if (!text.isNullOrEmpty()) {
+            if (!text.isNullOrEmpty() && '\n' !in text) {
                 var score = 0
 
                 if (Constants.Detection.URL_ID_KEYWORDS.any { viewIdLower.contains(it) })
@@ -370,14 +370,17 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     }
 
     private fun findCurrentUrl(rootNode: AccessibilityNodeInfo?, packageName: String): UrlBarResult? {
-        val result = findCachedUrlField(rootNode, packageName) ?: findUrlBarText(rootNode)
-        if (result != null) {
-            if (looksLikeUrl(result.text))
-                learnBrowser(packageName)
-            if (isKnownBrowser(packageName))
-                lastKnownUrls[packageName] = result.text
-        }
+        if (rootNode == null || rootNode.packageName?.toString() != packageName)
+            return null
 
+        val result = findCachedUrlField(rootNode, packageName) ?: findUrlBarText(rootNode)
+        if (result != null && looksLikeUrl(result.text))
+            learnBrowser(packageName)
+        if (!isKnownBrowser(packageName))
+            return null
+
+        if (result != null)
+            lastKnownUrls[packageName] = result.text
         return result ?: lastKnownUrls[packageName]?.let { UrlBarResult(it, null) }
     }
 
