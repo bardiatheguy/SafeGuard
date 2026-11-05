@@ -20,3 +20,5 @@ output-metadata.json
 google-services.json
 *.hprof
 /app/release/mapping.txt
+app/release/
+*.dm
