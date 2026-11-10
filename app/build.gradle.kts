@@ -15,10 +15,10 @@ android {
 
     defaultConfig {
         applicationId = "com.bardject.safeguard"
-        minSdk = 26
-        targetSdk = 36
+        minSdk = 31
+        targetSdk = 37
         versionCode = 1
-        versionName = "4.12.0"
+        versionName = "4.12.1"
     }
 
     androidResources {
