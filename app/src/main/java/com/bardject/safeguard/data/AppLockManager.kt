@@ -2,7 +2,6 @@ package com.bardject.safeguard.data
 
 import android.content.Context
 import android.content.SharedPreferences
-import android.os.Build
 import android.os.SystemClock
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
@@ -281,7 +280,7 @@ object AppLockManager {
 
     private fun generateKey(strongBox: Boolean): SecretKey {
         val spec = KeyGenParameterSpec.Builder(KEY_ALIAS, KeyProperties.PURPOSE_SIGN).apply {
-            if (strongBox && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+            if (strongBox)
                 setIsStrongBoxBacked(true)
         }.build()
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_HMAC_SHA256, ANDROID_KEYSTORE)
@@ -318,7 +317,7 @@ object AppLockManager {
         val spec = KeyGenParameterSpec.Builder(VAULT_KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT).apply {
             setBlockModes(KeyProperties.BLOCK_MODE_GCM)
             setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-            if (strongBox && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P)
+            if (strongBox)
                 setIsStrongBoxBacked(true)
         }.build()
         val generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, ANDROID_KEYSTORE)
