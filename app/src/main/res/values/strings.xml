@@ -29,7 +29,7 @@
     <string name="overlay_warning_title">Display Over Other Apps is Disabled</string>
     <string name="overlay_warning_desc">Tap to allow this so that the app successfully blocks any loophole.\nA curtain will be displayed on your screen whenever accessibility services or device admin permissions get disabled.\nHit the help icon for more information.</string>
     <string name="add_protected_site_title">Add Blocked Site or Phrase</string>
-    <string name="add_site_hint">e.g. pornhub.com or keyword</string>
+    <string name="add_site_hint">e.g. google.com or keyword</string>
     <string name="btn_add_to_list">Add to List</string>
     <string name="btn_import">Import</string>
     <string name="desc_export_list">Export List</string>
