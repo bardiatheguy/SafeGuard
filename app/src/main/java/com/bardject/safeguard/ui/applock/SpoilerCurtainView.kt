@@ -111,15 +111,13 @@ class SpoilerCurtainView @JvmOverloads constructor(
         }
     }
 
-    override fun onTouchEvent(event: MotionEvent): Boolean {
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
         if (event.actionMasked == MotionEvent.ACTION_DOWN) {
             touchX = event.x
             touchY = event.y
         }
-        return super.onTouchEvent(event)
+        return super.dispatchTouchEvent(event)
     }
-
-    override fun performClick(): Boolean = super.performClick()
 
     override fun onDetachedFromWindow() {
         animator?.cancel()

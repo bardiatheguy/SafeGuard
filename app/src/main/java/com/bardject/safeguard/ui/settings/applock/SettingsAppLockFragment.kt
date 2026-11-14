@@ -323,6 +323,7 @@ class SettingsAppLockFragment : Fragment() {
         }
         }
         val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        @Suppress("UsePropertyAccessSyntax")
         clipboard.setPrimaryClip(clip)
         if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2)
             showToast(getString(R.string.toast_copied))

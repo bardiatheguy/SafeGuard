@@ -94,7 +94,7 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
                 if (newSites.isNotEmpty()) {
                     val updatedSet = _masterSites.value.toMutableSet().apply { addAll(newSites) }
                     saveSites(updatedSet)
-                    emitUiEvent(str(R.string.toast_import_success, newSites.size))
+                    emitUiEvent(plural(R.plurals.toast_import_success, newSites.size, newSites.size))
                 }
             }
             catch (_: Exception) {

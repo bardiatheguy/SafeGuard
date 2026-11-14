@@ -321,7 +321,10 @@
     <!-- TOAST MESSAGES -->
     <string name="toast_item_added">%1$s added.</string>
     <string name="toast_item_removed">%1$s removed.</string>
-    <string name="toast_import_success">Successfully imported %1$d new sites.</string>
+    <plurals name="toast_import_success">
+        <item quantity="one">Successfully imported %1$d new site.</item>
+        <item quantity="other">Successfully imported %1$d new sites.</item>
+    </plurals>
     <string name="toast_admin_granted">Admin permission granted.</string>
     <string name="toast_admin_enabled">Device Admin: Enabled</string>
     <string name="toast_added_to_permanent_list">%1$s added to PERMANENT blocklist.</string>

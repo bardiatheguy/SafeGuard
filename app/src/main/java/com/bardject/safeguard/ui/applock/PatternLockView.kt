@@ -103,7 +103,10 @@ class PatternLockView @JvmOverloads constructor(
         return true
     }
 
-    override fun performClick(): Boolean = super.performClick()
+    override fun performClick(): Boolean {
+        super.performClick()
+        return true
+    }
 
     override fun onDetachedFromWindow() {
         removeCallbacks(clearRunnable)

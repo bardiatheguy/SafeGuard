@@ -45,6 +45,7 @@ class BlocklistAdapter(
             holder.binding.ivCopy.setOnClickListener {
                 val ctx = it.context
                 val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                @Suppress("UsePropertyAccessSyntax")
                 clipboard.setPrimaryClip(ClipData.newPlainText("item", item))
                 if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
                     Toast.makeText(ctx, ctx.getString(R.string.toast_copied), Toast.LENGTH_SHORT).show()
