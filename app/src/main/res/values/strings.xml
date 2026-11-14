@@ -12,12 +12,14 @@
     <string name="btn_got_it">Got it</string>
     <string name="remove">Remove</string>
 
+
     <!-- BOTTOM NAVIGATION -->
     <string name="nav_websites">Websites</string>
     <string name="nav_apps">Apps</string>
     <string name="nav_locks">Locks</string>
     <string name="nav_history">Logs</string>
     <string name="nav_settings">Settings</string>
+
 
     <!-- TAB 1: WEBSITES -->
     <string name="system_active">SYSTEM ACTIVE</string>
@@ -37,6 +39,7 @@
     <string name="active_restricted_targets">Active Restricted Targets</string>
     <string name="desc_remove_item">Remove item</string>
 
+
     <!-- TAB 2: APPS -->
     <string name="help_master_app_title">Master App Blocker</string>
     <string name="help_target_app_title">Target App Package</string>
@@ -51,6 +54,7 @@
     <string name="app_blocker_status">App Blocker: %1$s</string>
     <string name="tab_temporary">Temporary</string>
     <string name="tab_permanent">Permanent</string>
+
 
     <!-- TAB 3: LOCKS & CONTROLS -->
     <string name="lock3_name">System Locks</string>
@@ -98,7 +102,6 @@
     <string name="custom_lock_duration_title">Set Lock Duration</string>
     <string name="btn_lock_custom">Lock App</string>
     <string name="dialog_msg_confirm_custom">Are you sure? You will not be able to open %1$s for:\n\n%2$s</string>
-    <string name="reason_custom_lock">Custom App Lock</string>
     <string name="dialog_title_remove_custom_lock">Remove Lock</string>
     <string name="dialog_msg_remove_custom_lock">Remove the \'%1$s\' lock?\nThis will also clear any active timer.</string>
     <string name="desc_remove_custom_lock">Remove custom lock</string>
@@ -110,6 +113,17 @@
     <string name="tab_history_desc">Past 24 hours of blocked activity.</string>
     <string name="tab_history_empty">No blocks recorded recently.</string>
     <string name="clear_his">Clear History</string>
+    <string name="log_reason_website">Website · matched “%1$s”</string>
+    <string name="log_reason_permanent_app">App · Permanent list</string>
+    <string name="log_reason_temporary_app">App · Temporary list</string>
+    <string name="log_reason_platform_lock">App · Platform lock</string>
+    <string name="log_reason_telegram_chat">App · Chat settings</string>
+    <string name="log_time_yesterday">Yesterday, %1$s</string>
+    <string name="log_detail_browser">Browser</string>
+    <string name="log_detail_package">Package</string>
+    <string name="log_detail_matched">Matched</string>
+    <string name="log_detail_text">Detected text</string>
+    <string name="log_detail_time">Time</string>
 
 
     <!-- TAB 5: SETTINGS -->
@@ -306,16 +320,6 @@
     <string name="guard_permission_overlay_title">Display Over Other Apps Disabled</string>
     <string name="guard_permission_overlay_desc">The app requires Display Over Other Apps to stay enabled while a settings lock is running. Re-enable it to continue.</string>
     <string name="guard_btn_open_overlay_permission">Re-enable Display Over Other Apps</string>
-
-
-    <!-- ENGINE LOGGING REASONS -->
-    <string name="log_blocked_telegram_chat">Blocked: Telegram Chat Settings</string>
-    <string name="log_blocked_keyword">Keyword: \'%1$s\' in %2$s</string>
-    <string name="reason_telegram_temp">Telegram (Temp Lock)</string>
-    <string name="reason_reddit_temp">Reddit (Temp Lock)</string>
-    <string name="reason_twitter_temp">Twitter/X (Temp Lock)</string>
-    <string name="reason_perm_app">Permanently Blocked App</string>
-    <string name="reason_temp_app">Blocked App (Active Mode)</string>
 
 
     <!-- TOAST MESSAGES -->

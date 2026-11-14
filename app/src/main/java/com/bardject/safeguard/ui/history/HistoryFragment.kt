@@ -13,7 +13,6 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentHistoryBinding
-import com.bardject.safeguard.ui.common.BlocklistAdapter
 import kotlinx.coroutines.launch
 
 class HistoryFragment : Fragment() {
@@ -21,7 +20,7 @@ class HistoryFragment : Fragment() {
     private var _binding: FragmentHistoryBinding? = null
     private val binding get() = _binding!!
     private val viewModel: HistoryViewModel by viewModels()
-    private lateinit var historyAdapter: BlocklistAdapter
+    private lateinit var historyAdapter: HistoryAdapter
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentHistoryBinding.inflate(inflater, container, false)
@@ -31,7 +30,7 @@ class HistoryFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        historyAdapter = BlocklistAdapter(isRemovalAllowed = false, isCopyAllowed = false)
+        historyAdapter = HistoryAdapter()
 
         binding.rvHistory.layoutManager = LinearLayoutManager(requireContext())
         binding.rvHistory.adapter = historyAdapter

@@ -7,5 +7,9 @@ import androidx.room.PrimaryKey
 data class HistoryLog(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val timestamp: Long,
-    val action: String
+    val type: Int,
+    val target: String,
+    val packageName: String,
+    val detail: String = "",
+    val sourceText: String = ""
 )

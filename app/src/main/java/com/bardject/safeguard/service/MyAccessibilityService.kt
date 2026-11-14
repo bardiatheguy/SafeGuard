@@ -13,6 +13,7 @@ import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.widget.Toast
 import androidx.core.content.edit
+import androidx.core.net.toUri
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.database.AppDatabase
@@ -20,6 +21,7 @@ import com.bardject.safeguard.database.HistoryLog
 import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.ui.common.blockerPrefs
 import com.bardject.safeguard.ui.common.getReadableAppName
+import com.bardject.safeguard.ui.history.LogType
 import com.bardject.safeguard.ui.locks.CustomLock
 import com.bardject.safeguard.ui.warning.WarningActivity
 import kotlinx.coroutines.CoroutineScope
@@ -30,12 +32,11 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
-import java.text.SimpleDateFormat
 import java.util.ArrayDeque
-import java.util.Date
 import java.util.Locale
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 @SuppressLint("AccessibilityPolicy")
 class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnSharedPreferenceChangeListener {
@@ -63,7 +64,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private lateinit var adminComponent: ComponentName
     private val nodeQueue = ArrayDeque<AccessibilityNodeInfo>(32)
     private val foundClueSet = mutableSetOf<String>()
-    private val dateFormat = SimpleDateFormat(Constants.System.DATE_FORMAT_HISTORY, Locale.getDefault())
     private val historyDao by lazy { AppDatabase.getDatabase(applicationContext).historyDao() }
     private val customPlatformLockEndTimes = mutableMapOf<String, Long>()
     private val customPlatformLockNames = mutableMapOf<String, String>()
@@ -74,6 +74,9 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     private val learnedBrowsers = mutableSetOf<String>()
     private var urlFieldCacheResetAt = 0L
     private val urlFieldCacheMaxAgeMillis = 15.days.inWholeMilliseconds
+    private val duplicateLogWindowMillis = 3.seconds.inWholeMilliseconds
+    private var lastLogKey = ""
+    private var lastLogTime = 0L
     private data class UrlBarResult(val text: String, val viewId: String?)
 
     override fun onCreate() {
@@ -211,29 +214,21 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
             return false
 
         val currentTime = System.currentTimeMillis()
-        val reason = when {
-            packageName == Constants.Packages.TELEGRAM && telegramBlockEndTime > currentTime -> R.string.reason_telegram_temp
-            packageName == Constants.Packages.REDDIT && redditBlockEndTime > currentTime -> R.string.reason_reddit_temp
-            (packageName == Constants.Packages.TWITTER || packageName == Constants.Packages.X_APP) && twitterBlockEndTime > currentTime -> R.string.reason_twitter_temp
-            customPermBlockedApps.contains(packageName) -> R.string.reason_perm_app
-            isAppBlockerActive && customTempBlockedApps.contains(packageName) -> R.string.reason_temp_app
-            (customPlatformLockEndTimes[packageName] ?: 0L) > currentTime -> R.string.reason_custom_lock
+        val type = when {
+            packageName == Constants.Packages.TELEGRAM && telegramBlockEndTime > currentTime -> LogType.PLATFORM_LOCK
+            packageName == Constants.Packages.REDDIT && redditBlockEndTime > currentTime -> LogType.PLATFORM_LOCK
+            (packageName == Constants.Packages.TWITTER || packageName == Constants.Packages.X_APP) && twitterBlockEndTime > currentTime -> LogType.PLATFORM_LOCK
+            customPermBlockedApps.contains(packageName) -> LogType.PERMANENT_APP
+            isAppBlockerActive && customTempBlockedApps.contains(packageName) -> LogType.TEMPORARY_APP
+            (customPlatformLockEndTimes[packageName] ?: 0L) > currentTime -> LogType.PLATFORM_LOCK
             else -> null
         }
 
-        if (reason == null)
+        if (type == null)
             return false
 
-        val finalLogMessage = if (reason == R.string.reason_custom_lock) {
-            val customName = customPlatformLockNames[packageName] ?: packageName
-            "${getString(reason)}: $customName"
-        }
-        else {
-            val readableAppName = getReadableAppName(packageName)
-            "${getString(reason)}: $readableAppName"
-        }
-
-        blockAction(finalLogMessage)
+        val appName = customPlatformLockNames[packageName] ?: getReadableAppName(packageName)
+        blockAction(type, appName, packageName)
         return true
     }
 
@@ -241,7 +236,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         if (packageName == Constants.Packages.TELEGRAM && isTelegramChatSettingsBlocked) {
             if (isOnTelegramChatSettingsPage(rootNode)) {
                 Toast.makeText(this, getString(R.string.toast_chat_settings_blocked), Toast.LENGTH_SHORT).show()
-                addToHistory(getString(R.string.log_blocked_telegram_chat))
+                addToHistory(LogType.TELEGRAM_CHAT, getReadableAppName(packageName), packageName)
                 performGlobalAction(GLOBAL_ACTION_BACK)
                 return
             }
@@ -252,8 +247,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         urlResult?.let { checkForBannedWords(it.text, packageName, it.viewId) }
     }
 
-    private fun blockAction(reason: String) {
-        addToHistory(reason)
+    private fun blockAction(type: LogType, target: String, packageName: String) {
+        addToHistory(type, target, packageName)
         launchWarningScreen(isAppBlock = true)
     }
 
@@ -265,7 +260,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
         for (site in masterBlockedSites) {
             if (site.isNotBlank() && lowerText.contains(site)) {
-                addToHistory(getString(R.string.log_blocked_keyword, site, url))
+                addToHistory(LogType.WEBSITE, extractLogTarget(url), packageName, site, url.trim().take(200))
                 launchWarningScreen(packageName)
                 return true
             }
@@ -468,12 +463,37 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         evaluateForegroundState(packageName, rootNode, isPaused = false)
     }
 
-    private fun addToHistory(detectedItem: String) {
+    private fun addToHistory(type: LogType, target: String, packageName: String, detail: String = "", sourceText: String = "") {
         val timestamp = System.currentTimeMillis()
-        val entry = "${dateFormat.format(Date(timestamp))} - $detectedItem"
+        val key = "${type.ordinal}|$target|$detail"
+        val isRepeat = key == lastLogKey && timestamp - lastLogTime < duplicateLogWindowMillis
+        lastLogKey = key
+        lastLogTime = timestamp
+        if (isRepeat)
+            return
+
         serviceScope.launch(Dispatchers.IO) {
-            historyDao.insertLog(HistoryLog(timestamp = timestamp, action = entry))
+            historyDao.insertLog(
+                HistoryLog(
+                    timestamp = timestamp,
+                    type = type.ordinal,
+                    target = target,
+                    packageName = packageName,
+                    detail = detail,
+                    sourceText = sourceText
+                )
+            )
         }
+    }
+
+    private fun extractLogTarget(text: String): String {
+        val trimmed = text.trim()
+        val withScheme = if (trimmed.startsWith("http://") || trimmed.startsWith("https://"))
+            trimmed
+        else
+            "https://$trimmed"
+        val host = withScheme.toUri().host?.removePrefix("www.")
+        return (host ?: trimmed).take(60)
     }
 
     private fun launchWarningScreen(browserPackage: String? = null, isAppBlock: Boolean = false) {
