@@ -1,19 +1,31 @@
 <resources>
 
-    <!-- APP BASICS & GLOBALS -->
+    <!-- ===================================================================== -->
+    <!-- APP BASICS & GLOBALS                                                  -->
+    <!-- ===================================================================== -->
     <string name="app_name" translatable="false">SafeGuard</string>
+
     <string name="status_on">ON</string>
     <string name="status_off">OFF</string>
+
     <string name="enable">Enable</string>
     <string name="disable">Disable</string>
     <string name="cancel">Cancel</string>
     <string name="btn_cancel">Cancel</string>
+    <string name="btn_confirm">Confirm</string>
+    <string name="btn_change">Change</string>
     <string name="close">Close</string>
     <string name="btn_got_it">Got it</string>
     <string name="remove">Remove</string>
 
+    <string name="desc_back">Back</string>
+    <string name="desc_copy_item">Copy item</string>
+    <string name="help_btn_contentdesc">Help Button</string>
 
-    <!-- BOTTOM NAVIGATION -->
+
+    <!-- ===================================================================== -->
+    <!-- BOTTOM NAVIGATION                                                     -->
+    <!-- ===================================================================== -->
     <string name="nav_websites">Websites</string>
     <string name="nav_apps">Apps</string>
     <string name="nav_locks">Locks</string>
@@ -21,7 +33,10 @@
     <string name="nav_settings">Settings</string>
 
 
-    <!-- TAB 1: WEBSITES -->
+    <!-- ===================================================================== -->
+    <!-- TAB 1: WEBSITES                                                       -->
+    <!-- ===================================================================== -->
+    <!-- System Status & Permission Warnings -->
     <string name="system_active">SYSTEM ACTIVE</string>
     <string name="system_inactive">INACTIVE</string>
     <string name="accessibility_warning_title">Accessibility Service is Disabled</string>
@@ -30,6 +45,8 @@
     <string name="battery_warning_desc">Tap to ignore battery optimizations so the blocker doesn’t get killed.</string>
     <string name="overlay_warning_title">Display Over Other Apps is Disabled</string>
     <string name="overlay_warning_desc">Tap to allow this so that the app successfully blocks any loophole.\nA curtain will be displayed on your screen whenever accessibility services or device admin permissions get disabled.\nHit the help icon for more information.</string>
+
+    <!-- Blocked Sites & Keywords List -->
     <string name="add_protected_site_title">Add Blocked Site or Phrase</string>
     <string name="add_site_hint">e.g. google.com or keyword</string>
     <string name="btn_add_to_list">Add to List</string>
@@ -40,32 +57,40 @@
     <string name="desc_remove_item">Remove item</string>
 
 
-    <!-- TAB 2: APPS -->
-    <string name="help_master_app_title">Master App Blocker</string>
-    <string name="help_target_app_title">Target App Package</string>
+    <!-- ===================================================================== -->
+    <!-- TAB 2: APPS                                                           -->
+    <!-- ===================================================================== -->
     <string name="tab2_name">App Blocklist</string>
     <string name="lock2_name">App Blocker</string>
     <string name="lock2_desc">Enforces all temporary app restrictions.</string>
+    <string name="app_blocker">App Blocker: OFF</string>
+    <string name="app_blocker_status">App Blocker: %1$s</string>
+
     <string name="lock2_header">Target App Package</string>
     <string name="package_name">Enter app’s package name</string>
     <string name="perm_block">Block Permanently (Cannot be undone)</string>
     <string name="add_app">Add App to Blocklist</string>
-    <string name="app_blocker">App Blocker: OFF</string>
-    <string name="app_blocker_status">App Blocker: %1$s</string>
     <string name="tab_temporary">Temporary</string>
     <string name="tab_permanent">Permanent</string>
 
 
-    <!-- TAB 3: LOCKS & CONTROLS -->
+    <!-- ===================================================================== -->
+    <!-- TAB 3: LOCKS & CONTROLS                                               -->
+    <!-- ===================================================================== -->
     <string name="lock3_name">System Locks</string>
+
+    <!-- Temporary Bypass -->
     <string name="btn_pause_name">Temporary Bypass</string>
     <string name="btn_pause_detection">Pause Detection (%1$ds)</string>
     <string name="btn_pause_detection_counting">Paused (%1$d s)</string>
 
+    <!-- Device Security -->
     <string name="category1_locks">Device Security</string>
     <string name="uninstall_lock">Uninstall Lock: OFF</string>
     <string name="uninstall_lock_status">Uninstall Lock: %1$s</string>
+    <string name="admin_explanation">Enabling this lock will prevent the app from being uninstalled.</string>
 
+    <!-- Configuration Locks -->
     <string name="category2_locks">Configuration Locks</string>
     <string name="list_lock">List Lock: OFF</string>
     <string name="list_lock_en">Start Timer</string>
@@ -73,6 +98,7 @@
     <string name="setting_lock">Settings Lock: OFF</string>
     <string name="settings_lock_status">Settings Lock: %1$s</string>
 
+    <!-- Platform Specific Locks -->
     <string name="category3_locks">Platform Specific</string>
     <string name="telegram_chat">Telegram Chat Page Block: OFF</string>
     <string name="telegram_blocker_status">Telegram Chat Page Block: %1$s</string>
@@ -83,10 +109,8 @@
 
     <string name="telegram_app_block">Telegram App Lock: OFF</string>
     <string name="telegram_app_lock_status">Telegram App Lock: %1$s</string>
-
     <string name="reddit_app_block">Reddit App Lock: OFF</string>
     <string name="reddit_app_lock_status">Reddit App Lock: %1$s</string>
-
     <string name="twitter_app_block">Twitter/X App Lock: OFF</string>
     <string name="twitter_app_lock_status">Twitter/X App Lock: %1$s</string>
 
@@ -107,18 +131,49 @@
     <string name="desc_remove_custom_lock">Remove custom lock</string>
     <string name="fmt_custom_lock_status">%1$s: %2$s</string>
 
+    <!-- Lock Time Picker & Confirmation Dialogs -->
+    <string name="setting_lock_duration">Set Settings Lock Duration</string>
+    <string name="list_lock_duration">Set List Lock Duration</string>
+    <string name="telegram_lock_duration">Set Telegram Lock Duration</string>
+    <string name="reddit_lock_duration">Set Reddit Lock Duration</string>
+    <string name="twitter_lock_duration">Set Twitter/X Lock Duration</string>
 
-    <!-- TAB 4: HISTORY -->
+    <string name="btn_lock_settings">Lock Settings</string>
+    <string name="btn_lock_list">Lock List</string>
+    <string name="btn_lock_telegram">Lock Telegram</string>
+    <string name="btn_lock_reddit">Lock Reddit</string>
+    <string name="btn_lock_twitter">Lock Twitter</string>
+
+    <string name="fmt_lock_duration">Lock Duration: %1$dd %2$dh %3$dm</string>
+    <string name="days">Days</string>
+    <string name="hours">Hours</string>
+    <string name="mins">Minutes</string>
+    <string name="secs">Seconds</string>
+    <string name="total_hour">Total: 0 hours</string>
+
+    <string name="dialog_title_confirm">Confirm Lock</string>
+    <string name="dialog_msg_confirm">Are you sure? You will not be able to change settings for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_list">Are you sure? You will not be able to remove items from your blocklists for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_telegram">Are you sure? You will not be able to open Telegram for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_reddit">Are you sure? You will not be able to open Reddit for:\n\n%1$s</string>
+    <string name="dialog_msg_confirm_twitter">Are you sure? You will not be able to open Twitter/X for:\n\n%1$s</string>
+
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: LOGS (HISTORY)                                                 -->
+    <!-- ===================================================================== -->
     <string name="tab_history_title">Action Logs</string>
     <string name="tab_history_desc">Past 24 hours of blocked activity.</string>
     <string name="tab_history_empty">No blocks recorded recently.</string>
     <string name="clear_his">Clear History</string>
+
     <string name="log_reason_website">Website · matched “%1$s”</string>
     <string name="log_reason_permanent_app">App · Permanent list</string>
     <string name="log_reason_temporary_app">App · Temporary list</string>
     <string name="log_reason_platform_lock">App · Platform lock</string>
     <string name="log_reason_telegram_chat">App · Chat settings</string>
     <string name="log_time_yesterday">Yesterday, %1$s</string>
+
     <string name="log_detail_browser">Browser</string>
     <string name="log_detail_package">Package</string>
     <string name="log_detail_matched">Matched</string>
@@ -126,7 +181,10 @@
     <string name="log_detail_time">Time</string>
 
 
-    <!-- TAB 5: SETTINGS -->
+    <!-- ===================================================================== -->
+    <!-- TAB 5: SETTINGS                                                       -->
+    <!-- ===================================================================== -->
+    <!-- Settings Categories -->
     <string name="settings_title">App Settings</string>
     <string name="category_appearance">Appearance</string>
     <string name="category_appearance_desc">Theme, Language</string>
@@ -139,9 +197,8 @@
     <string name="category_about">About</string>
     <string name="category_about_desc">About Us</string>
 
-    <!-- APPEARANCE -->
+    <!-- Appearance -->
     <string name="setting_theme_mode">Theme</string>
-    <string name="desc_back">Back</string>
     <string-array name="theme_mode_options">
         <item>System Default</item>
         <item>Dark Mode</item>
@@ -153,7 +210,7 @@
         <item>English</item>
     </string-array>
 
-    <!-- APP LOCK -->
+    <!-- App Lock: Method & Prompt -->
     <string name="setting_app_lock_method">Lock Method</string>
     <string name="setting_app_lock_method_desc">Asks for a PIN, password or pattern whenever the app is opened.</string>
     <string-array name="app_lock_type_options">
@@ -163,12 +220,6 @@
         <item>Pattern</item>
     </string-array>
     <string name="btn_change_app_lock">Change %1$s</string>
-    <string name="setting_biometric">Biometric Unlock</string>
-    <string name="setting_biometric_desc">Open the app with your fingerprint or face. A PIN, password or pattern has to be set first.</string>
-    <string name="biometric_status">Biometric Unlock: %1$s</string>
-    <string name="biometric_prompt_title">Unlock SafeGuard</string>
-    <string name="btn_use_biometrics">Use Biometrics</string>
-    <string name="btn_confirm">Confirm</string>
     <string name="desc_pattern_lock">Pattern lock</string>
     <string name="app_lock_enter">Enter %1$s</string>
     <string name="app_lock_set">Set %1$s</string>
@@ -179,37 +230,26 @@
     <string name="error_app_lock_wrong">Wrong %1$s.</string>
     <string name="error_app_lock_mismatch">Entries don’t match. Try again.</string>
     <string name="error_app_lock_cooldown">Too many attempts. Try again in %1$s.</string>
+    <string name="btn_forgot_credential">Forgot %1$s?</string>
+    <string name="btn_back_to_lock">Back</string>
+    <string name="app_lock_recovery_title">Enter recovery key</string>
+    <string name="app_lock_recovery_hint">Use any one of your 5 recovery keys. It removes the app lock.</string>
+    <string name="error_recovery_key_wrong">Wrong recovery key.</string>
+
+    <!-- App Lock: Biometrics -->
+    <string name="setting_biometric">Biometric Unlock</string>
+    <string name="setting_biometric_desc">Open the app with your fingerprint or face. A PIN, password or pattern has to be set first.</string>
+    <string name="biometric_status">Biometric Unlock: %1$s</string>
+    <string name="biometric_prompt_title">Unlock SafeGuard</string>
+    <string name="btn_use_biometrics">Use Biometrics</string>
+
+    <!-- App Lock: Security & Delay -->
     <string name="setting_screenshot_block">Block Screenshots</string>
     <string name="setting_screenshot_block_desc">Stops screenshots and screen recording on every screen of the app, and hides the app in the recent apps preview.</string>
     <string name="screenshot_block_status">Block Screenshots: %1$s</string>
     <string name="setting_auto_unlock">Auto Unlock</string>
     <string name="setting_auto_unlock_desc">Opens the app the moment you type the right PIN or password, without pressing Confirm.</string>
     <string name="auto_unlock_status">Auto Unlock: %1$s</string>
-    <string name="btn_forgot_credential">Forgot %1$s?</string>
-    <string name="btn_back_to_lock">Back</string>
-    <string name="app_lock_recovery_title">Enter recovery key</string>
-    <string name="app_lock_recovery_hint">Use any one of your 5 recovery keys. It removes the app lock.</string>
-    <string name="error_recovery_key_wrong">Wrong recovery key.</string>
-    <string name="toast_app_lock_recovered">Recovery key accepted. App lock removed.</string>
-    <string name="setting_recovery_keys">Recovery Keys</string>
-    <string name="setting_recovery_keys_desc">If you forget your PIN, password or pattern, any one of these keys removes the app lock. Keep them somewhere safe. Tap the dust to reveal them.</string>
-    <string name="recovery_keys_empty">No recovery keys yet. Generate a new set below.</string>
-    <string name="btn_copy_keys">Copy</string>
-    <string name="btn_save_keys">Save as TXT</string>
-    <string name="btn_new_keys">Generate New Keys</string>
-    <string name="recovery_file_header">SafeGuard recovery keys\nAny one of these keys removes the app lock. Keep this file somewhere safe.</string>
-    <string name="toast_recovery_keys_saved">Recovery keys saved.</string>
-    <string name="toast_recovery_keys_regenerated">New recovery keys generated. The old ones no longer work.</string>
-    <string name="setting_auto_remove">Auto Remove Lock</string>
-    <string name="setting_auto_remove_desc">Removes the app lock automatically when the timer ends and deletes the recovery keys. Choose at least 1 hour. While this is off, the lock stays until you remove it yourself.</string>
-    <string name="auto_remove_status_off">Auto Remove: OFF</string>
-    <string name="auto_remove_status_on">Auto Remove: ON (%1$dd %2$dh left)</string>
-    <string name="dialog_title_auto_remove">Auto Remove Lock</string>
-    <string name="dialog_msg_auto_remove">When the timer ends, the app lock is removed and the recovery keys are deleted. You will have to set a new lock yourself.</string>
-    <string name="fmt_auto_remove_duration">Lock removed in: %1$dd %2$dh</string>
-    <string name="btn_start_timer">Start Timer</string>
-    <string name="toast_auto_remove_min">Choose at least 1 hour.</string>
-    <string name="toast_auto_remove_started">Timer started.</string>
     <string name="setting_lock_delay">Lock Delay</string>
     <string name="setting_lock_delay_desc">How long the app can stay in the background before it asks for your PIN, password or pattern again. Immediately locks it as soon as you leave.</string>
     <string name="lock_delay_status">Lock Delay: %1$s</string>
@@ -218,9 +258,27 @@
     <string name="dialog_title_lock_delay">Lock Delay</string>
     <string name="dialog_msg_lock_delay">Choose how long the app can stay in the background before it locks again. 0h 0m locks it as soon as you leave.</string>
     <string name="btn_save_delay">Save</string>
-    <string name="btn_change">Change</string>
 
-    <!-- DATA MANAGEMENT -->
+    <!-- App Lock: Recovery Keys -->
+    <string name="setting_recovery_keys">Recovery Keys</string>
+    <string name="setting_recovery_keys_desc">If you forget your PIN, password or pattern, any one of these keys removes the app lock. Keep them somewhere safe. Tap the dust to reveal them.</string>
+    <string name="recovery_keys_empty">No recovery keys yet. Generate a new set below.</string>
+    <string name="btn_copy_keys">Copy</string>
+    <string name="btn_save_keys">Save as TXT</string>
+    <string name="btn_new_keys">Generate New Keys</string>
+    <string name="recovery_file_header">SafeGuard recovery keys\nAny one of these keys removes the app lock. Keep this file somewhere safe.</string>
+
+    <!-- App Lock: Auto Remove -->
+    <string name="setting_auto_remove">Auto Remove Lock</string>
+    <string name="setting_auto_remove_desc">Removes the app lock automatically when the timer ends and deletes the recovery keys. Choose at least 1 hour. While this is off, the lock stays until you remove it yourself.</string>
+    <string name="auto_remove_status_off">Auto Remove: OFF</string>
+    <string name="auto_remove_status_on">Auto Remove: ON (%1$dd %2$dh left)</string>
+    <string name="dialog_title_auto_remove">Auto Remove Lock</string>
+    <string name="dialog_msg_auto_remove">When the timer ends, the app lock is removed and the recovery keys are deleted. You will have to set a new lock yourself.</string>
+    <string name="fmt_auto_remove_duration">Lock removed in: %1$dd %2$dh</string>
+    <string name="btn_start_timer">Start Timer</string>
+
+    <!-- Data Management (Backup & Restore) -->
     <string name="backup_card_title">Backup Data</string>
     <string name="backup_card_desc">Exports your blocked sites, app blocklist, custom locks, removed default locks, blocking defaults and theme to a JSON file.</string>
     <string name="btn_export_backup">Export Backup</string>
@@ -230,30 +288,45 @@
     <string name="dialog_title_restore">Restore Backup</string>
     <string name="dialog_msg_restore">This will overwrite all your current blocked sites, app lists, custom locks and settings with the contents of the backup file.\nApps on the permanent list stay blocked, and custom locks with a running timer are kept.\nThis action cannot be undone.\nAre you sure you want to proceed?</string>
 
-    <!-- BLOCKING DEFAULTS -->
+    <!-- Blocking Defaults -->
     <string name="setting_default_timer">Default Timer Duration</string>
     <string name="setting_default_timer_desc">Pre-selects this duration whenever a lock timer is opened.</string>
     <string name="btn_save_default">Save Default</string>
-
     <string name="setting_block_message">Custom Block Message</string>
     <string name="setting_block_message_desc">Replaces the warning text shown when a site or app is blocked. Leave empty to use the default.</string>
     <string name="block_message_hint">e.g. Stay focused!</string>
     <string name="btn_save_message">Save Message</string>
-
     <string name="setting_bypass_duration">Temporary Bypass Duration</string>
     <string name="setting_bypass_duration_desc">Sets how long the Pause Detection button in the Locks tab bypasses blocks. Choose between 5 and 30 seconds. This cannot be changed while List Lock is active.</string>
     <string name="btn_save_bypass">Save Duration</string>
 
 
-    <!-- HELP DIALOG MESSAGES -->
+    <!-- ===================================================================== -->
+    <!-- APP PICKER                                                            -->
+    <!-- ===================================================================== -->
+    <string name="app_picker_title">Choose App</string>
+    <string name="app_picker_search_hint">Search apps…</string>
+    <string name="app_picker_empty">No apps found.</string>
+    <string name="desc_pick_app">Pick from installed apps</string>
+
+
+    <!-- ===================================================================== -->
+    <!-- HELP DIALOGS                                                          -->
+    <!-- ===================================================================== -->
+    <!-- Help Dialog Titles -->
+    <string name="help_master_app_title">Master App Blocker</string>
+    <string name="help_target_app_title">Target App Package</string>
     <string name="help_temp_bypass">Temporary Bypass</string>
     <string name="help_uninstall_lock">Uninstall Lock</string>
     <string name="help_list_lock">List Lock</string>
     <string name="help_settings_lock">Settings Lock</string>
     <string name="help_telegram_chat">Telegram Chat Block</string>
     <string name="help_platform_specific">Platform Specific Locks</string>
+
+    <!-- Help Dialog Messages -->
     <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.</string>
     <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\n The app has minimal battery usage, and it’s in a sleeping state most of the time.</string>
+    <string name="help_msg_overlay">\nThis permission lets the app cover your screen if the accessibility service or device admin permission gets turned off while the settings lock is active. The screen only goes away when you click the button on it and re-enable the respective permission.\nIf you turn this permission off while the settings lock is active, the same screen appears until you turn it back on.\nWithout it, the app can\'t cover the screen when the accessibility service gets turned off.</string>
     <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
     <string name="help_msg_master_app">This lock will stop you from opening certain apps you want blocked. You can block them temporarily or permanently. If the "Block Permanently" toggle is off, the app will be added to the Temporary list and will only be blocked if the lock is active. You can also remove them from the list whenever you want, except for when the List Lock is active.\nIf you hit the "Block Permanently" toggle and turn it on, the app will be added to the Permanent list and will be blocked even if the blocker is disabled. BE CAREFUL AS YOU CANNOT REMOVE APPS FROM THE PERMANENT LIST.</string>
     <string name="help_msg_target_app">Type the exact package name of the app you want to block (e.g., com.instagram.android), or tap the search icon to pick it from your installed apps.\nApps without a launcher icon don’t show up in the list, so their package name has to be typed in manually. You can find those app’s package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from Google Play Store.</a></string>
@@ -262,125 +335,115 @@
     <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won’t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
     <string name="help_msg_settings_lock">When active, this lock keeps the app\'s accessibility service, device admin (if Uninstall Lock is active) and Display Over Other Apps permissions enabled until the timer runs out.\nYou can still open those pages in settings, but if you turn one off, a screen covers your display until you turn it back on. Permissions that were never enabled are not enforced.\nThis lock cannot be bypassed by the Temporary Bypass button.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
     <string name="help_msg_telegram_chat">This lock exists because of telegram’s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app’s detection scope.\nFor the best protection, we recommend turning off telegram’s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
-    <string name="help_msg_overlay">\nThis permission lets the app cover your screen if the accessibility service or device admin permission gets turned off while the settings lock is active. The screen only goes away when you click the button on it and re-enable the respective permission.\nIf you turn this permission off while the settings lock is active, the same screen appears until you turn it back on.\nWithout it, the app can\'t cover the screen when the accessibility service gets turned off.</string>
     <string name="help_msg_platform_specific">These locks completely block specific apps from opening until their timer runs out.\nIf you want to block a custom app, use the \"Add Custom Platform Lock\" button at the bottom to create locks for any other app using its package name. You can remove any of these locks whenever its timer isn’t running.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
-    <string name="help_btn_contentdesc">Help Button</string>
 
 
-    <!-- CLIPBOARD -->
-    <string name="desc_copy_item">Copy item</string>
-
-
-    <!-- TIME PICKER & LOCK SCREENS -->
-    <string name="setting_lock_duration">Set Settings Lock Duration</string>
-    <string name="list_lock_duration">Set List Lock Duration</string>
-    <string name="telegram_lock_duration">Set Telegram Lock Duration</string>
-    <string name="reddit_lock_duration">Set Reddit Lock Duration</string>
-    <string name="twitter_lock_duration">Set Twitter/X Lock Duration</string>
-    <string name="btn_lock_settings">Lock Settings</string>
-    <string name="btn_lock_list">Lock List</string>
-    <string name="btn_lock_telegram">Lock Telegram</string>
-    <string name="btn_lock_reddit">Lock Reddit</string>
-    <string name="btn_lock_twitter">Lock Twitter</string>
-    <string name="fmt_lock_duration">Lock Duration: %1$dd %2$dh %3$dm</string>
-    <string name="days">Days</string>
-    <string name="hours">Hours</string>
-    <string name="mins">Minutes</string>
-    <string name="secs">Seconds</string>
-    <string name="total_hour">Total: 0 hours</string>
-    <string name="dialog_title_confirm">Confirm Lock</string>
-    <string name="dialog_msg_confirm">Are you sure? You will not be able to change settings for:\n\n%1$s</string>
-    <string name="dialog_msg_confirm_list">Are you sure? You will not be able to remove items from your blocklists for:\n\n%1$s</string>
-    <string name="dialog_msg_confirm_telegram">Are you sure? You will not be able to open Telegram for:\n\n%1$s</string>
-    <string name="dialog_msg_confirm_reddit">Are you sure? You will not be able to open Reddit for:\n\n%1$s</string>
-    <string name="dialog_msg_confirm_twitter">Are you sure? You will not be able to open Twitter/X for:\n\n%1$s</string>
-    <string name="admin_explanation">Enabling this lock will prevent the app from being uninstalled.</string>
-
-
-    <!-- APP PICKER -->
-    <string name="app_picker_title">Choose App</string>
-    <string name="app_picker_search_hint">Search apps…</string>
-    <string name="app_picker_empty">No apps found.</string>
-    <string name="desc_pick_app">Pick from installed apps</string>
-
-
-    <!-- RED WARNING SCREEN -->
+    <!-- ===================================================================== -->
+    <!-- BLOCKING SCREENS, OVERLAYS & NOTIFICATIONS                            -->
+    <!-- ===================================================================== -->
+    <!-- Red Warning Screen -->
     <string name="warning_blocked_title">ACCESS TO THIS WEBSITE IS BLOCKED!\nDO NOT LOSE</string>
-    <string name="warning_close">You may close in %1$ds</string>
     <string name="warning_app_blocked_title">ACCESS TO THIS APP IS BLOCKED!\nDO NOT LOSE</string>
+    <string name="warning_close">You may close in %1$ds</string>
 
-
-    <!-- OVERLAY WARNING SCREEN -->
+    <!-- Guard Overlays -->
     <string name="guard_overlay_title">Accessibility Service Disabled</string>
     <string name="guard_overlay_desc">The app requires the accessibility service to stay enabled. Re-enable it to continue.</string>
     <string name="guard_btn_open_accessibility">Open Accessibility Settings</string>
     <string name="guard_admin_overlay_title">Device Admin Disabled</string>
-    <string name="guard_btn_open_admin">Re-enable Device Admin</string>
     <string name="guard_admin_overlay_desc">Uninstall protection requires device admin to stay enabled. Re-enable it to continue.</string>
+    <string name="guard_btn_open_admin">Re-enable Device Admin</string>
     <string name="guard_permission_overlay_title">Display Over Other Apps Disabled</string>
     <string name="guard_permission_overlay_desc">The app requires Display Over Other Apps to stay enabled while a settings lock is running. Re-enable it to continue.</string>
     <string name="guard_btn_open_overlay_permission">Re-enable Display Over Other Apps</string>
 
+    <!-- Foreground Guard Notification -->
+    <string name="guard_notification_channel">Protection Guard</string>
+    <string name="guard_notification_title">Monitoring accessibility protection</string>
 
-    <!-- TOAST MESSAGES -->
+
+    <!-- ===================================================================== -->
+    <!-- TOAST MESSAGES                                                        -->
+    <!-- ===================================================================== -->
+    <!-- General & Clipboard -->
     <string name="toast_item_added">%1$s added.</string>
     <string name="toast_item_removed">%1$s removed.</string>
+    <string name="toast_copied">Copied</string>
+
+    <!-- Websites & Import/Export -->
     <plurals name="toast_import_success">
         <item quantity="one">Successfully imported %1$d new site.</item>
         <item quantity="other">Successfully imported %1$d new sites.</item>
     </plurals>
-    <string name="toast_admin_granted">Admin permission granted.</string>
-    <string name="toast_admin_enabled">Device Admin: Enabled</string>
-    <string name="toast_added_to_permanent_list">%1$s added to PERMANENT blocklist.</string>
-    <string name="toast_added_to_temporary_list">%1$s added to TEMPORARY blocklist.</string>
-    <string name="toast_settings_locked">Settings Locked!</string>
-    <string name="toast_list_locked">List Locked!</string>
-    <string name="toast_telegram_app_locked">Telegram Locked!</string>
-    <string name="toast_reddit_app_locked">Reddit Locked!</string>
-    <string name="toast_twitter_app_locked">Twitter/X Locked!</string>
-    <string name="toast_detection_reenabled">Detection Re-enabled</string>
-    <string name="toast_list_saved">List saved to Documents!</string>
-    <string name="toast_history_cleared">History cleared.</string>
-    <string name="toast_cannot_remove_locked">Cannot remove sites while list is locked.</string>
-    <string name="toast_timer_running">Timer is already running.</string>
-    <string name="toast_settings_lock_active">Settings lock is already active.</string>
-    <string name="toast_telegram_locked">Telegram is already locked.</string>
-    <string name="toast_reddit_locked">Reddit is already locked.</string>
-    <string name="toast_twitter_locked">Twitter/X is already locked.</string>
     <string name="toast_import_failed">Failed to read file.</string>
-    <string name="toast_admin_denied">Admin permission denied.</string>
-    <string name="toast_admin_disabled">Device Admin: Disabled</string>
-    <string name="toast_package_name_empty">Package name cannot be empty.</string>
-    <string name="toast_already_on_permanent_list">%1$s is already on a permanent list.</string>
-    <string name="toast_already_on_temporary_list">%1$s is already on a temporary list.</string>
     <string name="toast_enter_website">Please enter a website.</string>
     <string name="toast_site_exists">This site is already on the list!</string>
-    <string name="toast_select_duration">Please select a duration greater than 0.</string>
+    <string name="toast_list_saved">List saved to Documents!</string>
     <string name="toast_save_failed">Failed to save</string>
-    <string name="toast_chat_settings_blocked">Chat Settings are blocked.</string>
     <string name="toast_browser_error">Error: Could not identify browser.</string>
-    <string name="toast_cannot_go_back">You must wait.</string>
+
+    <!-- Apps & Blocklists -->
+    <string name="toast_package_name_empty">Package name cannot be empty.</string>
+    <string name="toast_added_to_permanent_list">%1$s added to PERMANENT blocklist.</string>
+    <string name="toast_added_to_temporary_list">%1$s added to TEMPORARY blocklist.</string>
+    <string name="toast_already_on_permanent_list">%1$s is already on a permanent list.</string>
+    <string name="toast_already_on_temporary_list">%1$s is already on a temporary list.</string>
+
+    <!-- Locks, Timers & Bypass -->
+    <string name="toast_select_duration">Please select a duration greater than 0.</string>
+    <string name="toast_timer_running">Timer is already running.</string>
+    <string name="toast_settings_locked">Settings Locked!</string>
+    <string name="toast_settings_lock_active">Settings lock is already active.</string>
+    <string name="toast_list_locked">List Locked!</string>
+    <string name="toast_cannot_remove_locked">Cannot remove sites while list is locked.</string>
     <string name="toast_list_lock_restricts_disable">Cannot disable while List Lock is active.</string>
-    <string name="toast_copied">Copied</string>
+    <string name="toast_list_lock_restricts_change">Cannot change while List Lock is active.</string>
+    <string name="toast_telegram_app_locked">Telegram Locked!</string>
+    <string name="toast_telegram_locked">Telegram is already locked.</string>
+    <string name="toast_reddit_app_locked">Reddit Locked!</string>
+    <string name="toast_reddit_locked">Reddit is already locked.</string>
+    <string name="toast_twitter_app_locked">Twitter/X Locked!</string>
+    <string name="toast_twitter_locked">Twitter/X is already locked.</string>
+    <string name="toast_chat_settings_blocked">Chat Settings are blocked.</string>
+    <string name="toast_detection_reenabled">Detection Re-enabled</string>
+
+    <!-- Custom Platform Locks -->
     <string name="toast_custom_app_locked">%1$s Locked!</string>
     <string name="toast_custom_lock_name_empty">Please enter a display name.</string>
     <string name="toast_custom_lock_added">%1$s lock added.</string>
     <string name="toast_custom_lock_removed">%1$s lock removed.</string>
     <string name="toast_cannot_remove_timer_active">Cannot remove while the timer is active.</string>
+
+    <!-- Device Admin -->
+    <string name="toast_admin_granted">Admin permission granted.</string>
+    <string name="toast_admin_denied">Admin permission denied.</string>
+    <string name="toast_admin_enabled">Device Admin: Enabled</string>
+    <string name="toast_admin_disabled">Device Admin: Disabled</string>
+
+    <!-- History & Warning Screen -->
+    <string name="toast_history_cleared">History cleared.</string>
+    <string name="toast_cannot_go_back">You must wait.</string>
+
+    <!-- Settings & Blocking Defaults -->
+    <string name="toast_default_timer_saved">Default duration saved.</string>
+    <string name="toast_block_message_saved">Block message saved.</string>
+    <string name="toast_bypass_duration_saved">Bypass duration saved.</string>
+
+    <!-- App Lock & Recovery -->
+    <string name="toast_app_lock_enabled">App lock enabled.</string>
+    <string name="toast_app_lock_disabled">App lock disabled.</string>
+    <string name="toast_biometric_unavailable">No biometrics are set up on this device.</string>
+    <string name="toast_app_lock_recovered">Recovery key accepted. App lock removed.</string>
+    <string name="toast_recovery_keys_saved">Recovery keys saved.</string>
+    <string name="toast_recovery_keys_regenerated">New recovery keys generated. The old ones no longer work.</string>
+    <string name="toast_auto_remove_min">Choose at least 1 hour.</string>
+    <string name="toast_auto_remove_started">Timer started.</string>
+
+    <!-- Backup & Restore -->
     <string name="toast_backup_saved">Backup saved successfully.</string>
     <string name="toast_backup_failed">Failed to save backup.</string>
     <string name="toast_restore_success">Backup restored successfully.</string>
     <string name="toast_restore_failed">Failed to restore backup. The file may be corrupted or invalid.</string>
     <string name="toast_restore_blocked">Cannot restore a backup while List Lock is active.</string>
-    <string name="toast_app_lock_enabled">App lock enabled.</string>
-    <string name="toast_app_lock_disabled">App lock disabled.</string>
-    <string name="toast_biometric_unavailable">No biometrics are set up on this device.</string>
-    <string name="toast_default_timer_saved">Default duration saved.</string>
-    <string name="toast_block_message_saved">Block message saved.</string>
-    <string name="toast_bypass_duration_saved">Bypass duration saved.</string>
-    <string name="toast_list_lock_restricts_change">Cannot change while List Lock is active.</string>
 
-
-    <string name="guard_notification_channel">Protection Guard</string>
-    <string name="guard_notification_title">Monitoring accessibility protection</string>
 </resources>
