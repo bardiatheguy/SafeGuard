@@ -66,10 +66,12 @@ class WarningActivity : AppCompatActivity() {
     }
 
     private fun openSafePage(browserPackageName: String?) {
+        val safeUrl = blockerPrefs().getString(Constants.Keys.CUSTOM_SAFE_URL, "").orEmpty()
+            .ifEmpty { Constants.System.SAFE_URL }
         val handled = browserPackageName?.let { pkg ->
             runCatching {
                 startActivity(
-                    Intent(Intent.ACTION_VIEW, Constants.System.SAFE_URL.toUri())
+                    Intent(Intent.ACTION_VIEW, safeUrl.toUri())
                         .setPackage(pkg)
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 )

@@ -27,6 +27,7 @@ object Constants {
         const val DEFAULT_LOCK_MINUTES = "default_lock_minutes"
         const val BYPASS_SECONDS = "bypass_seconds"
         const val CUSTOM_BLOCK_MESSAGE = "custom_block_message"
+        const val CUSTOM_SAFE_URL = "custom_safe_url"
         const val CACHED_URL_FIELDS = "cached_url_fields"
         const val URL_FIELD_CACHE_RESET_AT = "url_field_cache_reset_at"
         const val LEARNED_BROWSERS = "learned_browsers"

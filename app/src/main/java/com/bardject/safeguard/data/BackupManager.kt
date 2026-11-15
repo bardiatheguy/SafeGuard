@@ -26,6 +26,7 @@ object BackupManager {
     private const val KEY_DEFAULT_LOCK_MINUTES = "default_lock_minutes"
     private const val KEY_BYPASS_SECONDS = "bypass_seconds"
     private const val KEY_CUSTOM_BLOCK_MESSAGE = "custom_block_message"
+    private const val KEY_CUSTOM_SAFE_URL = "custom_safe_url"
     private const val KEY_REMOVED_DEFAULT_LOCKS = "removed_default_locks"
 
     private val DEFAULT_LOCK_KEYS = setOf(
@@ -70,6 +71,8 @@ object BackupManager {
         root.put(KEY_BYPASS_SECONDS, prefs.getInt(Constants.Keys.BYPASS_SECONDS, Constants.Defaults.BYPASS_SECONDS))
 
         root.put(KEY_CUSTOM_BLOCK_MESSAGE, prefs.getString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, "").orEmpty())
+
+        root.put(KEY_CUSTOM_SAFE_URL, prefs.getString(Constants.Keys.CUSTOM_SAFE_URL, "").orEmpty())
 
         val removedArray = JSONArray()
         prefs.getStringSet(Constants.Keys.REMOVED_DEFAULT_LOCKS, emptySet())?.forEach { removedArray.put(it) }
@@ -132,6 +135,9 @@ object BackupManager {
 
                 if (root.has(KEY_CUSTOM_BLOCK_MESSAGE))
                     putString(Constants.Keys.CUSTOM_BLOCK_MESSAGE, root.getString(KEY_CUSTOM_BLOCK_MESSAGE).trim())
+
+                if (root.has(KEY_CUSTOM_SAFE_URL))
+                    putString(Constants.Keys.CUSTOM_SAFE_URL, root.getString(KEY_CUSTOM_SAFE_URL).trim())
 
                 root.optJSONArray(KEY_REMOVED_DEFAULT_LOCKS)?.let { array ->
                     val removed = mutableSetOf<String>()

@@ -191,7 +191,7 @@
     <string name="category_data">Data Management</string>
     <string name="category_data_desc">Backup &amp; Restore</string>
     <string name="category_blocking_defaults">Blocking Defaults</string>
-    <string name="category_blocking_defaults_desc">Timer Duration, Bypass Duration, Block Message</string>
+    <string name="category_blocking_defaults_desc">Timer Duration, Bypass Duration, Block Message, On Close Redirect</string>
     <string name="category_app_lock">App Lock</string>
     <string name="category_app_lock_desc">PIN, Password, Pattern, Biometrics, Screenshot Block</string>
     <string name="category_about">About</string>
@@ -299,6 +299,10 @@
     <string name="setting_bypass_duration">Temporary Bypass Duration</string>
     <string name="setting_bypass_duration_desc">Sets how long the Pause Detection button in the Locks tab bypasses blocks. Choose between 5 and 30 seconds. This cannot be changed while List Lock is active.</string>
     <string name="btn_save_bypass">Save Duration</string>
+    <string name="setting_safe_url">Close Button Redirect</string>
+    <string name="setting_safe_url_desc">Sets the page that opens when you hit Close on the warning screen after a blocked website. Leave empty to use the default (google.com).</string>
+    <string name="safe_url_hint">e.g. google.com</string>
+    <string name="btn_save_safe_url">Save Page</string>
 
 
     <!-- ===================================================================== -->
@@ -428,6 +432,9 @@
     <string name="toast_default_timer_saved">Default duration saved.</string>
     <string name="toast_block_message_saved">Block message saved.</string>
     <string name="toast_bypass_duration_saved">Bypass duration saved.</string>
+    <string name="toast_safe_url_saved">Redirect page saved.</string>
+    <string name="toast_safe_url_invalid">Enter a valid web address.</string>
+    <string name="toast_safe_url_blocked">That page is on your blocked list.</string>
 
     <!-- App Lock & Recovery -->
     <string name="toast_app_lock_enabled">App lock enabled.</string>

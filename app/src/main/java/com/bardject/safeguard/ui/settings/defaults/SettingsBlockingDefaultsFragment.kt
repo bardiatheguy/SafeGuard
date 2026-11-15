@@ -8,10 +8,12 @@ import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
 import android.widget.NumberPicker
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
@@ -45,6 +47,7 @@ class SettingsBlockingDefaultsFragment : Fragment() {
         setupKeyboardScroll()
         observeViewModel()
         setupBypassPicker()
+        setupSafeUrl()
     }
 
     private fun setupPickers() {
@@ -143,6 +146,29 @@ class SettingsBlockingDefaultsFragment : Fragment() {
         )
     }
 
+    private fun setupSafeUrl() {
+        binding.etSafeUrl.setText(viewModel.customSafeUrl)
+        binding.etSafeUrl.doOnTextChanged { _, _, _, _ -> updateSafeUrlSaveButtonState() }
+        updateSafeUrlSaveButtonState()
+    }
+
+    private fun updateSafeUrlSaveButtonState() {
+        val hasChanges = binding.etSafeUrl.text.toString().trim() != viewModel.customSafeUrl
+
+        binding.btnSaveSafeUrl.setBackgroundColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (hasChanges) R.color.royal_purple else R.color.surface_light
+            )
+        )
+        binding.btnSaveSafeUrl.setTextColor(
+            ContextCompat.getColor(
+                requireContext(),
+                if (hasChanges) R.color.text_on_accent else R.color.text_primary
+            )
+        )
+    }
+
     @SuppressLint("ClickableViewAccessibility")
     private fun setupListeners() {
         binding.ivBack.setOnRippleClickListener {
@@ -170,6 +196,22 @@ class SettingsBlockingDefaultsFragment : Fragment() {
             hideKeyboard()
         }
 
+        binding.btnSaveSafeUrl.setOnClickListener {
+            if (viewModel.saveSafeUrl(binding.etSafeUrl.text.toString()))
+                binding.etSafeUrl.setText(viewModel.customSafeUrl)
+            updateSafeUrlSaveButtonState()
+            hideKeyboard()
+        }
+
+        binding.etSafeUrl.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                binding.btnSaveSafeUrl.performClick()
+                true
+            }
+            else
+                false
+        }
+
         binding.etBlockMessage.setOnTouchListener { v, _ ->
             v.parent.requestDisallowInterceptTouchEvent(true)
             false
@@ -178,21 +220,29 @@ class SettingsBlockingDefaultsFragment : Fragment() {
 
     private fun setupKeyboardScroll() {
         val scrollView = binding.root
-        val focusAction = {
+        val focusAction = { target: View ->
             scrollView.postDelayed({
                 val rect = Rect()
-                binding.btnSaveBlockMessage.getDrawingRect(rect)
-                scrollView.offsetDescendantRectToMyCoords(binding.btnSaveBlockMessage, rect)
+                target.getDrawingRect(rect)
+                scrollView.offsetDescendantRectToMyCoords(target, rect)
                 scrollView.smoothScrollTo(0, rect.bottom + 50)
             }, 300)
         }
 
         binding.etBlockMessage.setOnFocusChangeListener { _, hasFocus ->
             if (hasFocus)
-                focusAction()
+                focusAction(binding.btnSaveBlockMessage)
         }
         binding.etBlockMessage.setOnClickListener {
-            focusAction()
+            focusAction(binding.btnSaveBlockMessage)
+        }
+
+        binding.etSafeUrl.setOnFocusChangeListener { _, hasFocus ->
+            if (hasFocus)
+                focusAction(binding.btnSaveSafeUrl)
+        }
+        binding.etSafeUrl.setOnClickListener {
+            focusAction(binding.btnSaveSafeUrl)
         }
 
         ViewCompat.setOnApplyWindowInsetsListener(scrollView) { _, insets ->
@@ -202,6 +252,7 @@ class SettingsBlockingDefaultsFragment : Fragment() {
                     scrollView.smoothScrollTo(0, 0)
                 }
                 binding.etBlockMessage.clearFocus()
+                binding.etSafeUrl.clearFocus()
             }
             isKeyboardShowing = imeVisible
             insets
