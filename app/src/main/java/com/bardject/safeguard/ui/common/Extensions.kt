@@ -4,6 +4,9 @@ import android.app.Activity
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.RenderEffect
+import android.graphics.Shader
+import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.WindowManager
@@ -38,6 +41,13 @@ fun Fragment.showHelpDialog(title: String, message: CharSequence) {
         .setPositiveButton(getString(R.string.btn_got_it), null)
         .show()
     dialog.findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val content = requireActivity().findViewById<View>(android.R.id.content)
+        val radius = 7 * resources.displayMetrics.density
+        content.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP))
+        dialog.setOnDismissListener { content.setRenderEffect(null) }
+    }
 }
 
 fun View.setOnRippleClickListener(delayMillis: Long = 150, action: () -> Unit) {
