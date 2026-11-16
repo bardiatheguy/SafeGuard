@@ -1,6 +1,7 @@
 package com.bardject.safeguard.ui.common
 
 import android.app.Activity
+import android.app.Dialog
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
@@ -9,12 +10,16 @@ import android.graphics.Shader
 import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
+import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.applyCanvas
+import androidx.core.graphics.createBitmap
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.findViewTreeLifecycleOwner
@@ -41,12 +46,32 @@ fun Fragment.showHelpDialog(title: String, message: CharSequence) {
         .setPositiveButton(getString(R.string.btn_got_it), null)
         .show()
     dialog.findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
+    blurBackground(dialog)
+}
+
+private fun Fragment.blurBackground(dialog: Dialog) {
+    val content = requireActivity().findViewById<ViewGroup>(android.R.id.content)
+    val radius = 7 * resources.displayMetrics.density
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        val content = requireActivity().findViewById<View>(android.R.id.content)
-        val radius = 7 * resources.displayMetrics.density
         content.setRenderEffect(RenderEffect.createBlurEffect(radius, radius, Shader.TileMode.CLAMP))
         dialog.setOnDismissListener { content.setRenderEffect(null) }
+    }
+    else {
+        val shrink = 1f / (radius * 2)
+        val snapshot = runCatching {
+            createBitmap((content.width * shrink).toInt(), (content.height * shrink).toInt()).applyCanvas {
+                scale(shrink, shrink)
+                content.draw(this)
+            }
+        }.getOrNull() ?: return
+
+        val overlay = ImageView(requireContext()).apply {
+            setImageBitmap(snapshot)
+            scaleType = ImageView.ScaleType.FIT_XY
+        }
+        content.addView(overlay, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        dialog.setOnDismissListener { content.removeView(overlay) }
     }
 }
 
