@@ -11,10 +11,10 @@ import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
-import android.widget.TextView
 import android.widget.Toast
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
@@ -27,7 +27,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.data.AppLockManager
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.bardject.safeguard.databinding.DialogHelpBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -40,12 +40,25 @@ fun Fragment.hideKeyboard() {
 }
 
 fun Fragment.showHelpDialog(title: String, message: CharSequence) {
-    val dialog = MaterialAlertDialogBuilder(requireContext())
-        .setTitle(title)
-        .setMessage(message)
-        .setPositiveButton(getString(R.string.btn_got_it), null)
-        .show()
-    dialog.findViewById<TextView>(android.R.id.message)?.movementMethod = LinkMovementMethod.getInstance()
+    val binding = DialogHelpBinding.inflate(layoutInflater)
+    binding.tvHelpTitle.text = title
+    binding.tvHelpMessage.text = message
+    binding.tvHelpMessage.movementMethod = LinkMovementMethod.getInstance()
+
+    val dialog = Dialog(requireContext())
+    dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
+    dialog.setContentView(binding.root)
+    dialog.window?.apply {
+        setBackgroundDrawableResource(android.R.color.transparent)
+        addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
+        setDimAmount(0.32f)
+        setLayout(
+            minOf(resources.displayMetrics.widthPixels, (480 * resources.displayMetrics.density).toInt()),
+            WindowManager.LayoutParams.WRAP_CONTENT
+        )
+    }
+    binding.btnGotIt.setOnClickListener { dialog.dismiss() }
+    dialog.show()
     blurBackground(dialog)
 }
 
