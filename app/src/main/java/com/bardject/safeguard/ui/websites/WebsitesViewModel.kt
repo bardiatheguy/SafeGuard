@@ -7,6 +7,7 @@ import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.ui.common.BasePrefsViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -19,20 +20,19 @@ import kotlinx.coroutines.launch
 import java.io.BufferedReader
 import java.io.InputStreamReader
 
+data class SiteList(val sites: List<String>, val total: Int)
+
 class WebsitesViewModel(application: Application) : BasePrefsViewModel(application) {
     private val _masterSites = MutableStateFlow<Set<String>>(emptySet())
     private val _searchQuery = MutableStateFlow("")
-    val displayedSites: StateFlow<List<String>> = combine(
+    val displayedSites: StateFlow<SiteList> = combine(
         _masterSites,
         _searchQuery
     ) { sites, query ->
-        if (query.isEmpty())
-            sites.toList()
-        else
-            sites.filter { it.contains(query) }
+        SiteList(searchSites(sites, query), sites.size)
     }
         .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.Lazily, emptyList())
+        .stateIn(viewModelScope, SharingStarted.Lazily, SiteList(emptyList(), 0))
 
     init {
         loadSites()
@@ -44,7 +44,27 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
     }
 
     fun updateSearchQuery(query: String) {
-        _searchQuery.value = query
+        _searchQuery.value = SiteMatcher.clean(query)
+    }
+
+    private fun searchSites(sites: Set<String>, query: String): List<String> {
+        if (query.isEmpty())
+            return sites.sorted()
+
+        val blockingSites = SiteMatcher(sites).findAll(query).toSet()
+        return sites
+            .groupBy { site ->
+                when {
+                    site == query -> 0
+                    site.startsWith(query) -> 1
+                    site.contains(query) -> 2
+                    site in blockingSites -> 3
+                    else -> -1
+                }
+            }
+            .filterKeys { it >= 0 }
+            .toSortedMap()
+            .flatMap { (_, group) -> group.sorted() }
     }
 
     fun addSite(rawInput: String) {

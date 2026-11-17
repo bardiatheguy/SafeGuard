@@ -174,8 +174,6 @@ class WebsitesFragment : Fragment() {
                     (event != null && event.keyCode == KeyEvent.KEYCODE_ENTER)
 
             if (isEnterPressed) {
-                val query = binding.etSearch.text.toString().trim().lowercase(Locale.getDefault())
-                viewModel.updateSearchQuery(query)
                 hideKeyboard()
                 binding.etSearch.clearFocus()
                 true
@@ -186,9 +184,7 @@ class WebsitesFragment : Fragment() {
         }
 
         binding.etSearch.doOnTextChanged { text, _, _, _ ->
-            if (text.isNullOrEmpty()) {
-                viewModel.updateSearchQuery("")
-            }
+            viewModel.updateSearchQuery(text?.toString().orEmpty())
         }
     }
 
@@ -197,9 +193,9 @@ class WebsitesFragment : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
                 launch {
-                    viewModel.displayedSites.collect { sites ->
+                    viewModel.displayedSites.collect { result ->
                         blockedSitesAdapter.submitList(null) {
-                            blockedSitesAdapter.submitList(sites) {
+                            blockedSitesAdapter.submitList(result.sites) {
                                 blockedSitesAdapter.notifyDataSetChanged()
                                 binding.lvBlockedSites.post {
                                     binding.lvBlockedSites.invalidate()
@@ -207,6 +203,7 @@ class WebsitesFragment : Fragment() {
                                 }
                             }
                         }
+                        updateSearchResults(result)
                     }
                 }
                 launch {
@@ -216,6 +213,18 @@ class WebsitesFragment : Fragment() {
                 }
             }
         }
+    }
+
+    private fun updateSearchResults(result: SiteList) {
+        val shown = result.sites.size
+        binding.tvTargetsTitle.text = if (shown == result.total)
+            getString(R.string.targets_title_total, result.total)
+        else
+            getString(R.string.targets_title_filtered, shown, result.total)
+
+        val noMatches = shown == 0 && result.total > 0
+        binding.tvNoMatches.visibility = if (noMatches) View.VISIBLE else View.GONE
+        binding.lvBlockedSites.visibility = if (noMatches) View.GONE else View.VISIBLE
     }
 
     private fun updateAccessibilityStatus() {

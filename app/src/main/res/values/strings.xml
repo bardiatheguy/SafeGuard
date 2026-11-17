@@ -54,6 +54,9 @@
     <string name="desc_export_list">Export List</string>
     <string name="filter_keywords_hint">Filter keywords…</string>
     <string name="active_restricted_targets">Active Restricted Targets</string>
+    <string name="targets_title_total">Active Restricted Targets (%1$d)</string>
+    <string name="targets_title_filtered">Active Restricted Targets (%1$d of %2$d)</string>
+    <string name="websites_no_matches">No matches found.</string>
     <string name="desc_remove_item">Remove item</string>
 
 
@@ -329,7 +332,7 @@
 
     <!-- Help Dialog Messages -->
     <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.</string>
-    <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\n The app has minimal battery usage, and it’s in a sleeping state most of the time.</string>
+    <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\nThe app has minimal battery usage, and it’s in a sleeping state most of the time.</string>
     <string name="help_msg_overlay">\nThis permission lets the app cover your screen if the accessibility service or device admin permission gets turned off while the settings lock is active. The screen only goes away when you click the button on it and re-enable the respective permission.\nIf you turn this permission off while the settings lock is active, the same screen appears until you turn it back on.\nWithout it, the app can\'t cover the screen when the accessibility service gets turned off.</string>
     <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
     <string name="help_msg_master_app">This lock will stop you from opening certain apps you want blocked. You can block them temporarily or permanently. If the "Block Permanently" toggle is off, the app will be added to the Temporary list and will only be blocked if the lock is active. You can also remove them from the list whenever you want, except for when the List Lock is active.\nIf you hit the "Block Permanently" toggle and turn it on, the app will be added to the Permanent list and will be blocked even if the blocker is disabled. BE CAREFUL AS YOU CANNOT REMOVE APPS FROM THE PERMANENT LIST.</string>
