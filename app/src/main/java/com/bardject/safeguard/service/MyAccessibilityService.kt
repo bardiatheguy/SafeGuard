@@ -16,6 +16,7 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.database.AppDatabase
 import com.bardject.safeguard.database.HistoryLog
 import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
@@ -48,7 +49,7 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         var overlayWindowManager: WindowManager? = null
     }
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private val masterBlockedSites = mutableSetOf<String>()
+    private var siteMatcher = SiteMatcher(emptyList())
     private val customTempBlockedApps = mutableSetOf<String>()
     private val customPermBlockedApps = mutableSetOf<String>()
     private var isAppBlockerActive = false
@@ -101,10 +102,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
                 pauseDetectionEndTime = sharedPreferences.getLong(key, 0L)
                 schedulePauseEndRecheck()
             }
-            Constants.Keys.BLOCKED_SITES -> {
-                masterBlockedSites.clear()
-                masterBlockedSites.addAll(sharedPreferences.getStringSet(key, emptySet()) ?: emptySet())
-            }
+            Constants.Keys.BLOCKED_SITES -> siteMatcher =
+                SiteMatcher(sharedPreferences.getStringSet(key, emptySet()).orEmpty())
             Constants.Keys.CUSTOM_TEMP_APPS, Constants.Keys.CUSTOM_PERM_APPS -> {
                 val targetSet = if (key == Constants.Keys.CUSTOM_TEMP_APPS) customTempBlockedApps else customPermBlockedApps
                 targetSet.clear()
@@ -136,11 +135,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
     }
 
     private fun loadSettingsFromStorage() {
-        masterBlockedSites.clear()
         customTempBlockedApps.clear()
         customPermBlockedApps.clear()
 
-        masterBlockedSites.addAll(prefs.getStringSet(Constants.Keys.BLOCKED_SITES, emptySet()) ?: emptySet())
+        siteMatcher = SiteMatcher(prefs.getStringSet(Constants.Keys.BLOCKED_SITES, emptySet()).orEmpty())
         customTempBlockedApps.addAll(prefs.getStringSet(Constants.Keys.CUSTOM_TEMP_APPS, emptySet()) ?: emptySet())
         customPermBlockedApps.addAll(prefs.getStringSet(Constants.Keys.CUSTOM_PERM_APPS, emptySet()) ?: emptySet())
 
@@ -256,16 +254,10 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         if (viewId != null)
             cacheUrlField(packageName, viewId)
 
-        val lowerText = url.lowercase(Locale.getDefault())
-
-        for (site in masterBlockedSites) {
-            if (site.isNotBlank() && lowerText.contains(site)) {
-                addToHistory(LogType.WEBSITE, extractLogTarget(url), packageName, site, url.trim().take(200))
-                launchWarningScreen(packageName)
-                return true
-            }
-        }
-        return false
+        val site = siteMatcher.find(url.lowercase()) ?: return false
+        addToHistory(LogType.WEBSITE, extractLogTarget(url), packageName, site, url.trim().take(200))
+        launchWarningScreen(packageName)
+        return true
     }
 
     private fun isOnTelegramChatSettingsPage(rootNode: AccessibilityNodeInfo?): Boolean {

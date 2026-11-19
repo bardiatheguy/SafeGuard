@@ -3,7 +3,6 @@ package com.bardject.safeguard.ui.websites
 import android.app.Application
 import android.net.Uri
 import androidx.core.content.edit
-import androidx.core.net.toUri
 import androidx.lifecycle.viewModelScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
@@ -68,7 +67,11 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
     }
 
     fun addSite(rawInput: String) {
-        val finalUrl = formatUrl(rawInput)
+        val finalUrl = SiteMatcher.normalize(rawInput)
+        if (finalUrl.isEmpty()) {
+            emitUiEvent(str(R.string.toast_enter_website))
+            return
+        }
 
         if (_masterSites.value.contains(finalUrl)) {
             emitUiEvent(str(R.string.toast_site_exists))
@@ -98,14 +101,14 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
 
     fun importSitesFromUri(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
-            val newSites = mutableListOf<String>()
+            val newSites = mutableSetOf<String>()
             try {
                 getApplication<Application>().contentResolver.openInputStream(uri)?.use { inputStream ->
                     BufferedReader(InputStreamReader(inputStream)).use { reader ->
                         reader.forEachLine { line ->
-                            val trimmed = line.trim().lowercase()
-                            if (trimmed.isNotEmpty() && !_masterSites.value.contains(trimmed)) {
-                                newSites.add(trimmed)
+                            val site = SiteMatcher.normalize(line)
+                            if (site.isNotEmpty() && !_masterSites.value.contains(site)) {
+                                newSites.add(site)
                             }
                         }
                     }
@@ -136,16 +139,5 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
                 emitUiEvent(str(R.string.toast_save_failed))
             }
         }
-    }
-
-    private fun formatUrl(rawInput: String): String {
-        val urlWithScheme = if (!rawInput.startsWith("http://") && !rawInput.startsWith("https://")) {
-            "https://$rawInput"
-        }
-        else
-            rawInput
-
-        val uri = urlWithScheme.toUri()
-        return uri.host?.removePrefix("www.") ?: rawInput
     }
 }

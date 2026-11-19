@@ -13,6 +13,9 @@ class SiteMatcher(entries: Collection<String>) {
     fun findAll(text: String): List<String> =
         findDomains(text) + keywords.filter { text.contains(it) }
 
+    fun find(text: String): String? =
+        findDomains(text).firstOrNull() ?: keywords.firstOrNull { text.contains(it) }
+
     private fun findDomains(text: String): List<String> {
         val found = mutableListOf<String>()
         for (token in DOMAIN.findAll(text)) {
@@ -31,6 +34,12 @@ class SiteMatcher(entries: Collection<String>) {
 
     companion object {
         private val DOMAIN = Regex("[\\p{L}\\p{N}-]+(\\.[\\p{L}\\p{N}-]+)+")
+        private val URL = Regex("^([\\p{L}\\p{N}-]+(\\.[\\p{L}\\p{N}-]+)+)([/?#:].*)?$")
+
+        fun normalize(input: String): String {
+            val cleaned = clean(input)
+            return URL.find(cleaned)?.groupValues?.get(1) ?: cleaned
+        }
 
         fun clean(input: String): String =
             input.trim()

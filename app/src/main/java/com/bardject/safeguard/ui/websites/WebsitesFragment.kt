@@ -34,7 +34,6 @@ import com.bardject.safeguard.ui.common.hideKeyboard
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 class WebsitesFragment : Fragment() {
 
@@ -137,7 +136,7 @@ class WebsitesFragment : Fragment() {
             R.string.help_msg_add_site)) }
 
         binding.btnAdd.setOnClickListener {
-            val input = binding.etUrl.text.toString().trim().lowercase(Locale.getDefault())
+            val input = binding.etUrl.text.toString().trim()
             if (input.isNotEmpty()) {
                 viewModel.addSite(input)
                 binding.etUrl.text.clear()
