@@ -27,10 +27,10 @@ import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentLocksBinding
 import com.bardject.safeguard.databinding.ItemCustomLockRowBinding
 import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
+import com.bardject.safeguard.ui.common.showAppDialog
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -334,12 +334,13 @@ class LocksFragment : Fragment() {
                     Toast.makeText(requireContext(), getString(R.string.toast_cannot_remove_timer_active), Toast.LENGTH_SHORT).show()
                     return@setOnClickListener
                 }
-                MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(getString(R.string.dialog_title_remove_custom_lock))
-                    .setMessage(getString(R.string.dialog_msg_remove_custom_lock, lock.name))
-                    .setPositiveButton(getString(R.string.remove)) { _, _ -> viewModel.removeCustomLock(lock) }
-                    .setNegativeButton(getString(R.string.cancel), null)
-                    .show()
+                requireActivity().showAppDialog(
+                    title = getString(R.string.dialog_title_remove_custom_lock),
+                    message = getString(R.string.dialog_msg_remove_custom_lock, lock.name),
+                    positiveText = getString(R.string.remove),
+                    negativeText = getString(R.string.cancel),
+                    onPositive = { viewModel.removeCustomLock(lock) }
+                )
             }
 
             binding.containerCustomPlatformLocks.addView(rowBinding.root)
@@ -354,12 +355,13 @@ class LocksFragment : Fragment() {
                     return@setOnClickListener
                 }
                 val name = getString(lock.nameRes)
-                MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(getString(R.string.dialog_title_remove_custom_lock))
-                    .setMessage(getString(R.string.dialog_msg_remove_custom_lock, name))
-                    .setPositiveButton(getString(R.string.remove)) { _, _ -> viewModel.removeDefaultLock(lock.prefKey, name) }
-                    .setNegativeButton(getString(R.string.cancel), null)
-                    .show()
+                requireActivity().showAppDialog(
+                    title = getString(R.string.dialog_title_remove_custom_lock),
+                    message = getString(R.string.dialog_msg_remove_custom_lock, name),
+                    positiveText = getString(R.string.remove),
+                    negativeText = getString(R.string.cancel),
+                    onPositive = { viewModel.removeDefaultLock(lock.prefKey, name) }
+                )
             }
         }
     }

@@ -11,7 +11,7 @@ import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.ActivityLockBinding
 import com.bardject.safeguard.service.AccessibilityGuardService
 import com.bardject.safeguard.ui.common.blockerPrefs
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.bardject.safeguard.ui.common.showAppDialog
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -110,14 +110,13 @@ class LockActivity : AppCompatActivity() {
         val timeString = binding.tvPreviewTime.text.toString()
         val message = if (lockConfig == LockConfig.CUSTOM) { getString(R.string.dialog_msg_confirm_custom, customLockName, timeString) } else { getString(lockConfig.dialogMsgRes, timeString) }
 
-        MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.dialog_title_confirm))
-            .setMessage(message)
-            .setPositiveButton(binding.btnConfirmLock.text) { _, _ ->
-                applyLock(duration)
-            }
-            .setNegativeButton(getString(R.string.btn_cancel), null)
-            .show()
+        showAppDialog(
+            title = getString(R.string.dialog_title_confirm),
+            message = message,
+            positiveText = binding.btnConfirmLock.text.toString(),
+            negativeText = getString(R.string.btn_cancel),
+            onPositive = { applyLock(duration) }
+        )
     }
 
     private fun applyLock(duration: Long) {

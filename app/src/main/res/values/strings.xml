@@ -130,7 +130,7 @@
     <string name="btn_lock_custom">Lock App</string>
     <string name="dialog_msg_confirm_custom">Are you sure? You will not be able to open %1$s for:\n\n%2$s</string>
     <string name="dialog_title_remove_custom_lock">Remove Lock</string>
-    <string name="dialog_msg_remove_custom_lock">Remove the \'%1$s\' lock?\nThis will also clear any active timer.</string>
+    <string name="dialog_msg_remove_custom_lock">Remove the \'%1$s\' lock?</string>
     <string name="desc_remove_custom_lock">Remove custom lock</string>
     <string name="fmt_custom_lock_status">%1$s: %2$s</string>
 

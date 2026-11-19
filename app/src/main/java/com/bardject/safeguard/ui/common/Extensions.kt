@@ -5,8 +5,11 @@ import android.app.Dialog
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
+import android.graphics.Color
 import android.graphics.RenderEffect
 import android.graphics.Shader
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.InsetDrawable
 import android.os.Build
 import android.text.method.LinkMovementMethod
 import android.view.View
@@ -16,6 +19,7 @@ import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.annotation.DrawableRes
 import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.applyCanvas
@@ -27,7 +31,7 @@ import androidx.lifecycle.lifecycleScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.data.AppLockManager
-import com.bardject.safeguard.databinding.DialogHelpBinding
+import com.bardject.safeguard.databinding.DialogAppBinding
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
@@ -40,16 +44,45 @@ fun Fragment.hideKeyboard() {
 }
 
 fun Fragment.showHelpDialog(title: String, message: CharSequence) {
-    val binding = DialogHelpBinding.inflate(layoutInflater)
-    binding.tvHelpTitle.text = title
-    binding.tvHelpMessage.text = message
-    binding.tvHelpMessage.movementMethod = LinkMovementMethod.getInstance()
+    requireActivity().showAppDialog(
+        title = title,
+        message = message,
+        positiveText = getString(R.string.btn_got_it),
+        iconRes = R.drawable.ic_help_circle
+    )
+}
 
-    val dialog = Dialog(requireContext())
+fun Activity.showAppDialog(
+    title: String,
+    message: CharSequence,
+    positiveText: String,
+    negativeText: String? = null,
+    @DrawableRes iconRes: Int = R.drawable.ic_warning,
+    contentView: View? = null,
+    dismissOnPositive: Boolean = true,
+    onPositive: (Dialog) -> Unit = {}
+) {
+    val binding = DialogAppBinding.inflate(layoutInflater)
+    binding.ivDialogIcon.setImageResource(iconRes)
+    binding.tvDialogTitle.text = title
+    binding.tvDialogMessage.text = message
+    binding.tvDialogMessage.movementMethod = LinkMovementMethod.getInstance()
+    binding.btnDialogPositive.text = positiveText
+    if (contentView != null) {
+        binding.flDialogContent.addView(contentView, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+        binding.flDialogContent.visibility = View.VISIBLE
+    }
+
+    val dialog = Dialog(this)
     dialog.requestWindowFeature(Window.FEATURE_NO_TITLE)
     dialog.setContentView(binding.root)
     dialog.window?.apply {
-        setBackgroundDrawableResource(android.R.color.transparent)
+        setBackgroundDrawable(
+            InsetDrawable(
+                ColorDrawable(Color.TRANSPARENT),
+                (16 * resources.displayMetrics.density).toInt()
+            )
+        )
         addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND)
         setDimAmount(0.32f)
         setLayout(
@@ -57,13 +90,24 @@ fun Fragment.showHelpDialog(title: String, message: CharSequence) {
             WindowManager.LayoutParams.WRAP_CONTENT
         )
     }
-    binding.btnGotIt.setOnClickListener { dialog.dismiss() }
+
+    binding.btnDialogPositive.setOnClickListener {
+        if (dismissOnPositive)
+            dialog.dismiss()
+        onPositive(dialog)
+    }
+    if (negativeText != null) {
+        binding.btnDialogNegative.text = negativeText
+        binding.btnDialogNegative.visibility = View.VISIBLE
+        binding.btnDialogNegative.setOnClickListener { dialog.dismiss() }
+    }
+
     dialog.show()
     blurBackground(dialog)
 }
 
-private fun Fragment.blurBackground(dialog: Dialog) {
-    val content = requireActivity().findViewById<ViewGroup>(android.R.id.content)
+private fun Activity.blurBackground(dialog: Dialog) {
+    val content = findViewById<ViewGroup>(android.R.id.content)
     val radius = 7 * resources.displayMetrics.density
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -79,7 +123,7 @@ private fun Fragment.blurBackground(dialog: Dialog) {
             }
         }.getOrNull() ?: return
 
-        val overlay = ImageView(requireContext()).apply {
+        val overlay = ImageView(this).apply {
             setImageBitmap(snapshot)
             scaleType = ImageView.ScaleType.FIT_XY
         }

@@ -15,7 +15,6 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.NumberPicker
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -31,10 +30,10 @@ import com.bardject.safeguard.databinding.FragmentSettingsAppLockBinding
 import com.bardject.safeguard.ui.applock.AppLockActivity
 import com.bardject.safeguard.ui.applock.AppLockType
 import com.bardject.safeguard.ui.common.setOnRippleClickListener
+import com.bardject.safeguard.ui.common.showAppDialog
 import com.bardject.safeguard.ui.common.showBiometricPrompt
 import com.bardject.safeguard.ui.common.showToast
 import com.bardject.safeguard.ui.common.updateScreenshotBlock
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.hours
 
@@ -372,24 +371,25 @@ class SettingsAppLockFragment : Fragment() {
         dialogBinding.npRemoveHours.setOnValueChangedListener(listener)
         updatePreview()
 
-        val dialog = MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.dialog_title_auto_remove))
-            .setMessage(getString(R.string.dialog_msg_auto_remove))
-            .setView(dialogBinding.root)
-            .setPositiveButton(getString(R.string.btn_start_timer), null)
-            .setNegativeButton(getString(R.string.cancel), null)
-            .show()
-
-        dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            val totalHours = dialogBinding.npRemoveDays.value * 24 + dialogBinding.npRemoveHours.value
-            if (totalHours < 1) {
-                showToast(getString(R.string.toast_auto_remove_min))
+        requireActivity().showAppDialog(
+            title = getString(R.string.dialog_title_auto_remove),
+            message = getString(R.string.dialog_msg_auto_remove),
+            positiveText = getString(R.string.btn_start_timer),
+            negativeText = getString(R.string.cancel),
+            iconRes = R.drawable.ic_locks,
+            contentView = dialogBinding.root,
+            dismissOnPositive = false,
+            onPositive = { dialog ->
+                val totalHours = dialogBinding.npRemoveDays.value * 24 + dialogBinding.npRemoveHours.value
+                if (totalHours < 1) {
+                    showToast(getString(R.string.toast_auto_remove_min))
+                }
+                else {
+                    viewModel.startAutoRemove(totalHours.hours.inWholeMilliseconds)
+                    dialog.dismiss()
+                }
             }
-            else {
-                viewModel.startAutoRemove(totalHours.hours.inWholeMilliseconds)
-                dialog.dismiss()
-            }
-        }
+        )
     }
 
     private fun renderLockDelay() {
@@ -422,15 +422,17 @@ class SettingsAppLockFragment : Fragment() {
         dialogBinding.npDelayMinutes.setOnValueChangedListener(listener)
         updatePreview()
 
-        MaterialAlertDialogBuilder(requireContext())
-            .setTitle(getString(R.string.dialog_title_lock_delay))
-            .setMessage(getString(R.string.dialog_msg_lock_delay))
-            .setView(dialogBinding.root)
-            .setPositiveButton(getString(R.string.btn_save_delay)) { _, _ ->
+        requireActivity().showAppDialog(
+            title = getString(R.string.dialog_title_lock_delay),
+            message = getString(R.string.dialog_msg_lock_delay),
+            positiveText = getString(R.string.btn_save_delay),
+            negativeText = getString(R.string.cancel),
+            iconRes = R.drawable.ic_locks,
+            contentView = dialogBinding.root,
+            onPositive = {
                 viewModel.setLockDelayMinutes(dialogBinding.npDelayHours.value * 60 + dialogBinding.npDelayMinutes.value)
             }
-            .setNegativeButton(getString(R.string.cancel), null)
-            .show()
+        )
     }
 
     override fun onStart() {

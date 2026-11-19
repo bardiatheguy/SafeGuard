@@ -16,8 +16,8 @@ import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
 import com.bardject.safeguard.databinding.FragmentSettingsDataBinding
 import com.bardject.safeguard.ui.common.setOnRippleClickListener
+import com.bardject.safeguard.ui.common.showAppDialog
 import com.bardject.safeguard.ui.common.showToast
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import kotlinx.coroutines.launch
 
 class SettingsDataFragment : Fragment() {
@@ -61,14 +61,13 @@ class SettingsDataFragment : Fragment() {
                 showToast(getString(R.string.toast_restore_blocked))
                 return@setOnClickListener
             }
-            MaterialAlertDialogBuilder(requireContext())
-                .setTitle(getString(R.string.dialog_title_restore))
-                .setMessage(getString(R.string.dialog_msg_restore))
-                .setPositiveButton(getString(R.string.btn_import_backup)) { _, _ ->
-                    importLauncher.launch("*/*")
-                }
-                .setNegativeButton(getString(R.string.cancel), null)
-                .show()
+            requireActivity().showAppDialog(
+                title = getString(R.string.dialog_title_restore),
+                message = getString(R.string.dialog_msg_restore),
+                positiveText = getString(R.string.btn_import_backup),
+                negativeText = getString(R.string.cancel),
+                onPositive = { importLauncher.launch("*/*") }
+            )
         }
     }
 
