@@ -80,8 +80,8 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
     }
 
     fun removeCustomLock(lock: CustomLock) {
-        if (isListLockActive()) {
-            emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
+        if (getLockEndTime(lock.prefKey) > System.currentTimeMillis()) {
+            emitUiEvent(str(R.string.toast_cannot_remove_timer_active))
             return
         }
         val updated = _customLocks.value.filter { it.id != lock.id }
@@ -94,8 +94,8 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
     }
 
     fun removeDefaultLock(prefKey: String, name: String) {
-        if (isListLockActive()) {
-            emitUiEvent(str(R.string.toast_list_lock_restricts_disable))
+        if (getLockEndTime(prefKey) > System.currentTimeMillis()) {
+            emitUiEvent(str(R.string.toast_cannot_remove_timer_active))
             return
         }
         val updated = _removedDefaults.value + prefKey
