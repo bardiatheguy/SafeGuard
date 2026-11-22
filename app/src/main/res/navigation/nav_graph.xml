@@ -49,6 +49,10 @@
                 android:id="@+id/action_settings_to_app_lock"
                 app:destination="@id/nav_settings_app_lock" />
 
+            <action
+                android:id="@+id/action_settings_to_about"
+                app:destination="@id/nav_settings_about" />
+
         </fragment>
 
         <fragment
@@ -70,6 +74,11 @@
             android:id="@+id/nav_settings_app_lock"
             android:name="com.bardject.safeguard.ui.settings.applock.SettingsAppLockFragment"
             android:label="@string/category_app_lock" />
+
+        <fragment
+            android:id="@+id/nav_settings_about"
+            android:name="com.bardject.safeguard.ui.settings.about.SettingsAboutFragment"
+            android:label="@string/category_about" />
 
     </navigation>
 </navigation>

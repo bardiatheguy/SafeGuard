@@ -2,13 +2,14 @@ package com.bardject.safeguard.ui.common
 
 import android.app.Activity
 import android.app.Dialog
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.RenderEffect
 import android.graphics.Shader
-import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.InsetDrawable
 import android.os.Build
 import android.text.method.LinkMovementMethod
@@ -24,6 +25,7 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.applyCanvas
 import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.lifecycle.findViewTreeLifecycleOwner
@@ -79,7 +81,7 @@ fun Activity.showAppDialog(
     dialog.window?.apply {
         setBackgroundDrawable(
             InsetDrawable(
-                ColorDrawable(Color.TRANSPARENT),
+                Color.TRANSPARENT.toDrawable(),
                 (16 * resources.displayMetrics.density).toInt()
             )
         )
@@ -183,4 +185,12 @@ fun FragmentActivity.showBiometricPrompt(onSuccess: () -> Unit) {
         .setAllowedAuthenticators(AppLockManager.AUTHENTICATORS)
         .build()
     BiometricPrompt(this, ContextCompat.getMainExecutor(this), callback).authenticate(promptInfo)
+}
+
+fun Context.copyToClipboard(text: String) {
+    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+    @Suppress("UsePropertyAccessSyntax")
+    clipboard.setPrimaryClip(ClipData.newPlainText("item", text))
+    if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2)
+        Toast.makeText(this, getString(R.string.toast_copied), Toast.LENGTH_SHORT).show()
 }

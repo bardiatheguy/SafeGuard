@@ -136,4 +136,11 @@ object Constants {
         const val BYPASS_SECONDS_MIN = 5
         const val BYPASS_SECONDS_MAX = 30
     }
+
+    object Links {
+        const val GITHUB = "https://github.com/bardiatheguy/SafeGuard"
+        const val ISSUES = "$GITHUB/issues"
+        const val RELEASES = "$GITHUB/releases"
+        const val LICENSE = "$GITHUB/blob/HEAD/LICENSE"
+    }
 }

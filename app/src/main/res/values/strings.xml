@@ -198,7 +198,7 @@
     <string name="category_app_lock">App Lock</string>
     <string name="category_app_lock_desc">PIN, Password, Pattern, Biometrics, Screenshot Block</string>
     <string name="category_about">About</string>
-    <string name="category_about_desc">About Us</string>
+    <string name="category_about_desc">Version, Source Code, Updates, Donate</string>
 
     <!-- Appearance -->
     <string name="setting_theme_mode">Theme</string>
@@ -307,6 +307,26 @@
     <string name="safe_url_hint">e.g. google.com</string>
     <string name="btn_save_safe_url">Save Page</string>
 
+    <!-- About -->
+    <string name="about_version">Version %1$s</string>
+    <string name="about_desc">Block websites, keywords and apps. Lock the settings so you won’t bypass them on a bad day.\n\nSafeGuard is completely open-source and offline. It has no internet permission, no ads and no accounts. The only activity it records is the log of blocked items, which is wiped after 24 hours.</string>
+    <string name="about_source">Source Code</string>
+    <string name="about_source_desc">Check the code for yourself on GitHub.</string>
+    <string name="about_issues">Report an Issue</string>
+    <string name="about_issues_desc">Found a bug, need a browser added, or stuck in a loop and can’t remove the app? Open an issue, and I’ll get in touch as fast as I can.</string>
+    <string name="about_device_info">Copy Device Info</string>
+    <string name="about_device_info_desc">Copies your app version, Android version and phone model so you can paste them into an issue.</string>
+    <string name="about_updates">Updates</string>
+    <string name="about_updates_desc">SafeGuard doesn’t update itself, because it has no internet connection. New versions are posted on the Releases page, and you install them by hand.</string>
+    <string name="about_translate">Help Translate</string>
+    <string name="about_translate_desc">SafeGuard is English only for now. Open an issue or a pull request if you’d like to help add your language.</string>
+    <string name="about_license">License</string>
+    <string name="about_license_desc">GNU GPLv3</string>
+    <string name="setting_donate">Donate❤️</string>
+    <string name="setting_donate_desc">SafeGuard is free and open-source, and it will stay that way forever. I built it to be of actual help to those who need it. If it helped you, and you’d like to support it, you can send crypto to one of the addresses below. The app’s behavior won’t change even if you don’t make a donation.</string>
+    <string name="donate_network_note">Double-check the network before you send. Funds sent on the wrong network can’t be recovered.</string>
+    <string name="fmt_device_info" translatable="false">SafeGuard %1$s\nAndroid %2$s (API %3$d)\n%4$s %5$s</string>
+
 
     <!-- ===================================================================== -->
     <!-- APP PICKER                                                            -->
@@ -333,14 +353,14 @@
     <!-- Help Dialog Messages -->
     <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.</string>
     <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\nThe app has minimal battery usage, and it’s in a sleeping state most of the time.</string>
-    <string name="help_msg_overlay">\nThis permission lets the app cover your screen if the accessibility service or device admin permission gets turned off while the settings lock is active. The screen only goes away when you click the button on it and re-enable the respective permission.\nIf you turn this permission off while the settings lock is active, the same screen appears until you turn it back on.\nWithout it, the app can\'t cover the screen when the accessibility service gets turned off.</string>
+    <string name="help_msg_overlay">\nThis permission lets the app cover your screen if the accessibility service or device admin permission gets turned off while the settings lock is active. The screen only goes away when you click the button on it and re-enable the respective permission.\nIf you turn this permission off while the settings lock is active, the same screen appears until you turn it back on.\nWithout it, the app can’t cover the screen when the accessibility service gets turned off.</string>
     <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
     <string name="help_msg_master_app">This lock will stop you from opening certain apps you want blocked. You can block them temporarily or permanently. If the "Block Permanently" toggle is off, the app will be added to the Temporary list and will only be blocked if the lock is active. You can also remove them from the list whenever you want, except for when the List Lock is active.\nIf you hit the "Block Permanently" toggle and turn it on, the app will be added to the Permanent list and will be blocked even if the blocker is disabled. BE CAREFUL AS YOU CANNOT REMOVE APPS FROM THE PERMANENT LIST.</string>
     <string name="help_msg_target_app">Type the exact package name of the app you want to block (e.g., com.instagram.android), or tap the search icon to pick it from your installed apps.\nApps without a launcher icon don’t show up in the list, so their package name has to be typed in manually. You can find those app’s package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from Google Play Store.</a></string>
-    <string name="help_msg_temp_bypass">This button will bypass every block and lock for 15 seconds by default. You can change the duration (5 to 30 seconds) in the settings tab under Blocking Defaults. It won\'t however bypass Settings Lock and Telegram Chat Settings Block, meaning the permissions kept enabled by the Settings Lock and telegram\'s Chat Settings will remain locked.</string>
+    <string name="help_msg_temp_bypass">This button will bypass every block and lock for 15 seconds by default. You can change the duration (5 to 30 seconds) in the settings tab under Blocking Defaults. It won’t however bypass Settings Lock and Telegram Chat Settings Block, meaning the permissions kept enabled by the Settings Lock and telegram’s Chat Settings will remain locked.</string>
     <string name="help_msg_uninstall_lock">When active, this lock will prevent you or anyone else from uninstalling this app. It also stops you from forcefully stopping the app (in the app’s menu). The app needs device admin permissions to make this lock functional.\nThis app is completely open-source and offline, it will never use this permission for malicious purposes.\nIf Auto Blocker is on, you have to turn it off. Simply go to settings and search "Auto Blocker" and turn it off. You can turn it back on after enabling the Uninstall Lock.</string>
     <string name="help_msg_list_lock">When active, it will lock your websites and blocked apps lists so you won’t be able to remove items from those lists until the timer runs out.\nIt will also remove the option to disable any other lock (like the Uninstall Lock).\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
-    <string name="help_msg_settings_lock">When active, this lock keeps the app\'s accessibility service, device admin (if Uninstall Lock is active) and Display Over Other Apps permissions enabled until the timer runs out.\nYou can still open those pages in settings, but if you turn one off, a screen covers your display until you turn it back on. Permissions that were never enabled are not enforced.\nThis lock cannot be bypassed by the Temporary Bypass button.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
+    <string name="help_msg_settings_lock">When active, this lock keeps the app’s accessibility service, device admin (if Uninstall Lock is active) and Display Over Other Apps permissions enabled until the timer runs out.\nYou can still open those pages in settings, but if you turn one off, a screen covers your display until you turn it back on. Permissions that were never enabled are not enforced.\nThis lock cannot be bypassed by the Temporary Bypass button.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
     <string name="help_msg_telegram_chat">This lock exists because of telegram’s built-in browser. When you hit a link in telegram, it will be opened by the in-app browser which is outside of this app’s detection scope.\nFor the best protection, we recommend turning off telegram’s in-app browser in Settings → Chat Settings → in-app browser and turning the toggle off and then activating this block to stop yourself from turning the in-app browser back on. This block cannot be bypassed by the Temporary Bypass button.</string>
     <string name="help_msg_platform_specific">These locks completely block specific apps from opening until their timer runs out.\nIf you want to block a custom app, use the \"Add Custom Platform Lock\" button at the bottom to create locks for any other app using its package name. You can remove any of these locks whenever its timer isn’t running.\nYou can set a default timer duration in the settings tab under Blocking Defaults. This will change the pre-selected 1 hour when you want to set the timer.</string>
 

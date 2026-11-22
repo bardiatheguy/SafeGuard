@@ -34,6 +34,9 @@ class SettingsFragment : Fragment() {
         binding.rowSettingsAppLock.setOnRippleClickListener {
             findNavController().navigate(R.id.action_settings_to_app_lock)
         }
+        binding.rowSettingsAbout.setOnRippleClickListener {
+            findNavController().navigate(R.id.action_settings_to_about)
+        }
     }
 
     override fun onDestroyView() {
