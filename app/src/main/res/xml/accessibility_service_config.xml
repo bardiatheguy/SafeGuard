@@ -5,4 +5,4 @@
     android:canRetrieveWindowContent="true"
     android:isAccessibilityTool="true"
     android:notificationTimeout="100"
-    tools:ignore="AccessibilityPolicy" />
+    tools:ignore="AccessibilityPolicy,UnusedAttribute" />

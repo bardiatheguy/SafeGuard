@@ -140,7 +140,7 @@ class LocksFragment : Fragment() {
     }
 
     private fun setupHelpIcons() {
-        binding.ivHelpBypass.setOnClickListener { showHelpDialog(getString(R.string.help_temp_bypass), getString(
+        binding.ivHelpBypass.setOnClickListener { showHelpDialog(getString(R.string.temp_bypass_title), getString(
             R.string.help_msg_temp_bypass)) }
         binding.ivHelpUninstall.setOnClickListener { showHelpDialog(getString(R.string.help_uninstall_lock), getString(
             R.string.help_msg_uninstall_lock)) }
@@ -197,9 +197,9 @@ class LocksFragment : Fragment() {
 
         setupLockLauncher(binding.btnTempLock, Constants.Keys.LIST_LOCK_END, Constants.Intents.LOCK_TYPE_LIST, R.string.toast_timer_running)
         setupLockLauncher(binding.btnSettingsLock, Constants.Keys.SETTINGS_LOCK_END, Constants.Intents.LOCK_TYPE_SETTINGS, R.string.toast_settings_lock_active)
-        setupLockLauncher(binding.btnTempTelegramLock, Constants.Keys.TEMP_TELEGRAM_LOCK_END, Constants.Intents.LOCK_TYPE_TELEGRAM, R.string.toast_telegram_locked)
-        setupLockLauncher(binding.btnTempRedditLock, Constants.Keys.TEMP_REDDIT_LOCK_END, Constants.Intents.LOCK_TYPE_REDDIT, R.string.toast_reddit_locked)
-        setupLockLauncher(binding.btnTempTwitterLock, Constants.Keys.TEMP_TWITTER_LOCK_END, Constants.Intents.LOCK_TYPE_TWITTER, R.string.toast_twitter_locked)
+        binding.btnTempTelegramLock.setOnClickListener { openPlatformLock(Constants.Keys.TEMP_TELEGRAM_LOCK_END, getString(R.string.lock_name_telegram)) }
+        binding.btnTempRedditLock.setOnClickListener { openPlatformLock(Constants.Keys.TEMP_REDDIT_LOCK_END, getString(R.string.lock_name_reddit)) }
+        binding.btnTempTwitterLock.setOnClickListener { openPlatformLock(Constants.Keys.TEMP_TWITTER_LOCK_END, getString(R.string.lock_name_twitter)) }
         setupDefaultLockRemoval()
     }
 
@@ -212,6 +212,18 @@ class LocksFragment : Fragment() {
             startActivity(Intent(requireContext(), LockActivity::class.java).apply { putExtra(
                 Constants.Intents.EXTRA_LOCK_TYPE, lockType) })
         }
+    }
+
+    private fun openPlatformLock(prefKey: String, name: String) {
+        if (activeTimers.containsKey(prefKey)) {
+            Toast.makeText(requireContext(), getString(R.string.toast_already_locked, name), Toast.LENGTH_SHORT).show()
+            return
+        }
+        startActivity(Intent(requireContext(), LockActivity::class.java).apply {
+            putExtra(Constants.Intents.EXTRA_LOCK_TYPE, Constants.Intents.LOCK_TYPE_CUSTOM)
+            putExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_PREF_KEY, prefKey)
+            putExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_NAME, name)
+        })
     }
 
     private fun restoreTimerStates() {
@@ -234,9 +246,9 @@ class LocksFragment : Fragment() {
                 updateToggleUi(viewModel.isTelegramBlockerActive.value, binding.btnTelegramBlocker, binding.tvTelegramBlockerStatus, R.string.telegram_blocker_status)
             },
             LockTimerConfig(Constants.Keys.SETTINGS_LOCK_END, binding.btnSettingsLock, binding.tvSettingsLockStatus, R.string.settings_lock_status),
-            LockTimerConfig(Constants.Keys.TEMP_TELEGRAM_LOCK_END, binding.btnTempTelegramLock, binding.tvTempTelegramLockStatus, R.string.telegram_app_lock_status),
-            LockTimerConfig(Constants.Keys.TEMP_REDDIT_LOCK_END, binding.btnTempRedditLock, binding.tvTempRedditLockStatus, R.string.reddit_app_lock_status),
-            LockTimerConfig(Constants.Keys.TEMP_TWITTER_LOCK_END, binding.btnTempTwitterLock, binding.tvTempTwitterLockStatus, R.string.twitter_app_lock_status)
+            LockTimerConfig(Constants.Keys.TEMP_TELEGRAM_LOCK_END, binding.btnTempTelegramLock, binding.tvTempTelegramLockStatus, statusStringResId = 0, customStatusLabel = getString(R.string.lock_name_telegram)),
+            LockTimerConfig(Constants.Keys.TEMP_REDDIT_LOCK_END, binding.btnTempRedditLock, binding.tvTempRedditLockStatus, statusStringResId = 0, customStatusLabel = getString(R.string.lock_name_reddit)),
+            LockTimerConfig(Constants.Keys.TEMP_TWITTER_LOCK_END, binding.btnTempTwitterLock, binding.tvTempTwitterLockStatus, statusStringResId = 0, customStatusLabel = getString(R.string.lock_name_twitter))
         )
 
         for (config in lockConfigs) {
@@ -247,7 +259,7 @@ class LocksFragment : Fragment() {
             else {
                 if (endTime > 0L)
                     viewModel.clearLockTimer(config.prefKey)
-                config.statusTextView.text = getString(config.statusStringResId, getString(R.string.status_off))
+                config.statusTextView.text = statusText(config, getString(R.string.status_off))
                 config.statusTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
                 config.button.isEnabled = true
                 config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.royal_purple))
@@ -317,17 +329,7 @@ class LocksFragment : Fragment() {
                 rowBinding.ivDeleteCustomLock.alpha = 1.0f
             }
 
-            rowBinding.btnCustomLockTimer.setOnClickListener {
-                if (activeTimers.containsKey(lock.prefKey)) {
-                    Toast.makeText(requireContext(), getString(R.string.toast_timer_running), Toast.LENGTH_SHORT).show()
-                    return@setOnClickListener
-                }
-                startActivity(Intent(requireContext(), LockActivity::class.java).apply {
-                    putExtra(Constants.Intents.EXTRA_LOCK_TYPE, Constants.Intents.LOCK_TYPE_CUSTOM)
-                    putExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_PREF_KEY, lock.prefKey)
-                    putExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_NAME, lock.name)
-                })
-            }
+            rowBinding.btnCustomLockTimer.setOnClickListener { openPlatformLock(lock.prefKey, lock.name) }
 
             rowBinding.ivDeleteCustomLock.setOnClickListener {
                 if (activeTimers.containsKey(lock.prefKey)) {
@@ -381,6 +383,12 @@ class LocksFragment : Fragment() {
         }
     }
 
+    private fun statusText(config: LockTimerConfig, state: String): String = when {
+        config.customStatusLabel != null -> getString(R.string.fmt_custom_lock_status, config.customStatusLabel, state)
+        config.statusStringResId != 0 -> getString(config.statusStringResId, state)
+        else -> state
+    }
+
     private fun startLockTimer(durationInMillis: Long, config: LockTimerConfig) {
         config.button.isEnabled = false
         config.button.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.surface_light))
@@ -406,11 +414,7 @@ class LocksFragment : Fragment() {
                     "$statusOn (${String.format(Locale.getDefault(), "%02d:%02d:%02d", hours, minutes, seconds)})"
                 }
 
-                config.statusTextView.text = when {
-                    config.customStatusLabel != null -> getString(R.string.fmt_custom_lock_status, config.customStatusLabel, formattedTime)
-                    config.statusStringResId != 0 -> getString(config.statusStringResId, formattedTime)
-                    else -> formattedTime
-                }
+                config.statusTextView.text = statusText(config, formattedTime)
             }
 
             override fun onFinish() {
@@ -420,11 +424,7 @@ class LocksFragment : Fragment() {
                 config.button.alpha = 1.0f
 
                 val statusOff = getString(R.string.status_off)
-                config.statusTextView.text = when {
-                    config.customStatusLabel != null -> getString(R.string.fmt_custom_lock_status, config.customStatusLabel, statusOff)
-                    config.statusStringResId != 0 -> getString(config.statusStringResId, statusOff)
-                    else -> statusOff
-                }
+                config.statusTextView.text = statusText(config, statusOff)
                 config.statusTextView.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary))
 
                 viewModel.clearLockTimer(config.prefKey)

@@ -17,7 +17,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:text="@string/lock3_name"
+            android:text="@string/tab_locks_title"
             android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -41,7 +41,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/btn_pause_name"
+                    android:text="@string/temp_bypass_title"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -77,7 +77,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/category1_locks"
+                android:text="@string/locks_device_security"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -93,7 +93,6 @@
                     android:id="@+id/tv_uninstall_lock_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/uninstall_lock"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -133,7 +132,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/category2_locks"
+                android:text="@string/locks_configuration"
                 android:textColor="@color/text_primary"
                 android:textSize="16sp"
                 android:textStyle="bold" />
@@ -150,7 +149,6 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/list_lock"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -169,7 +167,7 @@
                     android:id="@+id/btn_temp_lock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/list_lock_en"
+                    android:text="@string/btn_start_timer"
                     app:backgroundTint="@color/royal_purple"
                     app:cornerRadius="8dp" />
             </LinearLayout>
@@ -193,7 +191,6 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="@string/setting_lock"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -212,7 +209,7 @@
                     android:id="@+id/btn_settings_lock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/list_lock_en"
+                    android:text="@string/btn_start_timer"
                     app:backgroundTint="@color/royal_purple"
                     app:cornerRadius="8dp" />
             </LinearLayout>
@@ -236,7 +233,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/category3_locks"
+                    android:text="@string/locks_platform_specific"
                     android:textColor="@color/text_primary"
                     android:textSize="16sp"
                     android:textStyle="bold" />
@@ -262,7 +259,6 @@
                     android:id="@+id/tv_telegram_blocker_status"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/telegram_chat"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -310,7 +306,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="12dp"
                     android:layout_weight="1"
-                    android:text="@string/telegram_app_block"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -328,7 +323,7 @@
                     android:id="@+id/btn_temp_telegram_lock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/list_lock_en"
+                    android:text="@string/btn_start_timer"
                     app:backgroundTint="@color/royal_purple"
                     app:cornerRadius="8dp" />
             </LinearLayout>
@@ -353,7 +348,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="12dp"
                     android:layout_weight="1"
-                    android:text="@string/reddit_app_block"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -371,7 +365,7 @@
                     android:id="@+id/btn_temp_reddit_lock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/list_lock_en"
+                    android:text="@string/btn_start_timer"
                     app:backgroundTint="@color/royal_purple"
                     app:cornerRadius="8dp" />
             </LinearLayout>
@@ -396,7 +390,6 @@
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="12dp"
                     android:layout_weight="1"
-                    android:text="@string/twitter_app_block"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -414,7 +407,7 @@
                     android:id="@+id/btn_temp_twitter_lock"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/list_lock_en"
+                    android:text="@string/btn_start_timer"
                     app:backgroundTint="@color/royal_purple"
                     app:cornerRadius="8dp" />
             </LinearLayout>

@@ -372,7 +372,7 @@ class SettingsAppLockFragment : Fragment() {
         updatePreview()
 
         requireActivity().showAppDialog(
-            title = getString(R.string.dialog_title_auto_remove),
+            title = getString(R.string.setting_auto_remove),
             message = getString(R.string.dialog_msg_auto_remove),
             positiveText = getString(R.string.btn_start_timer),
             negativeText = getString(R.string.cancel),
@@ -423,7 +423,7 @@ class SettingsAppLockFragment : Fragment() {
         updatePreview()
 
         requireActivity().showAppDialog(
-            title = getString(R.string.dialog_title_lock_delay),
+            title = getString(R.string.setting_lock_delay),
             message = getString(R.string.dialog_msg_lock_delay),
             positiveText = getString(R.string.btn_save_delay),
             negativeText = getString(R.string.cancel),

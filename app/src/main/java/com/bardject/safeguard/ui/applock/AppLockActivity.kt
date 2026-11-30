@@ -209,7 +209,7 @@ class AppLockActivity : AppCompatActivity() {
 
     private fun updateRecoveryButton() {
         binding.btnAppLockRecovery.text = if (isRecovering)
-            getString(R.string.btn_back_to_lock)
+            getString(R.string.back)
         else
             getString(R.string.btn_forgot_credential, typeName)
     }

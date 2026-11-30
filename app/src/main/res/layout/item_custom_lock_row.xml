@@ -28,7 +28,7 @@
         android:id="@+id/btn_custom_lock_timer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="@string/list_lock_en"
+        android:text="@string/btn_start_timer"
         app:backgroundTint="@color/royal_purple"
         app:cornerRadius="8dp" />
 

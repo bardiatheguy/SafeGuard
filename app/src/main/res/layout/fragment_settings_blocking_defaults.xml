@@ -25,7 +25,7 @@
                 android:layout_height="40dp"
                 android:background="@drawable/bg_icon_ripple"
                 android:clickable="true"
-                android:contentDescription="@string/desc_back"
+                android:contentDescription="@string/back"
                 android:focusable="true"
                 android:padding="8dp"
                 android:src="@drawable/ic_arrow_back" />
@@ -149,7 +149,6 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:layout_marginBottom="16dp"
-                android:text="@string/total_hour"
                 android:textColor="@color/royal_purple"
                 android:textSize="14sp"
                 android:textStyle="bold" />

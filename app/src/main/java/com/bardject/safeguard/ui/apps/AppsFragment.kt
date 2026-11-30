@@ -160,9 +160,9 @@ class AppsFragment : Fragment() {
             override fun onTabReselected(tab: TabLayout.Tab?) {}
         })
 
-        binding.ivHelpMasterApp.setOnClickListener { showHelpDialog(getString(R.string.help_master_app_title), getString(
+        binding.ivHelpMasterApp.setOnClickListener { showHelpDialog(getString(R.string.app_blocker_title), getString(
             R.string.help_msg_master_app)) }
-        binding.ivHelpTargetApp.setOnClickListener { showHelpDialog(getString(R.string.help_target_app_title), getText(
+        binding.ivHelpTargetApp.setOnClickListener { showHelpDialog(getString(R.string.target_app_title), getText(
             R.string.help_msg_target_app)) }
 
         binding.etPackageName.setOnEditorActionListener { _, actionId, _ ->

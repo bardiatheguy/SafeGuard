@@ -42,7 +42,7 @@
             android:layout_height="wrap_content"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:text="@string/clear_his"
+            android:text="@string/clear_history"
             android:textColor="@color/royal_purple" />
     </RelativeLayout>
 

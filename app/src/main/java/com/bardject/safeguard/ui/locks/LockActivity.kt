@@ -29,11 +29,8 @@ class LockActivity : AppCompatActivity() {
         @param:StringRes val toastRes: Int,
         val prefKey: String
     ) {
-        SETTINGS(Constants.Intents.LOCK_TYPE_SETTINGS, R.string.setting_lock_duration, R.string.btn_lock_settings, R.string.dialog_msg_confirm, R.string.toast_settings_locked, Constants.Keys.SETTINGS_LOCK_END),
+        SETTINGS(Constants.Intents.LOCK_TYPE_SETTINGS, R.string.settings_lock_duration, R.string.btn_lock_settings, R.string.dialog_msg_confirm_settings, R.string.toast_settings_locked, Constants.Keys.SETTINGS_LOCK_END),
         LIST(Constants.Intents.LOCK_TYPE_LIST, R.string.list_lock_duration, R.string.btn_lock_list, R.string.dialog_msg_confirm_list, R.string.toast_list_locked, Constants.Keys.LIST_LOCK_END),
-        TELEGRAM(Constants.Intents.LOCK_TYPE_TELEGRAM, R.string.telegram_lock_duration, R.string.btn_lock_telegram, R.string.dialog_msg_confirm_telegram, R.string.toast_telegram_app_locked, Constants.Keys.TEMP_TELEGRAM_LOCK_END),
-        REDDIT(Constants.Intents.LOCK_TYPE_REDDIT, R.string.reddit_lock_duration, R.string.btn_lock_reddit, R.string.dialog_msg_confirm_reddit, R.string.toast_reddit_app_locked, Constants.Keys.TEMP_REDDIT_LOCK_END),
-        TWITTER(Constants.Intents.LOCK_TYPE_TWITTER, R.string.twitter_lock_duration, R.string.btn_lock_twitter, R.string.dialog_msg_confirm_twitter, R.string.toast_twitter_app_locked, Constants.Keys.TEMP_TWITTER_LOCK_END),
         CUSTOM(Constants.Intents.LOCK_TYPE_CUSTOM, R.string.custom_lock_duration_title, R.string.btn_lock_custom, R.string.dialog_msg_confirm_custom, R.string.toast_custom_app_locked, "");
 
         companion object {
@@ -56,8 +53,8 @@ class LockActivity : AppCompatActivity() {
         if (lockConfig == LockConfig.CUSTOM) {
             customLockName = intent.getStringExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_NAME) ?: "Lock"
             customPrefKey = intent.getStringExtra(Constants.Intents.EXTRA_CUSTOM_LOCK_PREF_KEY) ?: ""
-            binding.tvLockTitle.text = getString(R.string.custom_lock_duration_title)
-            binding.btnConfirmLock.text = getString(R.string.btn_lock_custom)
+            binding.tvLockTitle.text = getString(R.string.custom_lock_duration_title, customLockName)
+            binding.btnConfirmLock.text = getString(R.string.btn_lock_custom, customLockName)
         }
         else {
             binding.tvLockTitle.text = getString(lockConfig.titleRes)
@@ -114,7 +111,7 @@ class LockActivity : AppCompatActivity() {
             title = getString(R.string.dialog_title_confirm),
             message = message,
             positiveText = binding.btnConfirmLock.text.toString(),
-            negativeText = getString(R.string.btn_cancel),
+            negativeText = getString(R.string.cancel),
             onPositive = { applyLock(duration) }
         )
     }
