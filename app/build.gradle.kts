@@ -18,7 +18,7 @@ android {
         minSdk = 28
         targetSdk = 37
         versionCode = 1
-        versionName = "4.13.2"
+        versionName = "1.0.0"
     }
 
     androidResources {
