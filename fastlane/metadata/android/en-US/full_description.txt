@@ -1,0 +1,24 @@
+<p>Most blockers are easy to bypass. You open the app, flip the switch off, and you’re back where you started. SafeGuard blocks things like the other apps, but it makes the blocks hard to take off. Locks run on timers and there’s no cancel button. The app can guard its own permissions, refuse to be uninstalled, and won’t be fooled by normal cheating methods, like changing the phone’s clock.</p>
+<p>Trusting apps like these with so many sensitive permissions is hard. I’ve made this app completely open-source, so you can check the code for yourself and rest assured that it doesn’t have any malicious purposes. It doesn’t have any internet permission, and it’s completely offline, meaning you won’t see any ads or any pop-up asking you to create an account.</p>
+<p><b>Websites</b></p>
+<p>The first tab is for the websites. You add a domain or a keyword. SafeGuard watches the address bar of your browser. If what’s in there contains one of your entries, a warning screen will cover the page. Closing the screen sends the browser to google.com (or your website of choice).</p>
+<p>Chrome, Samsung Internet, Firefox, Edge, Brave, DuckDuckGo and Opera work out of the box. For other browsers, the app tries to find the address bar on its own. If yours isn’t picked up, open an issue.</p>
+<p><b>Apps</b></p>
+<p>Temporary apps are only blocked while the App Blocker switch is on, and you can remove them whenever you want. Permanent apps are blocked all the time and can’t be removed from inside SafeGuard, unless you uninstall the app.</p>
+<p>Opening a blocked app brings up the same warning screen, and closing it throws you back to the home screen.</p>
+<p><b>Locks</b></p>
+<p>You pick a duration for the lock (up to 30 days), and it runs until the timer runs out. These are the locks:</p>
+<ul>
+<li><b>Uninstall Lock:</b> When active, it gives SafeGuard device admin permissions, which is only used to prevent the app from being uninstalled or force-stopped from Android’s app settings. You can turn it off again as long as List Lock isn’t running.</li>
+<li><b>List Lock:</b> When active, it prevents you from making changes with the purpose of bypassing a block. While it runs, you won’t be able to remove entries from the website or app lists, turn off the App Blocker or other locks, or change the bypass duration.</li>
+<li><b>Settings Lock:</b> When active, it prevents you from disabling the accessibility service, the "Display over other apps" and the device admin permissions (if you use the Uninstall Lock). If you turn off any of them, a full-screen curtain covers everything with a button that takes you to the respective settings section for you to turn it back on.</li>
+<li><b>Temporary Bypass:</b> It is a "Pause Detection" button that switches website and app detection off for the selected duration (15 seconds by default).</li>
+<li><b>App Locks:</b> A section made for preventing access to certain apps. Unlike the previous tab, these locks only block access to the added apps for the selected duration. Telegram, Reddit and Twitter/X are already added. The app can’t be opened until the timer ends.</li>
+</ul>
+<p><b>Logs</b></p>
+<p>It logs everything that SafeGuard has blocked in the last 24 hours, with a timestamp and the reason (the matched keyword and the address, the app name, and so on).</p>
+<p><b>Settings</b></p>
+<ul>
+<li><b>App Lock:</b> Protects SafeGuard itself with a PIN, a password or a pattern, with biometric unlock added for easier use.</li>
+<li><b>Data Management:</b> You can make and import a backup file from here. A restore replaces your websites, temporary apps, settings, and inactive locks. Existing Permanent apps and custom locks with an active timer are kept, so restoring a backup can’t be used to bypass an active lock.</li>
+</ul>
