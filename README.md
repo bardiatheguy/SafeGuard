@@ -176,9 +176,10 @@ From the terminal:
 
 ## Contributing
 
-Bug reports and ideas go in the [issue tracker](https://github.com/bardiatheguy/SafeGuard/issues). For bugs, include your Android version, your phone model, the browser or the app involved and what you did. The About page in the app’s settings has a button that copies them for you. A lot of this is device specific, so those details save a lot of time.
+Bug reports, translation help, and pull requests are all welcome!
 
-Pull requests are welcome. Smaller ones are easier to review, and for anything big it’s worth opening an issue first so we can talk about it. Try to match the style of the code around your change.
+* Report bugs or request features in the [issue tracker](https://github.com/bardiatheguy/SafeGuard/issues).
+* See the [contributing guide](CONTRIBUTING.md) for bug reporting details, translation instructions, and pull request guidelines.
 
 ## Donating❤️
 
