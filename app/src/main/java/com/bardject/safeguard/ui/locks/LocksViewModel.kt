@@ -8,6 +8,8 @@ import com.bardject.safeguard.ui.common.BasePrefsViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.util.UUID
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 class LocksViewModel(application: Application) : BasePrefsViewModel(application) {
     private val _isTelegramBlockerActive = MutableStateFlow(false)
@@ -109,5 +111,13 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
 
     fun setUninstallLockEnabled(enabled: Boolean) {
         prefs.edit { putBoolean(Constants.Keys.UNINSTALL_LOCK_ENABLED, enabled) }
+    }
+
+    fun startAdminFlow() {
+        prefs.edit { putLong(Constants.Keys.GUARD_ADMIN_FLOW_END, System.currentTimeMillis() + 2.minutes.inWholeMilliseconds) }
+    }
+
+    fun endAdminFlow() {
+        prefs.edit { putLong(Constants.Keys.GUARD_ADMIN_FLOW_END, System.currentTimeMillis() + 3.seconds.inWholeMilliseconds) }
     }
 }

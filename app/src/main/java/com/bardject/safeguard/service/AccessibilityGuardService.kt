@@ -124,7 +124,7 @@ class AccessibilityGuardService : Service() {
         return when {
             watchAccessibility && !accessibilityEnabled -> Guard.ACCESSIBILITY
             isUninstallLockEnabled() && !dpm.isAdminActive(adminComponent) -> Guard.DEVICE_ADMIN
-            watchOverlay && !overlayEnabled -> Guard.OVERLAY_PERMISSION
+            watchOverlay && !overlayEnabled && !isAdminFlowActive() -> Guard.OVERLAY_PERMISSION
             else -> null
         }
     }
@@ -140,6 +140,9 @@ class AccessibilityGuardService : Service() {
 
     private fun isUninstallLockEnabled(): Boolean =
         prefs.getBoolean(Constants.Keys.UNINSTALL_LOCK_ENABLED, false)
+
+    private fun isAdminFlowActive(): Boolean =
+        prefs.getLong(Constants.Keys.GUARD_ADMIN_FLOW_END, 0L) > System.currentTimeMillis()
 
     private fun isAccessibilityServiceEnabled(): Boolean {
         val service = "$packageName/${MyAccessibilityService::class.java.canonicalName}"

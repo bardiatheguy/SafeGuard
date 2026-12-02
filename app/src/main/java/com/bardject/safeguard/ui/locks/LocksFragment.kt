@@ -70,6 +70,7 @@ class LocksFragment : Fragment() {
     )
 
     private val deviceAdminLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        viewModel.endAdminFlow()
         val message = getString(if (result.resultCode == Activity.RESULT_OK) R.string.toast_admin_granted else R.string.toast_admin_denied)
         Toast.makeText(requireContext(), message, Toast.LENGTH_SHORT).show()
         if (result.resultCode == Activity.RESULT_OK)
@@ -180,6 +181,7 @@ class LocksFragment : Fragment() {
                     putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, componentName)
                     putExtra(DevicePolicyManager.EXTRA_ADD_EXPLANATION, getString(R.string.admin_explanation))
                 }
+                viewModel.startAdminFlow()
                 deviceAdminLauncher.launch(intent)
             }
         }

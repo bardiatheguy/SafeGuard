@@ -49,6 +49,7 @@ object Constants {
         const val UNINSTALL_LOCK_ENABLED = "uninstall_lock_enabled"
         const val GUARD_WATCH_ACCESSIBILITY = "guard_watch_accessibility"
         const val GUARD_WATCH_OVERLAY = "guard_watch_overlay"
+        const val GUARD_ADMIN_FLOW_END = "guard_admin_flow_end"
     }
 
     object Packages {
