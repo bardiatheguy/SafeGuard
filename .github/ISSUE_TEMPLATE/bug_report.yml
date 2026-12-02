@@ -1,0 +1,49 @@
+name: Bug Report
+description: Report a bug, crash, or a browser/phone compatibility issue
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue!
+        > In SafeGuard, you can head to **Settings → About** and tap the copy button to copy your device/app info automatically.
+
+  - type: input
+    id: device_info
+    attributes:
+      label: Phone model & Android version
+      placeholder: "e.g. Samsung Galaxy S23, Android 14 (One UI 6.1)"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: SafeGuard version
+      placeholder: "e.g. v1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: browser_or_app
+    attributes:
+      label: Browser or app involved (if applicable)
+      placeholder: "e.g. Chrome 131, Brave, Telegram..."
+    validations:
+      required: false
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: How to encounter the bug again?
+    validations:
+      required: true
