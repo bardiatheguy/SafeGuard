@@ -1,7 +1,6 @@
 Initial release of SafeGuard!
 
-- Block websites and keywords across supported browsers
+- Block websites and keywords across browsers
 - Temporary and permanent app blocklists
-- Timed System Locks (List Lock, Settings Lock, Uninstall Lock, Platform Locks, Telegram Chat Settings block)
 - App Lock with PIN, password, pattern, biometrics, and recovery keys
-- zero internet permissions needed
+- Zero internet permissions needed
