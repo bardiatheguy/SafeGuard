@@ -50,6 +50,11 @@ object Constants {
         const val GUARD_WATCH_ACCESSIBILITY = "guard_watch_accessibility"
         const val GUARD_WATCH_OVERLAY = "guard_watch_overlay"
         const val GUARD_ADMIN_FLOW_END = "guard_admin_flow_end"
+        const val GUARD_WATCH_USAGE = "guard_watch_usage"
+        const val GUARD_SCREEN_ACCESSIBILITY = "guard_page_accessibility"
+        const val GUARD_SCREEN_ADMIN = "guard_page_admin"
+        const val GUARD_SCREEN_OVERLAY = "guard_page_overlay"
+        const val GUARD_SCREEN_USAGE = "guard_page_usage"
     }
 
     object Packages {
