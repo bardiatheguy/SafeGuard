@@ -45,6 +45,8 @@
     <string name="battery_warning_desc">Tap to ignore battery optimizations so the blocker doesn’t get killed.</string>
     <string name="overlay_warning_title">Display Over Other Apps is Disabled</string>
     <string name="overlay_warning_desc">Tap to allow this so that the app successfully blocks any loophole.\nA curtain will be displayed on your screen whenever accessibility services or device admin permissions get disabled.\nHit the help icon for more information.</string>
+    <string name="usage_warning_title">Usage Access is Disabled</string>
+    <string name="usage_warning_desc">Tap to enable it so the settings lock can tell which settings screen you are on.\nHit the help icon for more information.</string>
 
     <!-- Blocked Sites & Keywords List -->
     <string name="add_protected_site_title">Add Blocked Site or Phrase</string>
@@ -323,6 +325,7 @@
     <string name="help_msg_accessibility">The app needs this permission to work. It uses this permission to read what is being typed in URL bars and shows you the warning screen.\nThis app is completely open-source and offline; it will never use this permission for malicious purposes.</string>
     <string name="help_msg_battery">Android tends to stop apps from running in the background and kills them. To stop this from happening, please disable battery optimizations for this app.\nThe app has minimal battery usage, and it’s in a sleeping state most of the time.</string>
     <string name="help_msg_overlay">This permission lets the app cover your screen if the accessibility service or device admin permission gets turned off while the settings lock is active. The screen only goes away when you click the button on it and re-enable the respective permission.\nIf you turn this permission off while the settings lock is active, the same screen appears until you turn it back on.\nWithout it, the app can’t cover the screen when the accessibility service gets turned off.</string>
+    <string name="help_msg_usage">This permission lets the app see which screen is open, so the settings lock can hide its warning only on the settings page where you re-enable a permission, and show it everywhere else.\nIt can\'t read what is on your screen, what you type or your notifications, and it can\'t tap or change anything for you.\nThis app is completely open-source and offline; it will never use this permission for malicious purposes.</string>
     <string name="help_msg_add_site">Type a website URL or a specific keyword you want to block.\nFor example: \"stake.com\" or \"nsfw\".\nThis block works on most modern browsers. If you use a browser that isn’t supported, kindly leave a request on our GitHub page.</string>
     <string name="help_msg_master_app">This lock will stop you from opening certain apps you want blocked. You can block them temporarily or permanently. If the \"Block Permanently\" toggle is off, the app will be added to the Temporary list and will only be blocked if the lock is active. You can also remove them from the list whenever you want, except for when the List Lock is active.\nIf you turn on the \"Block Permanently\" toggle, the app will be added to the Permanent list and will be blocked even if the blocker is disabled. BE CAREFUL AS YOU CANNOT REMOVE APPS FROM THE PERMANENT LIST.</string>
     <string name="help_msg_target_app">Type the exact package name of the app you want to block (e.g., com.instagram.android), or tap the search icon to pick it from your installed apps.\nApps without a launcher icon don’t show up in the list, so their package name has to be typed in manually. You can find those app’s package names using the <a href="https://play.google.com/store/apps/details?id=com.csdroid.pkg">\"Package Names\" app from Google Play Store.</a></string>
@@ -352,6 +355,9 @@
     <string name="guard_permission_overlay_title">Display Over Other Apps Disabled</string>
     <string name="guard_permission_overlay_desc">The app requires Display Over Other Apps to stay enabled while a settings lock is running. Re-enable it to continue.</string>
     <string name="guard_btn_open_overlay_permission">Re-enable Display Over Other Apps</string>
+    <string name="guard_usage_overlay_title">Usage Access Disabled</string>
+    <string name="guard_usage_overlay_desc">The app requires Usage Access to stay enabled while a settings lock is running. Re-enable it to continue.</string>
+    <string name="guard_btn_open_usage">Re-enable Usage Access</string>
 
     <!-- Foreground Guard Notification -->
     <string name="guard_notification_channel">Protection Guard</string>
