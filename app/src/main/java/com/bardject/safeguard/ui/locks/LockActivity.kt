@@ -128,6 +128,7 @@ class LockActivity : AppCompatActivity() {
 
         blockerPrefs().edit {
             putLong(actualPrefKey, endTime)
+            remove(Constants.Keys.GUARD_WATCH_USAGE)
         }
 
         if (lockConfig == LockConfig.SETTINGS) {
