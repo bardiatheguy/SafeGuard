@@ -143,6 +143,7 @@ If your phone blocks the installation because the developer isn’t verified, yo
 | Foreground service          | Shows a low-priority notification (if notifications are allowed) while a Settings Lock is running.       |
 | Biometrics                  | Optional fingerprint or face unlock for the app.                                                         |
 | Boot completed              | Restarts the Settings Lock watcher after a reboot, only if the lock is still running.                    |
+| Usage Access                | Lets the Settings Lock tell which settings page is open.                                                 |
 
 ## How it works
 

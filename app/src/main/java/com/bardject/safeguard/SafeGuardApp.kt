@@ -7,8 +7,10 @@ import android.os.Bundle
 import android.view.View
 import com.bardject.safeguard.data.AppLockManager
 import com.bardject.safeguard.data.ClockManager
+import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.ui.applock.AppLockActivity
 import com.bardject.safeguard.ui.common.appLockPrefs
+import com.bardject.safeguard.ui.common.blockerPrefs
 import com.bardject.safeguard.ui.common.updateScreenshotBlock
 import com.bardject.safeguard.ui.warning.WarningActivity
 import java.lang.ref.WeakReference
@@ -23,6 +25,7 @@ class SafeGuardApp : Application() {
         ClockManager.ensureAnchor(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
+                GuardScreenManager.recordArmedScreen(this@SafeGuardApp, blockerPrefs())
                 startedActivities++
                 activity.updateScreenshotBlock()
 

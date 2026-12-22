@@ -25,6 +25,7 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.databinding.OverlayGuardBinding
 import com.bardject.safeguard.receiver.MyDeviceAdminReceiver
 import com.bardject.safeguard.ui.common.blockerPrefs
@@ -52,11 +53,13 @@ class AccessibilityGuardService : Service() {
     private enum class Guard(
         @param:StringRes val titleRes: Int,
         @param:StringRes val descRes: Int,
-        @param:StringRes val buttonRes: Int
+        @param:StringRes val buttonRes: Int,
+        val screenKey: String
     ) {
-        ACCESSIBILITY(R.string.guard_overlay_title, R.string.guard_overlay_desc, R.string.guard_btn_open_accessibility),
-        DEVICE_ADMIN(R.string.guard_admin_overlay_title, R.string.guard_admin_overlay_desc, R.string.guard_btn_open_admin),
-        OVERLAY_PERMISSION(R.string.guard_permission_overlay_title, R.string.guard_permission_overlay_desc, R.string.guard_btn_open_overlay_permission)
+        ACCESSIBILITY(R.string.guard_overlay_title, R.string.guard_overlay_desc, R.string.guard_btn_open_accessibility, Constants.Keys.GUARD_SCREEN_ACCESSIBILITY),
+        DEVICE_ADMIN(R.string.guard_admin_overlay_title, R.string.guard_admin_overlay_desc, R.string.guard_btn_open_admin, Constants.Keys.GUARD_SCREEN_ADMIN),
+        OVERLAY_PERMISSION(R.string.guard_permission_overlay_title, R.string.guard_permission_overlay_desc, R.string.guard_btn_open_overlay_permission, Constants.Keys.GUARD_SCREEN_OVERLAY),
+        USAGE_ACCESS(R.string.guard_usage_overlay_title, R.string.guard_usage_overlay_desc, R.string.guard_btn_open_usage, Constants.Keys.GUARD_SCREEN_USAGE)
     }
 
     private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
@@ -104,13 +107,21 @@ class AccessibilityGuardService : Service() {
     }
 
     private fun evaluateState() {
+        GuardScreenManager.recordArmedScreen(this, prefs)
         val violation = findViolation()
-        if (violation != activeGuard)
+        val inAllowedScreen = violation != null && isInAllowedScreen(violation)
+        if (violation != activeGuard || inAllowedScreen)
             removeOverlay()
-        if (violation != null && graceJob == null)
+        if (violation != null && !inAllowedScreen && graceJob == null)
             showOverlay(violation)
     }
 
+    private fun isInAllowedScreen(guard: Guard): Boolean =
+        GuardScreenManager.isInAllowedScreen(this, prefs, guard.screenKey)
+
+    private fun needsGrace(guard: Guard): Boolean {
+        return !GuardScreenManager.hasUsageAccess(this) && (MyAccessibilityService.overlayWindowManager == null || !prefs.contains(guard.screenKey))
+    }
 
     private fun findViolation(): Guard? {
         if (!isSettingsLockActive())
@@ -118,13 +129,16 @@ class AccessibilityGuardService : Service() {
 
         val accessibilityEnabled = isAccessibilityServiceEnabled()
         val overlayEnabled = Settings.canDrawOverlays(this)
+        val usageEnabled = GuardScreenManager.hasUsageAccess(this)
         val watchAccessibility = rememberEnabled(Constants.Keys.GUARD_WATCH_ACCESSIBILITY, accessibilityEnabled)
         val watchOverlay = rememberEnabled(Constants.Keys.GUARD_WATCH_OVERLAY, overlayEnabled)
+        val watchUsage = rememberEnabled(Constants.Keys.GUARD_WATCH_USAGE, usageEnabled)
 
         return when {
             watchAccessibility && !accessibilityEnabled -> Guard.ACCESSIBILITY
             isUninstallLockEnabled() && !dpm.isAdminActive(adminComponent) -> Guard.DEVICE_ADMIN
             watchOverlay && !overlayEnabled && !isAdminFlowActive() -> Guard.OVERLAY_PERMISSION
+            watchUsage && !usageEnabled -> Guard.USAGE_ACCESS
             else -> null
         }
     }
@@ -168,8 +182,10 @@ class AccessibilityGuardService : Service() {
         binding.tvGuardDesc.setText(guard.descRes)
         binding.btnGuardAction.setText(guard.buttonRes)
         binding.btnGuardAction.setOnClickListener {
+            GuardScreenManager.arm(guard.screenKey)
             startActivity(buildActionIntent(guard))
-            startGracePeriod()
+            if (needsGrace(guard))
+                startGracePeriod()
         }
 
         val params = WindowManager.LayoutParams(
@@ -194,6 +210,7 @@ class AccessibilityGuardService : Service() {
             Guard.OVERLAY_PERMISSION -> Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
                 data = "package:$packageName".toUri()
             }
+            Guard.USAGE_ACCESS -> Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS)
         }
         return intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }

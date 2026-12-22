@@ -16,6 +16,7 @@ import androidx.core.content.edit
 import androidx.core.net.toUri
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.database.AppDatabase
 import com.bardject.safeguard.database.HistoryLog
@@ -171,7 +172,8 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
 
     override fun onAccessibilityEvent(event: AccessibilityEvent?) {
         val packageName = event?.packageName?.toString() ?: return
-
+        if (event.eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED)
+            GuardScreenManager.onScreenChanged(packageName, event.className?.toString().orEmpty())
         val rootNode = rootInActiveWindow
         val ownPackage = applicationContext.packageName
         if (packageName == ownPackage || rootNode?.packageName?.toString() == ownPackage) {
@@ -561,5 +563,6 @@ class MyAccessibilityService : AccessibilityService(), SharedPreferences.OnShare
         prefs.unregisterOnSharedPreferenceChangeListener(this)
         serviceScope.cancel()
         overlayWindowManager = null
+        GuardScreenManager.reset()
     }
 }

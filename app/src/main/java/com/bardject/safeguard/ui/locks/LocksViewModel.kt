@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.core.content.edit
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.ui.common.BasePrefsViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -114,6 +115,7 @@ class LocksViewModel(application: Application) : BasePrefsViewModel(application)
     }
 
     fun startAdminFlow() {
+        GuardScreenManager.arm(Constants.Keys.GUARD_SCREEN_ADMIN)
         prefs.edit { putLong(Constants.Keys.GUARD_ADMIN_FLOW_END, System.currentTimeMillis() + 2.minutes.inWholeMilliseconds) }
     }
 

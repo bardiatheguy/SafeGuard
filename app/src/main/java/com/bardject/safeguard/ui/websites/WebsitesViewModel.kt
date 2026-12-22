@@ -6,6 +6,7 @@ import androidx.core.content.edit
 import androidx.lifecycle.viewModelScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.ui.common.BasePrefsViewModel
 import kotlinx.coroutines.Dispatchers
@@ -139,5 +140,9 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
                 emitUiEvent(str(R.string.toast_save_failed))
             }
         }
+    }
+
+    fun armScreenRecording(key: String) {
+        GuardScreenManager.arm(key)
     }
 }

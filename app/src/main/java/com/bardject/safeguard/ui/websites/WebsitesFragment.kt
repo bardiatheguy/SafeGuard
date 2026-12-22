@@ -27,6 +27,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.databinding.FragmentWebsitesBinding
 import com.bardject.safeguard.service.MyAccessibilityService
 import com.bardject.safeguard.ui.common.BlocklistAdapter
@@ -81,6 +82,7 @@ class WebsitesFragment : Fragment() {
             insets
         }
 
+        updateUsageStatus()
         updateAccessibilityStatus()
         updateBatteryStatus()
         updateOverlayStatus()
@@ -90,6 +92,7 @@ class WebsitesFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
+        updateUsageStatus()
         updateAccessibilityStatus()
         updateBatteryStatus()
         updateOverlayStatus()
@@ -109,7 +112,15 @@ class WebsitesFragment : Fragment() {
 
     @SuppressLint("BatteryLife")
     private fun setupListeners() {
-        binding.cardAccessibilityWarning.setOnClickListener { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
+        binding.cardUsageWarning.setOnClickListener {
+            viewModel.armScreenRecording(Constants.Keys.GUARD_SCREEN_USAGE)
+            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+        }
+
+        binding.cardAccessibilityWarning.setOnClickListener {
+            viewModel.armScreenRecording(Constants.Keys.GUARD_SCREEN_ACCESSIBILITY)
+            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+        }
 
         binding.cardBatteryWarning.setOnClickListener {
             val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
@@ -119,19 +130,20 @@ class WebsitesFragment : Fragment() {
         }
 
         binding.cardOverlayWarning.setOnClickListener {
+            viewModel.armScreenRecording(Constants.Keys.GUARD_SCREEN_OVERLAY)
             val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
                 data = "package:${requireContext().packageName}".toUri()
             }
             startActivity(intent)
         }
 
-        binding.ivHelpOverlay.setOnClickListener { showHelpDialog(getString(R.string.overlay_warning_title), getString(
-            R.string.help_msg_overlay)) }
-
-        binding.ivHelpBattery.setOnClickListener { showHelpDialog(getString(R.string.battery_warning_title), getString(
-            R.string.help_msg_battery)) }
+        binding.ivHelpUsage.setOnClickListener { showHelpDialog(getString(R.string.usage_warning_title), getString(R.string.help_msg_usage)) }
         binding.ivHelpAccessibility.setOnClickListener { showHelpDialog(getString(R.string.accessibility_warning_title), getString(
             R.string.help_msg_accessibility)) }
+        binding.ivHelpBattery.setOnClickListener { showHelpDialog(getString(R.string.battery_warning_title), getString(
+            R.string.help_msg_battery)) }
+        binding.ivHelpOverlay.setOnClickListener { showHelpDialog(getString(R.string.overlay_warning_title), getString(
+            R.string.help_msg_overlay)) }
         binding.ivHelpAddSite.setOnClickListener { showHelpDialog(getString(R.string.add_protected_site_title), getText(
             R.string.help_msg_add_site)) }
 
@@ -226,6 +238,11 @@ class WebsitesFragment : Fragment() {
         binding.lvBlockedSites.visibility = if (noMatches) View.GONE else View.VISIBLE
     }
 
+    private fun updateUsageStatus() {
+        val hasAccess = GuardScreenManager.hasUsageAccess(requireContext())
+        binding.cardUsageWarning.visibility = if (hasAccess) View.GONE else View.VISIBLE
+    }
+
     private fun updateAccessibilityStatus() {
         val isEnabled = isAccessibilityServiceEnabled()
         binding.tvSystemStatusText.visibility = if (isEnabled) View.VISIBLE else View.GONE
@@ -240,8 +257,8 @@ class WebsitesFragment : Fragment() {
     }
 
     private fun updateOverlayStatus() {
-        val canOverlay = Settings.canDrawOverlays(requireContext())
-        binding.cardOverlayWarning.visibility = if (canOverlay) View.GONE else View.VISIBLE
+        val needsOverlay = isAccessibilityServiceEnabled() && !Settings.canDrawOverlays(requireContext())
+        binding.cardOverlayWarning.visibility = if (needsOverlay) View.VISIBLE else View.GONE
     }
 
     private fun isAccessibilityServiceEnabled(): Boolean {
