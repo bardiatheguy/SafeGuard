@@ -314,7 +314,7 @@
                     android:drawableStart="@drawable/ic_search"
                     android:drawablePadding="12dp"
                     android:drawableTint="@color/text_secondary"
-                    android:hint="@string/filter_keywords_hint"
+                    android:hint="@string/filter_websites_hint"
                     android:imeOptions="actionSearch"
                     android:importantForAutofill="no"
                     android:inputType="textNoSuggestions"
