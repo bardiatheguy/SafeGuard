@@ -54,6 +54,8 @@
     <string name="btn_add_to_list">Add to List</string>
     <string name="btn_import">Import</string>
     <string name="desc_export_list">Export List</string>
+    <string name="export_share_via">Share via…</string>
+    <string name="export_download">Download</string>
     <string name="filter_websites_hint">Filter websites…</string>
     <string name="targets_title_total">Active Restricted Targets (%1$d)</string>
     <string name="targets_title_filtered">Active Restricted Targets (%1$d of %2$d)</string>
