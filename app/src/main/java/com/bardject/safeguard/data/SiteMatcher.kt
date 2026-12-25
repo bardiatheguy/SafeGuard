@@ -1,22 +1,9 @@
 package com.bardject.safeguard.data
 
 class SiteMatcher(entries: Collection<String>) {
-    private val domains: Set<String>
-    private val keywords: List<String>
+    private val domains = entries.filter { isWebsite(it) }.toSet()
 
-    init {
-        val (domainEntries, keywordEntries) = entries.partition { DOMAIN.matches(it) }
-        domains = domainEntries.toSet()
-        keywords = keywordEntries.filter { it.isNotBlank() }
-    }
-
-    fun findAll(text: String): List<String> =
-        findDomains(text) + keywords.filter { text.contains(it) }
-
-    fun find(text: String): String? =
-        findDomains(text).firstOrNull() ?: keywords.firstOrNull { text.contains(it) }
-
-    private fun findDomains(text: String): List<String> {
+    fun findAll(text: String): List<String> {
         val found = mutableListOf<String>()
         for (token in DOMAIN.findAll(text)) {
             var host = token.value
@@ -31,6 +18,8 @@ class SiteMatcher(entries: Collection<String>) {
         }
         return found
     }
+
+    fun find(text: String): String? = findAll(text).firstOrNull()
 
     companion object {
         private val DOMAIN = Regex("[\\p{L}\\p{N}-]+(\\.[\\p{L}\\p{N}-]+)+")
@@ -48,5 +37,7 @@ class SiteMatcher(entries: Collection<String>) {
                 .removePrefix("http://")
                 .removePrefix("www.")
                 .trimEnd('/')
+
+        fun isWebsite(entry: String): Boolean = DOMAIN.matches(entry)
     }
 }
