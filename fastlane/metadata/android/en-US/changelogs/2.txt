@@ -1,0 +1,2 @@
+- The Settings lock’s detection has improved.
+- The app no longer accepts keywords as a valid entry. Only website URLs can be added and blocked.
