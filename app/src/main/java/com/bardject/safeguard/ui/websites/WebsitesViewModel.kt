@@ -39,8 +39,11 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
     }
 
     fun loadSites() {
-        val savedSites = prefs.getStringSet(Constants.Keys.BLOCKED_SITES, emptySet()) ?: emptySet()
-        _masterSites.value = savedSites
+        val savedSites = prefs.getStringSet(Constants.Keys.BLOCKED_SITES, emptySet()).orEmpty()
+        val websites = savedSites.filter { SiteMatcher.isWebsite(it) }.toSet()
+        if (websites.size != savedSites.size)
+            prefs.edit { putStringSet(Constants.Keys.BLOCKED_SITES, websites) }
+        _masterSites.value = websites
     }
 
     fun updateSearchQuery(query: String) {
@@ -67,21 +70,22 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
             .flatMap { (_, group) -> group.sorted() }
     }
 
-    fun addSite(rawInput: String) {
+    fun addSite(rawInput: String): Boolean {
         val finalUrl = SiteMatcher.normalize(rawInput)
-        if (finalUrl.isEmpty()) {
+        if (!SiteMatcher.isWebsite(finalUrl)) {
             emitUiEvent(str(R.string.toast_enter_website))
-            return
+            return false
         }
 
         if (_masterSites.value.contains(finalUrl)) {
             emitUiEvent(str(R.string.toast_site_exists))
-            return
+            return false
         }
 
         val updatedSet = _masterSites.value.toMutableSet().apply { add(finalUrl) }
         saveSites(updatedSet)
         emitUiEvent(str(R.string.toast_item_added, finalUrl))
+        return true
     }
 
     fun removeSite(site: String) {
@@ -108,7 +112,7 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
                     BufferedReader(InputStreamReader(inputStream)).use { reader ->
                         reader.forEachLine { line ->
                             val site = SiteMatcher.normalize(line)
-                            if (site.isNotEmpty() && !_masterSites.value.contains(site)) {
+                            if (SiteMatcher.isWebsite(site) && !_masterSites.value.contains(site)) {
                                 newSites.add(site)
                             }
                         }
