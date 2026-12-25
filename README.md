@@ -1,6 +1,6 @@
 # SafeGuard
 
-Block websites, keywords and apps on Android. Lock the settings so you won’t bypass them on a bad day.
+Block websites and apps on Android. Lock the settings so you won’t bypass them on a bad day.
 
 <p align="center">
   <img src="screenshots/websites.png" width="23%" alt="Websites tab">
@@ -21,10 +21,9 @@ I’m actively trying to add support for more languages. If you’d like to help
 
 ### Websites
 
-The first tab is for the websites. You add a domain or a keyword. SafeGuard watches the address bar of your browser. If what’s in there contains one of your entries, a warning screen will cover the page. Closing the screen sends the browser to google.com (or your website of choice).
+The first tab is for the websites. You add a domain. SafeGuard watches the address bar of your browser. If what’s in there contains one of your entries, a warning screen will cover the page. Closing the screen sends the browser to google.com (or your website of choice).
 
 * Pasting a full link is fine. `https://www.github.com/safeguard` gets saved as `github.com`.
-* Matching is plain text against the address bar, so a keyword also catches search queries and paths. For example, the keyword `bet` will also match `alphabet`.
 * The list can be searched, copied item by item, exported to a `.txt` file and imported again (one entry per line).
 * Chrome, Samsung Internet, Firefox, Edge, Brave, DuckDuckGo and Opera work out of the box. For other browsers, the app tries to find the address bar on its own. If yours isn’t picked up, open an issue.
 
@@ -51,7 +50,7 @@ This tab is the main part of the app. You pick a duration for the lock (up to 30
 
 ### Logs
 
-The fourth tab is the history tab. It logs everything that SafeGuard has blocked in the last 24 hours, with a timestamp and the reason (the matched keyword and the address, the app name, and so on).
+The fourth tab is the history tab. It logs everything that SafeGuard has blocked in the last 24 hours, with a timestamp and the reason (the matched website and the address, the app name, and so on).
 
 <p align="center">
   <img src="screenshots/logs.png" width="30%" alt="Logs screen">
