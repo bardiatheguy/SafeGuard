@@ -88,7 +88,11 @@ object BackupManager {
             prefs.edit {
                 root.optJSONArray(KEY_BLOCKED_SITES)?.let { array ->
                     val sites = mutableSetOf<String>()
-                    for (i in 0 until array.length()) sites.add(array.getString(i))
+                    for (i in 0 until array.length()) {
+                        val site = SiteMatcher.normalize(array.getString(i))
+                        if (SiteMatcher.isWebsite(site))
+                            sites.add(site)
+                    }
                     putStringSet(Constants.Keys.BLOCKED_SITES, sites)
                 }
 

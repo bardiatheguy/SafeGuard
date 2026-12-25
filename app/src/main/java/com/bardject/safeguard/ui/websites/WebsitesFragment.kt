@@ -13,7 +13,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
-import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
@@ -148,14 +147,9 @@ class WebsitesFragment : Fragment() {
             R.string.help_msg_add_site)) }
 
         binding.btnAdd.setOnClickListener {
-            val input = binding.etUrl.text.toString().trim()
-            if (input.isNotEmpty()) {
-                viewModel.addSite(input)
+            if (viewModel.addSite(binding.etUrl.text.toString())) {
                 binding.etUrl.text.clear()
                 hideKeyboard()
-            }
-            else {
-                Toast.makeText(requireContext(), getString(R.string.toast_enter_website), Toast.LENGTH_SHORT).show()
             }
         }
 

@@ -5,6 +5,7 @@ import android.util.Patterns
 import androidx.core.content.edit
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
+import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.ui.common.BasePrefsViewModel
 
 class SettingsBlockingDefaultsViewModel(application: Application) : BasePrefsViewModel(application) {
@@ -47,7 +48,7 @@ class SettingsBlockingDefaultsViewModel(application: Application) : BasePrefsVie
         }
 
         val blockedSites = prefs.getStringSet(Constants.Keys.BLOCKED_SITES, emptySet()).orEmpty()
-        if (blockedSites.any { it.isNotBlank() && url.lowercase().contains(it) }) {
+        if (SiteMatcher(blockedSites).find(url.lowercase()) != null) {
             emitUiEvent(str(R.string.toast_safe_url_blocked))
             return false
         }
