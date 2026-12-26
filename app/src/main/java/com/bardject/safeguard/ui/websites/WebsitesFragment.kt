@@ -36,20 +36,13 @@ import com.bardject.safeguard.ui.common.showToast
 import kotlinx.coroutines.launch
 
 class WebsitesFragment : Fragment() {
-
     private var _binding: FragmentWebsitesBinding? = null
     private val binding get() = _binding!!
     private val viewModel: WebsitesViewModel by viewModels()
     private lateinit var blockedSitesAdapter: BlocklistAdapter
     private var isKeyboardShowing = false
-
     private val importLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let { viewModel.importSitesFromUri(it) }
-    }
-    private val exportLauncher = registerForActivityResult(
-        ActivityResultContracts.CreateDocument(
-            Constants.System.MIME_TYPE_TEXT)) { uri: Uri? ->
-        uri?.let { viewModel.exportSitesToUri(it) }
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
@@ -154,7 +147,7 @@ class WebsitesFragment : Fragment() {
         }
 
         binding.btnLoad.setOnClickListener { importLauncher.launch(Constants.System.MIME_TYPE_TEXT) }
-        binding.btnExport.setOnClickListener { exportLauncher.launch(Constants.System.BACKUP_FILE_NAME) }
+        binding.btnExport.setOnClickListener { viewModel.exportSites() }
 
         binding.etUrl.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_GO) {
@@ -215,6 +208,9 @@ class WebsitesFragment : Fragment() {
                     viewModel.uiEvent.collect { message ->
                         showToast(message)
                     }
+                }
+                launch {
+                    viewModel.shareFile.collect { uri -> ShareListSheet.show(childFragmentManager, uri) }
                 }
             }
         }

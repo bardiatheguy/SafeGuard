@@ -24,7 +24,7 @@ I’m actively trying to add support for more languages. If you’d like to help
 The first tab is for the websites. You add a domain. SafeGuard watches the address bar of your browser. If what’s in there contains one of your entries, a warning screen will cover the page. Closing the screen sends the browser to google.com (or your website of choice).
 
 * Pasting a full link is fine. `https://www.github.com/safeguard` gets saved as `github.com`.
-* The list can be searched, copied item by item, exported to a `.txt` file and imported again (one entry per line).
+* The list can be searched, copied item by item, shared and exported as a `.txt` file and imported again (one entry per line).
 * Chrome, Samsung Internet, Firefox, Edge, Brave, DuckDuckGo and Opera work out of the box. For other browsers, the app tries to find the address bar on its own. If yours isn’t picked up, open an issue.
 
 ### Apps
