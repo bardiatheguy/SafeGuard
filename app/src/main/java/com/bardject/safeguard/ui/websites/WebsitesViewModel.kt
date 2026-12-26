@@ -1,7 +1,9 @@
 package com.bardject.safeguard.ui.websites
 
 import android.app.Application
+import android.content.Intent
 import android.net.Uri
+import androidx.core.content.FileProvider
 import androidx.core.content.edit
 import androidx.lifecycle.viewModelScope
 import com.bardject.safeguard.Constants
@@ -10,14 +12,18 @@ import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.ui.common.BasePrefsViewModel
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.BufferedReader
+import java.io.File
 import java.io.InputStreamReader
 
 data class SiteList(val sites: List<String>, val total: Int)
@@ -25,6 +31,10 @@ data class SiteList(val sites: List<String>, val total: Int)
 class WebsitesViewModel(application: Application) : BasePrefsViewModel(application) {
     private val _masterSites = MutableStateFlow<Set<String>>(emptySet())
     private val _searchQuery = MutableStateFlow("")
+    private val _shareFile = MutableSharedFlow<Uri>()
+    private val _shareApps = MutableStateFlow<List<ShareApp>>(emptyList())
+    val shareFile = _shareFile.asSharedFlow()
+    val shareApps = _shareApps.asStateFlow()
     val displayedSites: StateFlow<SiteList> = combine(
         _masterSites,
         _searchQuery
@@ -144,6 +154,44 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
                 emitUiEvent(str(R.string.toast_save_failed))
             }
         }
+    }
+
+    fun exportSites() {
+        viewModelScope.launch(Dispatchers.IO) {
+            try {
+                val context = getApplication<Application>()
+                val folder = File(context.cacheDir, Constants.System.SHARE_FOLDER).apply { mkdirs() }
+                val file = File(folder, Constants.System.BACKUP_FILE_NAME)
+                file.writeText(_masterSites.value.joinToString("\n"))
+                _shareFile.emit(FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file))
+            }
+            catch (_: Exception) {
+                emitUiEvent(str(R.string.toast_save_failed))
+            }
+        }
+    }
+
+    @Suppress("DEPRECATION")
+    fun loadShareApps() {
+        viewModelScope.launch(Dispatchers.IO) {
+            val context = getApplication<Application>()
+            val packageManager = context.packageManager
+            val fileIntent = Intent(Intent.ACTION_SEND).apply { type = Constants.System.MIME_TYPE_ANY_FILE }
+            val fileApps = packageManager.queryIntentActivities(fileIntent, 0)
+                .map { it.activityInfo.packageName }
+                .toSet()
+            val textIntent = Intent(Intent.ACTION_SEND).apply { type = Constants.System.MIME_TYPE_TEXT }
+            _shareApps.value = packageManager.queryIntentActivities(textIntent, 0)
+                .filter { it.activityInfo.exported && it.activityInfo.packageName in fileApps && it.activityInfo.packageName != context.packageName }
+                .distinctBy { it.activityInfo.packageName }
+                .map { ShareApp(it.loadLabel(packageManager).toString(), it.activityInfo.packageName, it.activityInfo.name) }
+                .sortedWith(compareBy({ shareRank(it.packageName) }, { it.label.lowercase() }))
+        }
+    }
+
+    private fun shareRank(packageName: String): Int {
+        val index = Constants.Defaults.SHARE_APP_FIRST.indexOf(packageName)
+        return if (index == -1) Int.MAX_VALUE else index
     }
 
     fun armScreenRecording(key: String) {
