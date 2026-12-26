@@ -1,13 +1,28 @@
 <resources>
-
     <style name="Theme.PersonalSiteBlocker" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-
         <item name="colorPrimary">@color/royal_purple</item>
         <item name="colorPrimaryVariant">@color/purple_bg</item>
         <item name="colorOnPrimary">@color/text_primary</item>
         <item name="android:windowBackground">@null</item>
         <item name="android:statusBarColor">@color/true_black</item>
         <item name="android:windowLightStatusBar">@bool/window_light_status_bar</item>
+    </style>
 
+    <style name="ThemeOverlay.PersonalSiteBlocker.ShareSheet" parent="ThemeOverlay.MaterialComponents.DayNight.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.PersonalSiteBlocker.ShareSheet</item>
+        <item name="elevationOverlayEnabled">false</item>
+    </style>
+
+    <style name="Widget.PersonalSiteBlocker.ShareSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">@color/surface_dark</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay.PersonalSiteBlocker.ShareSheet</item>
+        <item name="shouldRemoveExpandedCorners">false</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.PersonalSiteBlocker.ShareSheet" parent="">
+        <item name="cornerSizeTopLeft">20dp</item>
+        <item name="cornerSizeTopRight">20dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
     </style>
 </resources>
