@@ -131,6 +131,8 @@ object Constants {
         const val BACKUP_JSON_FILE_NAME = "safeguard_backup.json"
         const val MIME_TYPE_JSON = "application/json"
         const val RECOVERY_KEYS_FILE_NAME = "safeguard_recovery_keys.txt"
+        const val SHARE_FOLDER = "shared"
+        const val MIME_TYPE_ANY_FILE = "application/octet-stream"
     }
 
     object Defaults {
@@ -138,6 +140,15 @@ object Constants {
         const val BYPASS_SECONDS = 15
         const val BYPASS_SECONDS_MIN = 5
         const val BYPASS_SECONDS_MAX = 30
+        val SHARE_APP_FIRST = listOf(
+            "com.whatsapp",
+            "org.telegram.messenger",
+            "org.thoughtcrime.securesms",
+            "com.google.android.gm",
+            "com.google.android.apps.docs",
+            "com.google.android.apps.messaging",
+            "com.samsung.android.messaging"
+        )
     }
 
     object Links {
