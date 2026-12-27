@@ -14,9 +14,11 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isGone
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -33,7 +35,9 @@ import com.bardject.safeguard.ui.common.BlocklistAdapter
 import com.bardject.safeguard.ui.common.hideKeyboard
 import com.bardject.safeguard.ui.common.showHelpDialog
 import com.bardject.safeguard.ui.common.showToast
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.seconds
 
 class WebsitesFragment : Fragment() {
     private var _binding: FragmentWebsitesBinding? = null
@@ -74,21 +78,11 @@ class WebsitesFragment : Fragment() {
             insets
         }
 
-        updateUsageStatus()
-        updateAccessibilityStatus()
-        updateBatteryStatus()
-        updateOverlayStatus()
-
         observeViewModel()
     }
 
     override fun onResume() {
         super.onResume()
-        updateUsageStatus()
-        updateAccessibilityStatus()
-        updateBatteryStatus()
-        updateOverlayStatus()
-
         viewModel.loadSites()
     }
 
@@ -212,6 +206,12 @@ class WebsitesFragment : Fragment() {
                 launch {
                     viewModel.shareFile.collect { uri -> ShareListSheet.show(childFragmentManager, uri) }
                 }
+                launch {
+                    while (true) {
+                        updatePermissionStatus()
+                        delay(1.seconds)
+                    }
+                }
             }
         }
     }
@@ -233,11 +233,17 @@ class WebsitesFragment : Fragment() {
         binding.cardUsageWarning.visibility = if (hasAccess) View.GONE else View.VISIBLE
     }
 
-    private fun updateAccessibilityStatus() {
+    private fun updateSystemStatus() {
         val isEnabled = isAccessibilityServiceEnabled()
-        binding.tvSystemStatusText.visibility = if (isEnabled) View.VISIBLE else View.GONE
-        binding.tvStatusBadge.visibility = if (isEnabled) View.GONE else View.VISIBLE
         binding.cardAccessibilityWarning.visibility = if (isEnabled) View.GONE else View.VISIBLE
+
+        val isComplete = isEnabled && listOf(binding.cardUsageWarning, binding.cardBatteryWarning, binding.cardOverlayWarning).all { it.isGone }
+        binding.tvSystemStatusText.visibility = if (isComplete) View.VISIBLE else View.GONE
+        binding.tvStatusBadge.visibility = if (isComplete) View.GONE else View.VISIBLE
+
+        binding.tvStatusBadge.setText(if (isEnabled) R.string.system_partial else R.string.system_inactive)
+        binding.tvStatusBadge.setBackgroundResource(if (isEnabled) R.drawable.bg_badge_partial else R.drawable.bg_badge_inactive)
+        binding.tvStatusBadge.setTextColor(ContextCompat.getColor(requireContext(), if (isEnabled) R.color.warning_yellow else R.color.error_red))
     }
 
     private fun updateBatteryStatus() {
@@ -255,6 +261,13 @@ class WebsitesFragment : Fragment() {
         val service = "${requireContext().packageName}/${MyAccessibilityService::class.java.canonicalName}"
         val enabledServices = Settings.Secure.getString(requireContext().contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
         return enabledServices?.contains(service, ignoreCase = true) == true
+    }
+
+    private fun updatePermissionStatus() {
+        updateBatteryStatus()
+        updateOverlayStatus()
+        updateUsageStatus()
+        updateSystemStatus()
     }
 
     private fun setupKeyboardScroll() {

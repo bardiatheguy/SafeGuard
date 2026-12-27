@@ -39,6 +39,7 @@
     <!-- System Status & Permission Warnings -->
     <string name="system_active">SYSTEM ACTIVE</string>
     <string name="system_inactive">SYSTEM INACTIVE</string>
+    <string name="system_partial">PARTIALLY ACTIVE</string>
     <string name="accessibility_warning_title">Accessibility Service is Disabled</string>
     <string name="accessibility_warning_desc">Tap to enable the service to monitor URLs &amp; enforce blocks.</string>
     <string name="battery_warning_title">Battery Optimization is Active</string>
