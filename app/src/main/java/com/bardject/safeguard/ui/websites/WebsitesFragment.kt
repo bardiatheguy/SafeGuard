@@ -19,6 +19,9 @@ import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isGone
+import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
+import androidx.core.widget.NestedScrollView
 import androidx.core.widget.doOnTextChanged
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
@@ -61,6 +64,7 @@ class WebsitesFragment : Fragment() {
         setupListeners()
         setupSearchFocusBehavior()
         setupKeyboardScroll()
+        setupListArea()
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, insets ->
             val imeInsets = insets.getInsets(WindowInsetsCompat.Type.ime())
@@ -68,9 +72,8 @@ class WebsitesFragment : Fragment() {
 
             val imeVisible = insets.isVisible(WindowInsetsCompat.Type.ime())
             if (isKeyboardShowing && !imeVisible) {
-                binding.nsvHeaderContainer.post {
-                    binding.nsvHeaderContainer.smoothScrollTo(0, 0)
-                }
+                if (binding.etUrl.hasFocus())
+                    binding.nsvHeaderContainer.post { binding.nsvHeaderContainer.smoothScrollTo(0, 0) }
                 binding.etUrl.clearFocus()
                 binding.etSearch.clearFocus()
             }
@@ -93,6 +96,12 @@ class WebsitesFragment : Fragment() {
         binding.lvBlockedSites.apply {
             layoutManager = LinearLayoutManager(requireContext())
             adapter = blockedSitesAdapter
+        }
+        binding.indexBlockedSites.onLetterSelected = { letter ->
+            val sites = blockedSitesAdapter.currentList
+            val position = sites.indexOfFirst { AlphabetIndexView.letterFor(it) >= letter }
+            (binding.lvBlockedSites.layoutManager as LinearLayoutManager)
+                .scrollToPositionWithOffset(if (position >= 0) position else sites.lastIndex, 0)
         }
     }
 
@@ -225,7 +234,11 @@ class WebsitesFragment : Fragment() {
 
         val noMatches = shown == 0 && result.total > 0
         binding.tvNoMatches.visibility = if (noMatches) View.VISIBLE else View.GONE
-        binding.lvBlockedSites.visibility = if (noMatches) View.GONE else View.VISIBLE
+        binding.flBlockedSites.visibility = if (noMatches) View.GONE else View.VISIBLE
+        binding.indexBlockedSites.letters = if (binding.etSearch.text.isEmpty())
+            result.sites.map { AlphabetIndexView.letterFor(it) }.toSet()
+        else
+            emptySet()
     }
 
     private fun updateUsageStatus() {
@@ -276,9 +289,9 @@ class WebsitesFragment : Fragment() {
         val focusOnAdd = {
             scrollView.postDelayed({
                 val rect = Rect()
-                binding.btnAdd.getDrawingRect(rect)
-                scrollView.offsetDescendantRectToMyCoords(binding.btnAdd, rect)
-                scrollView.smoothScrollTo(0, rect.bottom + 50)
+                binding.cardAddSite.getDrawingRect(rect)
+                scrollView.offsetDescendantRectToMyCoords(binding.cardAddSite, rect)
+                scrollView.smoothScrollTo(0, rect.top)
             }, 300)
         }
 
@@ -287,7 +300,7 @@ class WebsitesFragment : Fragment() {
                 val rect = Rect()
                 binding.etSearch.getDrawingRect(rect)
                 scrollView.offsetDescendantRectToMyCoords(binding.etSearch, rect)
-                scrollView.smoothScrollTo(0, rect.bottom + 50)
+                scrollView.smoothScrollTo(0, rect.top - 16)
             }, 300)
         }
 
@@ -306,6 +319,26 @@ class WebsitesFragment : Fragment() {
         binding.etSearch.setOnClickListener {
             focusOnSearch()
         }
+    }
+
+    private fun setupListArea() {
+        binding.nsvHeaderContainer.addOnLayoutChangeListener { v, _, _, _, _, _, _, _, _ ->
+            v.post { fitListToScreen() }
+        }
+        binding.nsvHeaderContainer.setOnScrollChangeListener(NestedScrollView.OnScrollChangeListener { _, _, _, _, _ ->
+            fitListToScreen()
+        })
+    }
+
+    private fun fitListToScreen() {
+        val views = _binding ?: return
+        val scrollView = views.nsvHeaderContainer
+        val screenHeight = scrollView.height - scrollView.paddingBottom
+        if (views.flBlockedSites.layoutParams.height != screenHeight)
+            views.flBlockedSites.updateLayoutParams { height = screenHeight }
+
+        val hidden = views.flBlockedSites.bottom - scrollView.scrollY - screenHeight
+        views.indexBlockedSites.updatePadding(bottom = hidden.coerceAtLeast(0))
     }
 
     override fun onDestroyView() {
