@@ -8,7 +8,6 @@ import androidx.core.content.edit
 import androidx.lifecycle.viewModelScope
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
-import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.data.SiteMatcher
 import com.bardject.safeguard.ui.common.BasePrefsViewModel
 import kotlinx.coroutines.Dispatchers
@@ -192,9 +191,5 @@ class WebsitesViewModel(application: Application) : BasePrefsViewModel(applicati
     private fun shareRank(packageName: String): Int {
         val index = Constants.Defaults.SHARE_APP_FIRST.indexOf(packageName)
         return if (index == -1) Int.MAX_VALUE else index
-    }
-
-    fun armScreenRecording(key: String) {
-        GuardScreenManager.arm(key)
     }
 }

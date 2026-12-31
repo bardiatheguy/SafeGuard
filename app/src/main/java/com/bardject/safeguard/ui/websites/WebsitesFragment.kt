@@ -1,13 +1,9 @@
 package com.bardject.safeguard.ui.websites
 
 import android.annotation.SuppressLint
-import android.content.Context
-import android.content.Intent
 import android.graphics.Rect
 import android.net.Uri
 import android.os.Bundle
-import android.os.PowerManager
-import android.provider.Settings
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
@@ -15,10 +11,8 @@ import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.content.ContextCompat
-import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.isGone
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
 import androidx.core.widget.NestedScrollView
@@ -31,9 +25,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.bardject.safeguard.Constants
 import com.bardject.safeguard.R
-import com.bardject.safeguard.data.GuardScreenManager
 import com.bardject.safeguard.databinding.FragmentWebsitesBinding
-import com.bardject.safeguard.service.MyAccessibilityService
+import com.bardject.safeguard.ui.common.AppPermission
 import com.bardject.safeguard.ui.common.BlocklistAdapter
 import com.bardject.safeguard.ui.common.hideKeyboard
 import com.bardject.safeguard.ui.common.showHelpDialog
@@ -48,6 +41,16 @@ class WebsitesFragment : Fragment() {
     private val viewModel: WebsitesViewModel by viewModels()
     private lateinit var blockedSitesAdapter: BlocklistAdapter
     private var isKeyboardShowing = false
+    private val permissionCards get() = mapOf(
+        AppPermission.USAGE to binding.cardUsageWarning,
+        AppPermission.ACCESSIBILITY to binding.cardAccessibilityWarning,
+        AppPermission.BATTERY to binding.cardBatteryWarning,
+        AppPermission.OVERLAY to binding.cardOverlayWarning
+    )
+
+    companion object {
+        private const val MAX_WARNING_CARDS = 2
+    }
     private val importLauncher = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let { viewModel.importSitesFromUri(it) }
     }
@@ -105,31 +108,9 @@ class WebsitesFragment : Fragment() {
         }
     }
 
-    @SuppressLint("BatteryLife")
     private fun setupListeners() {
-        binding.cardUsageWarning.setOnClickListener {
-            viewModel.armScreenRecording(Constants.Keys.GUARD_SCREEN_USAGE)
-            startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
-        }
-
-        binding.cardAccessibilityWarning.setOnClickListener {
-            viewModel.armScreenRecording(Constants.Keys.GUARD_SCREEN_ACCESSIBILITY)
-            startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
-        }
-
-        binding.cardBatteryWarning.setOnClickListener {
-            val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS).apply {
-                data = "package:${requireContext().packageName}".toUri()
-            }
-            startActivity(intent)
-        }
-
-        binding.cardOverlayWarning.setOnClickListener {
-            viewModel.armScreenRecording(Constants.Keys.GUARD_SCREEN_OVERLAY)
-            val intent = Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION).apply {
-                data = "package:${requireContext().packageName}".toUri()
-            }
-            startActivity(intent)
+        permissionCards.forEach { (permission, card) ->
+            card.setOnClickListener { permission.request(requireContext()) }
         }
 
         binding.ivHelpUsage.setOnClickListener { showHelpDialog(getString(R.string.usage_warning_title), getString(R.string.help_msg_usage)) }
@@ -241,16 +222,9 @@ class WebsitesFragment : Fragment() {
             emptySet()
     }
 
-    private fun updateUsageStatus() {
-        val hasAccess = GuardScreenManager.hasUsageAccess(requireContext())
-        binding.cardUsageWarning.visibility = if (hasAccess) View.GONE else View.VISIBLE
-    }
-
-    private fun updateSystemStatus() {
-        val isEnabled = isAccessibilityServiceEnabled()
-        binding.cardAccessibilityWarning.visibility = if (isEnabled) View.GONE else View.VISIBLE
-
-        val isComplete = isEnabled && listOf(binding.cardUsageWarning, binding.cardBatteryWarning, binding.cardOverlayWarning).all { it.isGone }
+    private fun updateSystemStatus(missing: List<AppPermission>) {
+        val isEnabled = AppPermission.ACCESSIBILITY !in missing
+        val isComplete = missing.isEmpty()
         binding.tvSystemStatusText.visibility = if (isComplete) View.VISIBLE else View.GONE
         binding.tvStatusBadge.visibility = if (isComplete) View.GONE else View.VISIBLE
 
@@ -259,28 +233,16 @@ class WebsitesFragment : Fragment() {
         binding.tvStatusBadge.setTextColor(ContextCompat.getColor(requireContext(), if (isEnabled) R.color.warning_yellow else R.color.error_red))
     }
 
-    private fun updateBatteryStatus() {
-        val pm = requireContext().getSystemService(Context.POWER_SERVICE) as PowerManager
-        val isIgnoring = pm.isIgnoringBatteryOptimizations(requireContext().packageName)
-        binding.cardBatteryWarning.visibility = if (isIgnoring) View.GONE else View.VISIBLE
-    }
-
-    private fun updateOverlayStatus() {
-        val needsOverlay = isAccessibilityServiceEnabled() && !Settings.canDrawOverlays(requireContext())
-        binding.cardOverlayWarning.visibility = if (needsOverlay) View.VISIBLE else View.GONE
-    }
-
-    private fun isAccessibilityServiceEnabled(): Boolean {
-        val service = "${requireContext().packageName}/${MyAccessibilityService::class.java.canonicalName}"
-        val enabledServices = Settings.Secure.getString(requireContext().contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
-        return enabledServices?.contains(service, ignoreCase = true) == true
-    }
-
     private fun updatePermissionStatus() {
-        updateBatteryStatus()
-        updateOverlayStatus()
-        updateUsageStatus()
-        updateSystemStatus()
+        val missing = AppPermission.entries.filterNot { it.isGranted(requireContext()) }
+        val shown = missing
+            .filter { it != AppPermission.OVERLAY || AppPermission.ACCESSIBILITY !in missing }
+            .take(MAX_WARNING_CARDS)
+
+        permissionCards.forEach { (permission, card) ->
+            card.visibility = if (permission in shown) View.VISIBLE else View.GONE
+        }
+        updateSystemStatus(missing)
     }
 
     private fun setupKeyboardScroll() {

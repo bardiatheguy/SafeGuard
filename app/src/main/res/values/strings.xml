@@ -34,6 +34,20 @@
 
 
     <!-- ===================================================================== -->
+    <!-- ONBOARDING                                                            -->
+    <!-- ===================================================================== -->
+    <string name="permission_usage">Usage Access</string>
+    <string name="permission_accessibility">Accessibility Service</string>
+    <string name="permission_battery">Ignore Battery Optimization</string>
+    <string name="permission_overlay">Display Over Other Apps</string>
+    <string name="onboarding_step">%1$d of %2$d</string>
+    <string name="btn_grant_permission">Grant Permission</string>
+    <string name="btn_granted">Granted</string>
+    <string name="btn_next">Next</string>
+    <string name="btn_skip">Skip for now</string>
+
+
+    <!-- ===================================================================== -->
     <!-- TAB 1: WEBSITES                                                       -->
     <!-- ===================================================================== -->
     <!-- System Status & Permission Warnings -->
