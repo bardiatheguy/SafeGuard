@@ -110,6 +110,10 @@
             android:name=".ui.applock.AppLockActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.onboarding.OnboardingActivity"
+            android:exported="false" />
+
 
         <receiver
             android:name=".receiver.MyDeviceAdminReceiver"
