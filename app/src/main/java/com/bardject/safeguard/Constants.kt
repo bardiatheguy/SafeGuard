@@ -55,6 +55,7 @@ object Constants {
         const val GUARD_SCREEN_ADMIN = "guard_page_admin"
         const val GUARD_SCREEN_OVERLAY = "guard_page_overlay"
         const val GUARD_SCREEN_USAGE = "guard_page_usage"
+        const val ONBOARDING_DONE = "onboarding_done"
     }
 
     object Packages {
