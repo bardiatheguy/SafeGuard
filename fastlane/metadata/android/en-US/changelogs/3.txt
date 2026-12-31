@@ -1,0 +1,3 @@
+- There is now a new onboarding screen that tells about the permissions asked by the app, why they are needed and enables you to activate them right there. The screen is shown on a fresh installation.
+- The export button has changed into a share button that allows you to share your websites list or save it on your device
+- The INACTIVE red badge will now turn to a PARTIALLY ACTIVE yellow badge if only the accessibility services are granted
